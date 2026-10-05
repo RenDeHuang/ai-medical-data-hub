@@ -1,0 +1,18 @@
+# 舌诊 / 脉诊 / 面诊 图像与多模态数据集
+
+| 名称 | 官网 URL | 规模/内容 | 数据类型 | 门槛 | 许可证 | 特点/状态 |
+|---|---|---|---|---|---|---|
+| **TMC-Tongue 标准化舌象病理标注数据集** | https://doi.org/10.5061/dryad.1c59zw48r ；代码 https://github.com/btbuIntelliSense/Intelligent-tongue-diagnosis-detection-dataset | 6719 张标准化舌象、20 类病理多标签 + 检测基线 | 图像 | 开放（Dryad） | 见 Dryad | ✅ 当前最规整的公开舌象库 |
+| **TongueImageDataset** | https://github.com/BioHit/TongeImageDataset | 300 张舌象图 | 图像 | 开放 | 未标注 | ✅ |
+| **FDU-TC 舌裂图像数据集** | https://github.com/pengjianqiang/FDU-TC | 舌裂纹图像 | 图像 | 开放 | 未标注 | ✅ 复旦 |
+| **TCM-Vision-Benchmark** | https://hf-mirror.com/datasets/FreedomIntelligence/TCM-Vision-Benchmark | 约 7k 题：药材识别、望诊等 | 图像+文本 | 开放 | 未标注 | ✅ |
+| **ZhongJing-OMNI** | https://hf-mirror.com/datasets/CMLM/ZhongJing-OMNI | 多模态（含舌诊） | 图像+文本 | 开放 | 未标注 | ✅ |
+| **TCM-Ladder 多模态 QA 基准** | https://github.com/orangeshushu/TCM-Ladder ；榜单 https://tcmladder.com ；HF https://hf-mirror.com/datasets/timzzyus/TCM-Ladder | 中医多模态问答评测（NeurIPS 2025） | 图像+文本 | 开放 | 未标注 | ✅ |
+| **ShizhenGPT 多模态指令数据** | https://hf-mirror.com/datasets/FreedomIntelligence/TCM-Instruction-Tuning-ShizhenGPT | 文本/视觉/语音/ECG 共约 31.1 万条 | 多模态 | 开放 | 未标注 | ✅ 含四诊方向 |
+| **tcm-multimodal-diagnosis** | https://github.com/tqinger/tcm-multimodal-diagnosis | 舌象/面象/红外胸部 → 体质得分 | 代码+数据 | 开放 | 未标注 | ✅ |
+| **CME-AQA（Durham）** | https://researchdata.durham.ac.uk/collections/r1jm214p229 | 针灸/推拿动作视频（各 61 人，双视角） | 视频 | 开放 | 见仓库 | ✅ |
+| **岐黄脉镜 tcm-pulse-web** | https://github.com/SPA3K/tcm-pulse-web | 基于 Apple Health 数据的脉诊分析（工程/数据） | 代码 | 开放 | 未标注 | ✅ 脉诊数据稀缺，可参考方法 |
+
+> 结论：**面诊/脉诊的公开发布图像数据集极少**，目前可验证的主要是舌象（TMC-Tongue、TongueImageDataset、FDU-TC）与多模态基准；脉诊多为设备/工程仓，缺原始公开标注库。
+
+---
