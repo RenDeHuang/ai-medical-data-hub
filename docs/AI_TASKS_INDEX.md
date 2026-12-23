@@ -47,7 +47,7 @@
 
 | 专病层级 | 质检 | 名称 | 数据类型 | 规模与内容 | 协议 | 入口 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `L0-CRC-Core` | 🟢 AI-Ready | **TCM-CRC 结直肠癌中西医结合开源 AI 数据包** | `Multimodal-Vision-Signal` | 292 例肠癌住院病案 + 5 例名家肠癌医案 + 345 条肠癌多轮问诊 + 41 条古籍病证条文 + 150 题肠癌医考与处方安全评测集 + 3,642 篇 PubMed 分类题录 + 727 条 IF>=10 问题 + CTCAE/证候/口语本体 | 分层：CC BY-NC-SA 4.0 / Public Domain / CC BY 4.0 | [直达](../db/packs/crc-tcm/) |
+| `L0-CRC-Core` | 🟢 AI-Ready | **TCM-CRC 结直肠癌中西医结合开源 AI 数据包** | `Multimodal-Vision-Signal` | 292 例肠癌住院病案 + 5 例名家肠癌医案 + 345 条肠癌多轮问诊 + 41 条古籍病证条文 + 150 题肠癌医考与处方安全评测集 + 19,651 条抗肠癌药理三元组 + 114 条肠道菌群互作三元组 + 3,642 篇 PubMed 分类题录 + 727 条 IF>=10 问题 + CTCAE/证候/口语本体 | 分层：CC BY-NC-SA 4.0 / Public Domain / CC BY 4.0 | [直达](../db/packs/crc-tcm/) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **HuatuoGPT-II 华佗二代中文中西医与执业医考大模型** | `Open-Model-Weights` | 7B / 13B / 34B 开源中文医疗大模型系列，采用单阶段领域适配方法 | Apache-2.0（学术与合规商用见官方声明） | [入口](https://github.com/FreedomIntelligence/HuatuoGPT-II) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **ShizhenGPT 多模态指令数据** | `Multimodal-Vision-Signal` | 文本/视觉/语音/ECG 共约 31.1 万条 | 未标注 | [入口](https://hf-mirror.com/datasets/FreedomIntelligence/TCM-Instruction-Tuning-ShizhenGPT) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **ShizhenGPT 李时珍开源多模态中医大模型家族（7B-Omni / 7B-VL / 32B-LLM）** | `Open-Model-Weights` | 7B-Omni / 7B-VL / 32B-LLM 开源权重，覆盖文本与望闻问切多模态中医理解 | Apache-2.0（以官方仓库为准） | [入口](https://github.com/FreedomIntelligence/ShizhenGPT) |
@@ -107,7 +107,7 @@
 | 专病层级 | 质检 | 名称 | 数据类型 | 规模与内容 | 协议 | 入口 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `L0-CRC-Core` | 🟢 AI-Ready | **GB/T 16751 中医临床诊疗术语国家标准（病/证/治法 + 仓内肠癌口语映射）** | `Clinical-Guideline-Standard` | GB/T 16751.1/2/3 国家标准官方入口 + 仓内 68 条肠癌口语四诊标准映射表 | CC BY 4.0（仓内映射表）；国标原文见国家标准全文公开系统 | [直达](../db/ontology/symptom_mapping_gbt.tsv) |
-| `L0-CRC-Core` | 🟢 AI-Ready | **TCM-CRC 结直肠癌中西医结合开源 AI 数据包** | `Multimodal-Vision-Signal` | 292 例肠癌住院病案 + 5 例名家肠癌医案 + 345 条肠癌多轮问诊 + 41 条古籍病证条文 + 150 题肠癌医考与处方安全评测集 + 3,642 篇 PubMed 分类题录 + 727 条 IF>=10 问题 + CTCAE/证候/口语本体 | 分层：CC BY-NC-SA 4.0 / Public Domain / CC BY 4.0 | [直达](../db/packs/crc-tcm/) |
+| `L0-CRC-Core` | 🟢 AI-Ready | **TCM-CRC 结直肠癌中西医结合开源 AI 数据包** | `Multimodal-Vision-Signal` | 292 例肠癌住院病案 + 5 例名家肠癌医案 + 345 条肠癌多轮问诊 + 41 条古籍病证条文 + 150 题肠癌医考与处方安全评测集 + 19,651 条抗肠癌药理三元组 + 114 条肠道菌群互作三元组 + 3,642 篇 PubMed 分类题录 + 727 条 IF>=10 问题 + CTCAE/证候/口语本体 | 分层：CC BY-NC-SA 4.0 / Public Domain / CC BY 4.0 | [直达](../db/packs/crc-tcm/) |
 | `L0-CRC-Core` | 🟢 AI-Ready | **DongYuan 东垣中西医结合脾胃病诊疗框架** | `Portal-Index-Meta` | 面向脾胃/消化系统疾病的中西医双模型知识推理数据与代码 | 未标注 | [入口](https://github.com/DYJG-research/DongYuan) |
 | `L0-CRC-Core` | 🟢 AI-Ready | **GMrepo v3 人类肠道宏基因组结直肠癌专页** | `Pharmacology-Omics-Relational` | 全库 118,965 样本；提供 MeSH: D015179（结直肠肿瘤）专属菌群标志物页面与可编程 REST API | CC BY-NC | [入口](https://gmrepo.humangut.info/phenotypes/D015179/909656) |
 | `L0-CRC-Core` | 🟢 AI-Ready | **ITCM 整合中医药药效转录组平台** | `Pharmacology-Omics-Relational` | 25,857 方剂 + 496 个中药活性成分的 1,488 条统一 RNA-seq 扰动转录谱（支持 CMap/GSEA 逆向匹配肠癌差异基因） | 学术使用 | [入口](http://itcm.biotcm.net/) |
@@ -210,7 +210,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `L0-CRC-Core` | 🟢 AI-Ready | **GB/T 16751 中医临床诊疗术语国家标准（病/证/治法 + 仓内肠癌口语映射）** | `Clinical-Guideline-Standard` | GB/T 16751.1/2/3 国家标准官方入口 + 仓内 68 条肠癌口语四诊标准映射表 | CC BY 4.0（仓内映射表）；国标原文见国家标准全文公开系统 | [直达](../db/ontology/symptom_mapping_gbt.tsv) |
 | `L0-CRC-Core` | 🟢 AI-Ready | **NCI CTCAE v5.0 结直肠癌核心化疗毒副反应分级标准（仓内已物化）** | `Clinical-Guideline-Standard` | 6 类肠癌核心化疗毒副反应 × 24 条官方 CTCAE v5.0 分级判定标准 + NCIt/MedDRA 编码 | Public Domain (US NCI) | [直达](../db/ontology/ctcae_v5_oncology.tsv) |
-| `L0-CRC-Core` | 🟢 AI-Ready | **TCM-CRC 结直肠癌中西医结合开源 AI 数据包** | `Multimodal-Vision-Signal` | 292 例肠癌住院病案 + 5 例名家肠癌医案 + 345 条肠癌多轮问诊 + 41 条古籍病证条文 + 150 题肠癌医考与处方安全评测集 + 3,642 篇 PubMed 分类题录 + 727 条 IF>=10 问题 + CTCAE/证候/口语本体 | 分层：CC BY-NC-SA 4.0 / Public Domain / CC BY 4.0 | [直达](../db/packs/crc-tcm/) |
+| `L0-CRC-Core` | 🟢 AI-Ready | **TCM-CRC 结直肠癌中西医结合开源 AI 数据包** | `Multimodal-Vision-Signal` | 292 例肠癌住院病案 + 5 例名家肠癌医案 + 345 条肠癌多轮问诊 + 41 条古籍病证条文 + 150 题肠癌医考与处方安全评测集 + 19,651 条抗肠癌药理三元组 + 114 条肠道菌群互作三元组 + 3,642 篇 PubMed 分类题录 + 727 条 IF>=10 问题 + CTCAE/证候/口语本体 | 分层：CC BY-NC-SA 4.0 / Public Domain / CC BY 4.0 | [直达](../db/packs/crc-tcm/) |
 | `L0-CRC-Core` | 🟢 AI-Ready | **DongYuan 东垣中西医结合脾胃病诊疗框架** | `Portal-Index-Meta` | 面向脾胃/消化系统疾病的中西医双模型知识推理数据与代码 | 未标注 | [入口](https://github.com/DYJG-research/DongYuan) |
 | `L0-CRC-Core` | 🟢 AI-Ready | **ITCM 整合中医药药效转录组平台** | `Pharmacology-Omics-Relational` | 25,857 方剂 + 496 个中药活性成分的 1,488 条统一 RNA-seq 扰动转录谱（支持 CMap/GSEA 逆向匹配肠癌差异基因） | 学术使用 | [入口](http://itcm.biotcm.net/) |
 | `L0-CRC-Core` | 🟢 AI-Ready | **WHO ICD-11 第 26 章传统医学病证本体（TM1 & TM2）** | `Ontology-Terminology-Standard` | TM1 含 150 种传统医学疾病与 196 种证候编码（2025 新增 TM2），官方 REST API 支持本地容器离线部署 | CC BY-ND 3.0 IGO | [入口](https://icd.who.int/icdapi) |
@@ -288,7 +288,7 @@
 
 | 专病层级 | 质检 | 名称 | 数据类型 | 规模与内容 | 协议 | 入口 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `L0-CRC-Core` | 🟢 AI-Ready | **TCM-CRC 结直肠癌中西医结合开源 AI 数据包** | `Multimodal-Vision-Signal` | 292 例肠癌住院病案 + 5 例名家肠癌医案 + 345 条肠癌多轮问诊 + 41 条古籍病证条文 + 150 题肠癌医考与处方安全评测集 + 3,642 篇 PubMed 分类题录 + 727 条 IF>=10 问题 + CTCAE/证候/口语本体 | 分层：CC BY-NC-SA 4.0 / Public Domain / CC BY 4.0 | [直达](../db/packs/crc-tcm/) |
+| `L0-CRC-Core` | 🟢 AI-Ready | **TCM-CRC 结直肠癌中西医结合开源 AI 数据包** | `Multimodal-Vision-Signal` | 292 例肠癌住院病案 + 5 例名家肠癌医案 + 345 条肠癌多轮问诊 + 41 条古籍病证条文 + 150 题肠癌医考与处方安全评测集 + 19,651 条抗肠癌药理三元组 + 114 条肠道菌群互作三元组 + 3,642 篇 PubMed 分类题录 + 727 条 IF>=10 问题 + CTCAE/证候/口语本体 | 分层：CC BY-NC-SA 4.0 / Public Domain / CC BY 4.0 | [直达](../db/packs/crc-tcm/) |
 | `L0-CRC-Core` | 🔵 Web/API/DUA | **结直肠癌多中心前瞻性舌象诊断队列（Sun et al.）** | `Multimodal-Vision-Signal` | 多中心前瞻性结直肠癌临床舌象机器学习队列（*IEEE JBHI* 2026） | 受控申请 | [入口](https://pubmed.ncbi.nlm.nih.gov/40601462/) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **FDU-TC 舌裂图像数据集** | `Multimodal-Vision-Signal` | 舌裂纹图像 | 未标注 | [入口](https://github.com/pengjianqiang/FDU-TC) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **ShizhenGPT 多模态指令数据** | `Multimodal-Vision-Signal` | 文本/视觉/语音/ECG 共约 31.1 万条 | 未标注 | [入口](https://hf-mirror.com/datasets/FreedomIntelligence/TCM-Instruction-Tuning-ShizhenGPT) |

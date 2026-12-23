@@ -1,0 +1,99 @@
+{
+  "dictionary_id": "crc_pharmacology_kg",
+  "dataset_id": "tcm-crc-ai",
+  "title": "结直肠癌“方剂–中药–成分–靶点–细胞系”系统药理知识图谱数据字典",
+  "file_path": "db/packs/crc-tcm/pharmacology_links/crc_pharmacology_kg.tsv",
+  "sqlite_table": "crc_pharmacology_kg",
+  "format": "tsv",
+  "encoding": "utf-8",
+  "license": "Academic-Open (SymMap 2.0 / CancerHSP v1.3 / TCMIO attribution)",
+  "row_count": 19651,
+  "sha256": "c5b47d3fd61f7eed285832cb3566e39564a2c58ddc377f2728633633ffbf85c2",
+  "primary_key": "triple_id",
+  "join_keys": {
+    "crc_anchor": "contracts/ontology_alignment.json#disease_anchors / cell_line_anchors",
+    "source": "registry/catalog_tcm_crc.jsonl#id"
+  },
+  "fields": [
+    {
+      "name": "triple_id",
+      "type": "string",
+      "nullable": false,
+      "desc": "知识图谱三元组唯一主键"
+    },
+    {
+      "name": "head",
+      "type": "string",
+      "nullable": false,
+      "desc": "头实体名称（复方/单味中药/活性成分/肠道菌/代谢物）"
+    },
+    {
+      "name": "head_type",
+      "type": "string",
+      "nullable": false,
+      "desc": "头实体类型（Formula / Herb / Compound / GutMicrobe / MicrobialMetabolite / TargetGene）"
+    },
+    {
+      "name": "relation",
+      "type": "string",
+      "nullable": false,
+      "desc": "标准化语义关系谓词"
+    },
+    {
+      "name": "tail",
+      "type": "string",
+      "nullable": false,
+      "desc": "尾实体名称（靶基因/肠癌细胞系/疾病表型/肠道菌/通路）"
+    },
+    {
+      "name": "tail_type",
+      "type": "string",
+      "nullable": false,
+      "desc": "尾实体类型"
+    },
+    {
+      "name": "evidence",
+      "type": "string",
+      "nullable": false,
+      "desc": "实验 IC50、UniProt/InChIKey 或 PubMed PMID/DOI 实证溯源"
+    },
+    {
+      "name": "crc_anchor",
+      "type": "string",
+      "nullable": false,
+      "desc": "结直肠癌对齐锚点（MeSH:D015179 / CellLine / IO_Target）"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "nullable": false,
+      "desc": "上游注册表数据库 ID"
+    },
+    {
+      "name": "source_id",
+      "type": "string",
+      "nullable": false,
+      "desc": "上游原始关系/文献编号"
+    },
+    {
+      "name": "source_license",
+      "type": "string",
+      "nullable": false,
+      "desc": "上游开源/学术许可声明"
+    }
+  ],
+  "known_trap_ids": [],
+  "sample_record": {
+    "triple_id": "crc_pharm_00001",
+    "head": "(&#8722;)-Alloaromadendrene",
+    "head_type": "Compound",
+    "relation": "MODULATES_IMMUNO_ONCOLOGY_TARGET",
+    "tail": "TP53",
+    "tail_type": "TargetGene",
+    "evidence": "TCMIO IO relation #14876 (UniProt:P04637, type:Network-based prediction, InChIKey:ITYNGVSTWVVPIC-DHGKCCLASA-N)",
+    "crc_anchor": "IO_Target:TP53",
+    "source": "tcmio",
+    "source_id": "tcmio_it_14876",
+    "source_license": "Academic-Open (TCMIO)"
+  }
+}

@@ -411,6 +411,42 @@ def build_sqlite(
         bench_id, eval_track, question_type, question, options_json, explanation, source_dataset,
         content='crc_exam_bench', content_rowid='rowid'
     );
+
+    CREATE TABLE crc_pharmacology_kg (
+        triple_id TEXT PRIMARY KEY,
+        head TEXT NOT NULL,
+        head_type TEXT NOT NULL,
+        relation TEXT NOT NULL,
+        tail TEXT NOT NULL,
+        tail_type TEXT NOT NULL,
+        evidence TEXT,
+        crc_anchor TEXT NOT NULL,
+        source TEXT NOT NULL,
+        source_id TEXT NOT NULL,
+        source_license TEXT NOT NULL
+    );
+    CREATE VIRTUAL TABLE crc_pharmacology_kg_fts USING fts5(
+        triple_id, head, head_type, relation, tail, tail_type, evidence, crc_anchor, source,
+        content='crc_pharmacology_kg', content_rowid='rowid'
+    );
+
+    CREATE TABLE crc_microbiome_kg (
+        triple_id TEXT PRIMARY KEY,
+        head TEXT NOT NULL,
+        head_type TEXT NOT NULL,
+        relation TEXT NOT NULL,
+        tail TEXT NOT NULL,
+        tail_type TEXT NOT NULL,
+        evidence TEXT,
+        crc_anchor TEXT NOT NULL,
+        source TEXT NOT NULL,
+        source_id TEXT NOT NULL,
+        source_license TEXT NOT NULL
+    );
+    CREATE VIRTUAL TABLE crc_microbiome_kg_fts USING fts5(
+        triple_id, head, head_type, relation, tail, tail_type, evidence, crc_anchor, source,
+        content='crc_microbiome_kg', content_rowid='rowid'
+    );
     """)
 
     for it in items:
@@ -620,6 +656,40 @@ def build_sqlite(
     if ex_rows:
         cur.execute("INSERT INTO crc_exam_fts(crc_exam_fts) VALUES('rebuild')")
 
+    pharm_kg_cnt = 0
+    pharm_tsv = DB_DIR / "packs" / "crc-tcm" / "pharmacology_links" / "crc_pharmacology_kg.tsv"
+    if pharm_tsv.exists():
+        with pharm_tsv.open("r", encoding="utf-8") as f:
+            for row in csv.DictReader(f, delimiter="\t"):
+                cur.execute(
+                    "INSERT INTO crc_pharmacology_kg VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                    (
+                        row["triple_id"], row["head"], row["head_type"], row["relation"],
+                        row["tail"], row["tail_type"], row["evidence"], row["crc_anchor"],
+                        row["source"], row["source_id"], row["source_license"],
+                    ),
+                )
+                pharm_kg_cnt += 1
+        if pharm_kg_cnt:
+            cur.execute("INSERT INTO crc_pharmacology_kg_fts(crc_pharmacology_kg_fts) VALUES('rebuild')")
+
+    micro_kg_cnt = 0
+    micro_tsv = DB_DIR / "packs" / "crc-tcm" / "pharmacology_links" / "crc_microbiome_kg.tsv"
+    if micro_tsv.exists():
+        with micro_tsv.open("r", encoding="utf-8") as f:
+            for row in csv.DictReader(f, delimiter="\t"):
+                cur.execute(
+                    "INSERT INTO crc_microbiome_kg VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                    (
+                        row["triple_id"], row["head"], row["head_type"], row["relation"],
+                        row["tail"], row["tail_type"], row["evidence"], row["crc_anchor"],
+                        row["source"], row["source_id"], row["source_license"],
+                    ),
+                )
+                micro_kg_cnt += 1
+        if micro_kg_cnt:
+            cur.execute("INSERT INTO crc_microbiome_kg_fts(crc_microbiome_kg_fts) VALUES('rebuild')")
+
     conn.commit()
     conn.close()
     return {
@@ -637,6 +707,8 @@ def build_sqlite(
         "crc_classics_rag": len(cls_rows),
         "crc_master_cases": len(mc_rows),
         "crc_exam_bench": len(ex_rows),
+        "crc_pharmacology_kg": pharm_kg_cnt,
+        "crc_microbiome_kg": micro_kg_cnt,
     }
 
 

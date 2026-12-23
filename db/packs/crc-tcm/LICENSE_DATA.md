@@ -41,3 +41,8 @@
     - `MTCMB`、`TCM-BEST4SDT`、`TCM-Ladder`、`TCM-QA-datasets` 子集：`Apache-2.0`；
     - `TCMEval-PA`（肿瘤/有毒中药处方安全审核子集）与 `TCMEval-SDT` 子集：`CC BY 4.0`；
     - `TechTCM/TCMQA`（含 102 名执业中医师作答正确率基线子集）与 `taiwan-tcm-exam-data`（台湾中医师国考公开试题子集）：`Academic-Open`。
+
+## 6. 结直肠癌中药系统药理与肠道菌群知识图谱（`crc_pharmacology_kg.tsv` & `crc_microbiome_kg.tsv`）
+
+- **`pharmacology_links/crc_pharmacology_kg.tsv`**：整合自公开学术数据库 **SymMap 2.0**（`SMDE07348` `MeSH:D015179` & `SMDE07339` `MeSH:D003110`）、**CancerHSP v1.3**（肠癌细胞系实测 `IC50/ED50` 活性）与 **TCMIO**（肿瘤免疫靶点与中国药典复方关联），遵循上游开放学术研究协议（`Academic-Open`，须引用各自原始数据库文献）。
+- **`pharmacology_links/crc_microbiome_kg.tsv`**：基于本包 3,642 篇 PubMed 公开题录与 727 条 `IF>=10` 机制问题，对齐 `MeSH:D015179`（`GMrepo v3` 表型锚点）与 `gutMGene v2.0` 肠道菌–代谢物–宿主通路轴构建，每条边绑定精确 `PMID/DOI`，遵循 **`CC BY 4.0`**。
