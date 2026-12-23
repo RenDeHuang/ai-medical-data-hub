@@ -1,4 +1,4 @@
-# 结直肠癌（CRC）与肿瘤中医公开数据及多模态对齐专册
+# 结直肠癌（CRC）中医专病开源数据与药理菌群专册
 
 > 肿瘤中西医结合 AI 研究（辨证智能体、化疗减毒增效、网络药理学、肠道菌群–中药轴、舌诊预后）最痛的是“临床病案、分子靶点与西医队列分散在不同生态”。本专册将**本仓自托管的结直肠癌开源数据包**与全网核验可达的**抗肿瘤中药药理、菌群互作、肿瘤中医真实世界医案及配对西医结直肠癌队列**统一收齐。
 
@@ -33,18 +33,9 @@
 
 | 名称 | 官网 URL | 规模/内容 | 数据类型 | 门槛 | 许可证 | 特点/状态 |
 |---|---|---|---|---|---|---|
-| **TCM4NSCLC 非小细胞肺癌长程门诊医案集** | https://doi.org/10.5281/zenodo.18870277 | **3,790 例**名医结构化纵向门诊肿瘤病案（含汤剂+中成药任务及 10 类 NER 标注） | JSONL | 开放（Zenodo 直下） | 见 Zenodo（*Sci Data* 2026） | ✅ *Scientific Data* 2026-09 最新发表，**构建肿瘤长程复诊随访 Agent 的最佳同源模板** |
-| **TCMNSCLC 肺癌真实世界辨证医案** | https://hf-mirror.com/datasets/zhangxinxin0428/TCMNSCLC | 全标注肺癌辨证/治法/汤药/中成药推理集 | 结构化 | 开放 | 未标注 | ✅ HF 镜像直下 |
 | **DongYuan 东垣中西医结合脾胃病诊疗框架** | https://github.com/DYJG-research/DongYuan | 面向脾胃/消化系统疾病的中西医双模型知识推理数据与代码 | JSONL + 代码 | 开放 | 未标注 | ✅ 2026 开源，与结直肠癌术后脾虚/胃肠功能障碍直接相邻 |
 | **ScienceDB 中医证候指数评定量表 V1** | https://www.scidb.cn/en/detail?dataSetId=e26b47dcf53242689e511de2a037544c | 中医证候量化评定量表数据（元数据含结直肠肿瘤应用场景） | XLSX | 开放 | 见 ScienceDB | ✅ 2026-07 发布 |
 | **ScienceDB 中西医结合结直肠癌预后因果分析代码集** | https://doi.org/10.57760/sciencedb.0140t | 吉林省中西医结合医院肛肠/肿瘤团队 COADREAD 遗传因果与预后分析配套数据代码 | CSV + 代码 | 开放 | 见 ScienceDB | ✅ 2026 发布 |
 | **Evi-BERT 中医临床 RCT 证据抽取语料** | https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2024.1454945/full | 覆盖**结直肠癌**、中风等 11 个国家中医药优势病种共 **24,244 条**中文 RCT 证据标注与 113 条抽取规则 | 论文附表 + 申请 | 附表开放 / 全量联系作者 | CC BY（论文） | ⚠️ *Front AI* 2024，论文附表含规则与样例，全量内部语料需向通讯作者申请 |
 | **结直肠癌多中心前瞻性舌象诊断队列（Sun et al.）** | https://pubmed.ncbi.nlm.nih.gov/40601462/ | 多中心前瞻性结直肠癌临床舌象机器学习队列（*IEEE JBHI* 2026） | 论文受控队列 | 需联系作者 DUA | 受控申请 | 🔒 尚未公开图像直链，舌诊视觉预训练建议先用 `TMC-Tongue`（6,719 张）+ `ScienceDB 多标签舌象 v4` |
 | **结直肠癌术前中医证候–肠道菌群配对队列** | https://pmc.ncbi.nlm.nih.gov/articles/PMC10623286/ | **109 例**排除手术/化疗干扰的初治结直肠癌患者中医证型与粪便菌群测序研究 | 论文队列 | 需核查文末数据声明/申请 | 学术 | 🔒 PMID: 37928040，研究“证候–菌群”客观化的标准临床参照 |
-
-## 五、中西医多模态配对：西医结直肠癌公开基准锚点
-
-做高水平结直肠癌中医大模型或预后/分型研究时，可直接配对本仓库西医分册已收录的公开结直肠癌队列作为临床生存、基因组或病理对照：
-
-- **临床纵向与多组学大队列**（详见 [`../western/omics.md`](../western/omics.md) 与 [`../western/registries.md`](../western/registries.md)）：**TCGA-COAD / TCGA-READ**（NIH GDC 公开转录组/甲基化/突变/WSI/生存）与 **cBioPortal 结直肠癌公开队列群**（含 **MSK-CHORD 2024** 5,543 例结直肠癌纵向临床与靶向测序队列等 30+ 公开队列）。
-- **数字病理与内镜视觉基准**（详见 [`../western/imaging.md`](../western/imaging.md) 与 [`../benchmarks/imaging.md`](../benchmarks/imaging.md)）：**NCT-CRC-HE-100K / CRC-VAL-HE-7K**（100,000 + 7,180 张 H&E 结直肠癌组织病理切片块，9 类组织形态）及 **Kvasir-SEG / CVC-ClinicDB** 结肠镜息肉分割集。

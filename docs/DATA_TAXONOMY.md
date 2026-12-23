@@ -1,37 +1,48 @@
-# 数据全景说明书：有什么数据、怎么分类、AI 用途与数据类型矩阵
+# 中医 AI 数据库全景说明书：有什么数据、怎么分类、AI 用途与数据类型
 
-> 本文件由 `etl/compile_db.py` 实时统计生成，完整回答 **“仓库里有什么数据？怎么分类？给 AI 做什么用途？有哪些数据类型？”** 四大核心问题。当前数据库共收录 **478** 项去重核验数据源（中医 **176** 项 + 西医配对基线 **302** 项）及 **1 个编译就绪的本地 SQLite 全文检索库（`db/tcm_ai_hub.sqlite`）**。
+> 本仓库**纯粹聚焦中医药 AI 全栈数据与结直肠癌（CRC）中医专病数据**（已剔除无关泛西医目录）。当前由 `etl/compile_db.py` 实时统计的唯一事实源共收录 **176 项**去重核验中医数据源，并预编译为单文件全文检索库 `db/tcm_ai_hub.sqlite`。
 
-## 一、数据有什么？（两层资产：本地内置直查库 + 全网注册路由库）
+## 一、数据库里有什么？（全栈中医底座 + 结直肠癌首发专病包）
 
-1. **仓内直接内置、零外网秒查的结构化数据本体（`db/ontology/` + `db/packs/crc-tcm/` + `db/tcm_ai_hub.sqlite`）**：
-   - **中医公共本体与临床安全表（`db/ontology/`）**：1,027 条标准证候病机定义与典型四诊表现、148 项核心证候闭合词表、68 条患者口语主诉→`GB/T 16751` 标准四诊术语映射表、美国 NCI `CTCAE v5.0` 肿瘤化疗毒副反应 1–5 级客观判定表（含 NCIt/MedDRA 编码）、22 类中医肿瘤标准临床结局终点。
-   - **结直肠癌中西医结合首发专病基准包（`db/packs/crc-tcm/`）**：292 例真实脱敏结直肠癌住院病历（JSONL+TSV）、3,642 篇 PubMed 中医结直肠癌分类循证题录、727 条高影响因子（IF≥10）机制/临床问题集、6 大药理与肠道菌群数据库结直肠癌检索锚点。
-2. **全网实测核验数据源主注册表（`db/catalog_tcm.jsonl` 176 项 + `db/catalog_western.jsonl` 302 项）**：
-   - 覆盖古籍典籍、中药成分靶点、转录组/代谢组/毒理、肠道菌群、真实世界住院/门诊病历、名医处方、舌诊/药材/针灸三维视觉、大模型预训练与指令集、权威评测基准（含真实执业中医师基线）以及西医 MIMIC/TCGA/cBioPortal/OMOP 等配对基线。
+1. **结直肠癌（CRC）中医专病内置基准包（`db/packs/crc-tcm/`，克隆即查）**：
+   - **住院病案**：292 例真实脱敏结直肠癌中医住院记录（涵盖 290 名患者，含手术病理、免疫组化、四诊舌脉与标准证型，`CC BY-NC-SA 4.0`）。
+   - **循证文献与高分问题集**：3,642 篇 PubMed 中医药治疗结直肠癌分类循证表（研究类型/干预模态/临床问题）+ 727 条高影响因子（IF≥10）机制与临床问题抽取。
+   - **肠癌药理与菌群跨库锚点**：对接 `CancerHSP v1.3`（12 种肠癌细胞系抗癌中药筛选）、`TCMIO`（肿瘤免疫靶点）、`ITCM`（中药转录组）、`MicrobeTCM` 与 `gutMGene v2.0` / `GMrepo v3 (D015179)` 的标准检索锚点，以及结直肠癌化疗毒副反应（奥沙利铂神经毒性、化疗腹泻、手足综合征等）客观分级映射表。
+2. **跨病种中医公共本体库（`db/ontology/`，克隆即查）**：
+   - 1,027 条标准证候病机定义与典型四诊表现、148 项核心证候闭合词表、68 条患者日常口语→`GB/T 16751` 标准中医四诊术语映射表、22 类中医肿瘤标准临床终点。
+3. **全网全栈中医 AI 数据主目录（`db/catalog_tcm.jsonl`，176 项）**：
+   - 完整覆盖 **大模型预训练与微调语料、中医真实世界 EHR 病案与处方、执业中医师考试与评测基准、中医古籍数字化全文、中药成分靶点与毒理代谢、舌脉面诊与三维针灸多模态、中医临床编码标准**。
 
-## 二、数据类型是什么？（9 大物理与语义类型分布统计）
+## 二、数据类型是什么？（9 大数据类型统计与 JSON Schema 对照）
 
-| 数据类型编码 (`data_type`) | 类型定义与包含模态 | 中医数 | 西医数 | 合计 | 对应标准 Schema |
-| :--- | :--- | ---: | ---: | ---: | :--- |
-| `Structured-Clinical-EHR-Cohort` | 结构化临床病历与人群队列（住院/门诊病案、方剂处方记录、ICU EHR、肿瘤随访登记） | 18 | 51 | **69** | `clinical_case.schema.json` |
-| `Pharmacology-Omics-Relational` | 中药系统药理与多组学关系库（草药–成分–靶点、药效转录谱、入血代谢物、肠道菌群互作） | 29 | 45 | **74** | `kg_triple.schema.json` |
-| `Evaluation-Benchmark-QA` | 评测基准与医学考试集（执业医考真题、辨证/审方盲评集、多任务排行榜） | 16 | 5 | **21** | `sft_messages.schema.json` |
-| `Instruction-Dialogue-SFT` | 指令微调与医患对话流（多轮在线问诊、结构化问答对、思维链指令数据） | 19 | 7 | **26** | `sft_messages.schema.json` |
-| `Multimodal-Vision-Signal` | 四诊视觉、医学影像与生理信号（舌象/药材图像、针灸三维经穴与视频、病理/放射/ECG/EEG） | 23 | 100 | **123** | `catalog_entry.schema.json` |
-| `Unstructured-Text-Corpus` | 非结构化典籍与文献长文本（古籍全文、医学教材、PubMed 循证题录语料） | 17 | 24 | **41** | `pretrain_corpus.schema.json` |
-| `Ontology-Terminology-Standard` | 临床术语、编码标准与安全分级（GB/T 16751、WHO ICD-11 TM1/TM2、SNOMED-TCM、OMOP/FHIR、CTCAE v5.0） | 13 | 19 | **32** | `kg_triple.schema.json` |
-| `Knowledge-Graph-Triples` | 实体关系知识图谱（症状/方药/疾病大规模三元组与 RDF 图谱） | 13 | 0 | **13** | `kg_triple.schema.json` |
-| `Portal-Index-Meta` | 综合数据库注册中心与文献平台（NGDC、ScienceDB、国家健康数据中心等元入口） | 28 | 51 | **79** | `catalog_entry.schema.json` |
+| 数据类型编码 (`data_type`) | 包含的中医数据形态 | 收录数量 | 标准契约 (`schemas/`) |
+| :--- | :--- | ---: | :--- |
+| `Pharmacology-Omics-Relational` | 中药系统药理、组学与肠道菌群关系库（草药–成分–靶点、抗癌细胞系活性、药效转录谱、入血代谢与菌群互作） | **29** | `kg_triple.schema.json` |
+| `Multimodal-Vision-Signal` | 四诊多模态图像与三维空间数据（标准化舌象、中药材图、针灸 3D 经穴坐标与推拿针灸动作视频） | **23** | `catalog_entry.schema.json` |
+| `Instruction-Dialogue-SFT` | 大模型指令微调与医患问诊对话流（真实多轮中医问诊、精校问答对、方药解释指令） | **19** | `sft_messages.schema.json` |
+| `Structured-Clinical-EHR-Cohort` | 中医临床电子病历（EHR）与处方队列（结直肠癌住院病案、专科门诊纵向复诊记录、带处方脱敏病历、体质量表） | **18** | `clinical_case.schema.json` |
+| `Unstructured-Text-Corpus` | 中医古籍典籍与循证文献语料（700+ 古医籍全文、中医教材预训练语料、结直肠癌中医 PubMed 循证题录） | **17** | `pretrain_corpus.schema.json` |
+| `Evaluation-Benchmark-QA` | 中医执业考试与大模型评测集（国家医考/药师考题、辨证思维评测、处方审核题库、执业中医师对照基线） | **16** | `sft_messages.schema.json` |
+| `Ontology-Terminology-Standard` | 中医临床术语、病证编码与毒副反应标准（GB/T 16751、WHO ICD-11 TM1、SNOMED-TCM、肿瘤化疗 CTCAE 分级） | **13** | `kg_triple.schema.json` |
+| `Knowledge-Graph-Triples` | 中医药实体关系知识图谱（千万级症状/证候/方药三元组、妇科与古籍溯源知识图谱） | **13** | `kg_triple.schema.json` |
+| `Portal-Index-Meta` | 中医药权威数据中心与注册检索门户（中国中医科学院平台、NGDC 中医库、ScienceDB、国家人口健康数据中心） | **28** | `catalog_entry.schema.json` |
 
-## 三、怎么分类与分级托管？（四维正交检索体系）
+## 三、怎么按中医学科与模态分类？（15 个专科子域分布）
 
-每条数据记录在 `db/catalog_*.jsonl` 和 `db/tcm_ai_hub.sqlite` 中均按 4 个正交轴同时打标，AI 可按任意组合过滤：
-- **轴 1 — 医学体系与专科域（`medical_system` × `domain`）**：`tcm`（细分结直肠癌与肿瘤 `crc-oncology`、网络药理 `herb-targets`、临床病案 `clinical-ehr`、方剂 `formulas`、证候本体 `syndrome-ontology`、四诊视觉 `tongue-pulse-vlm` 等 15 个子域）与 `western`（细分重症 EHR、人群队列、肿瘤登记、多组学、影像、生理信号等 19 个子域）。
-- **轴 2 — AI 生命周期用途（`ai_tasks`）**：`CPT`（继续预训练）、`SFT`（指令与问诊微调）、`RAG-KG`（知识图谱与循证检索）、`Agent-EHR`（临床辨证处方智能体）、`VLM`（多模态视觉与信号）、`Eval`（评测基准）。
-- **轴 3 — 数据物理类型（`data_type`）**：如上表所示的 9 类结构化/非结构化/多模态类型。
-- **轴 4 — 托管层级与质检徽章（`hosting_tier` × `quality_badge`）**：
-  - `Tier-A-InRepo`（`🟢 AI-Ready`）：仓内 `db/` 直接托管干净的 UTF-8 JSONL/TSV/SQLite，零网络依赖即读。
-  - `Tier-B-OpenDownload`（`🟢 AI-Ready` / `🟡 Raw-Open`）：GitHub / HuggingFace / Zenodo / ScienceDB / Dryad 公开直下，存在编码或错位问题的库由 `etl/pull_and_clean.py` 一键修复。
-  - `Tier-C-WebOrDUA`（`🔵 Web/API/DUA`）：在线药理查询平台、REST API 或需签署数据使用协议（PhysioNet DUA / 天池承诺书）的受控临床队列。
-  - `Tier-D-BrokenOrDemo`（`🔴 Demo/Offline`）：实测仅放空壳代码/样例或原站下线资源，保留记录用于排雷避坑并指引 Zenodo/镜像平替。
+| 专科域编码 (`domain`) | 收录数 | 对应人类查阅分册 |
+| :--- | ---: | :--- |
+| `herb-targets` | 26 | [`docs/tcm/herb_targets.md`](tcm/herb_targets.md) |
+| `nlp-llm-kg` | 22 | [`docs/tcm/nlp.md`](tcm/nlp.md) |
+| `clinical-ehr` | 21 | [`docs/tcm/ehr_cases.md`](tcm/ehr_cases.md) |
+| `crc-oncology` | 18 | 🌟 [`docs/tcm/crc_oncology.md`](tcm/crc_oncology.md) |
+| `benchmarks-exam` | 18 | [`docs/tcm/benchmarks.md`](tcm/benchmarks.md) |
+| `formulas` | 10 | [`docs/tcm/formulas.md`](tcm/formulas.md) |
+| `meta-registry` | 10 | [`docs/tcm/index.md`](tcm/index.md) |
+| `classics` | 9 | [`docs/tcm/classics.md`](tcm/classics.md) |
+| `tongue-pulse-vlm` | 9 | [`docs/tcm/tongue_pulse.md`](tcm/tongue_pulse.md) |
+| `acupuncture` | 7 | [`docs/tcm/acupuncture.md`](tcm/acupuncture.md) |
+| `east-asia` | 7 | [`docs/tcm/east_asia.md`](tcm/east_asia.md) |
+| `syndrome-ontology` | 6 | [`docs/tcm/syndrome.md`](tcm/syndrome.md) |
+| `metabolism-tox` | 5 | [`docs/tcm/metabolism_tox.md`](tcm/metabolism_tox.md) |
+| `pharmacopoeia` | 5 | [`docs/tcm/pharmacopoeia.md`](tcm/pharmacopoeia.md) |
+| `masters-cases` | 3 | [`docs/tcm/masters_cases.md`](tcm/masters_cases.md) |

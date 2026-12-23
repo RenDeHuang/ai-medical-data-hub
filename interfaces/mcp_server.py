@@ -13,11 +13,10 @@ SQLITE_PATH = ROOT / "db" / "tcm_ai_hub.sqlite"
 TOOLS = [
     {
         "name": "search_datasets",
-        "description": "Search verified TCM and Western medical AI datasets by system (tcm/western/all), AI task (CPT/SFT/RAG-KG/Agent-EHR/VLM/Eval), data_type, or keyword.",
+        "description": "Search 176 verified TCM AI datasets (Training, EHR, Exams, Classics, Pharmacology, VLM & Colorectal Cancer) by AI task (CPT/SFT/RAG-KG/Agent-EHR/VLM/Eval), data_type, or keyword.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "system": {"type": "string", "enum": ["tcm", "western", "all"], "default": "tcm"},
                 "ai_task": {"type": "string", "enum": ["CPT", "SFT", "RAG-KG", "Agent-EHR", "VLM", "Eval"]},
                 "data_type": {"type": "string"},
                 "keyword": {"type": "string"},
@@ -79,10 +78,6 @@ def call_tool(name: str, args: dict) -> object:
     c = conn_db()
     if name == "search_datasets":
         clauses, params = ["1=1"], []
-        sys_val = args.get("system", "tcm")
-        if sys_val and sys_val != "all":
-            clauses.append("medical_system = ?")
-            params.append(sys_val)
         if args.get("ai_task"):
             clauses.append("(',' || ai_tasks_csv || ',') LIKE ?")
             params.append(f"%,{args['ai_task']},%")
@@ -95,7 +90,7 @@ def call_tool(name: str, args: dict) -> object:
             params.extend([kw, kw, kw, kw])
         params.append(int(args.get("limit", 10)))
         rows = c.execute(
-            f"SELECT id, medical_system, name, domain, data_type, ai_tasks_csv, hosting_tier, quality_badge, scale, access, license, primary_url, notes FROM catalog WHERE {' AND '.join(clauses)} ORDER BY hosting_tier, name LIMIT ?",
+            f"SELECT id, name, domain, data_type, ai_tasks_csv, hosting_tier, quality_badge, scale, access, license, primary_url, notes FROM catalog WHERE {' AND '.join(clauses)} ORDER BY hosting_tier, name LIMIT ?",
             params,
         ).fetchall()
         return [dict(r) for r in rows]

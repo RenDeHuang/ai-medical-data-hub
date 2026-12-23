@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cli.py — Unified AI & Human Query CLI for ai-medical-data-hub (backed by db/tcm_ai_hub.sqlite)."""
+"""cli.py — Pure-TCM & Colorectal Cancer AI Database CLI (backed by db/tcm_ai_hub.sqlite)."""
 from __future__ import annotations
 
 import argparse
@@ -24,42 +24,38 @@ def get_conn() -> sqlite3.Connection:
 def cmd_stats(args: argparse.Namespace) -> None:
     conn = get_conn()
     summary = {
-        "catalog_by_system": dict(conn.execute("SELECT medical_system, COUNT(*) FROM catalog GROUP BY medical_system").fetchall()),
-        "tcm_by_data_type": dict(conn.execute("SELECT data_type, COUNT(*) FROM catalog WHERE medical_system='tcm' GROUP BY data_type ORDER BY COUNT(*) DESC").fetchall()),
-        "all_by_data_type": dict(conn.execute("SELECT data_type, COUNT(*) FROM catalog GROUP BY data_type ORDER BY COUNT(*) DESC").fetchall()),
-        "tcm_by_tier": dict(conn.execute("SELECT hosting_tier, COUNT(*) FROM catalog WHERE medical_system='tcm' GROUP BY hosting_tier ORDER BY hosting_tier").fetchall()),
+        "total_tcm_catalog_sources": conn.execute("SELECT COUNT(*) FROM catalog").fetchone()[0],
+        "by_data_type": dict(conn.execute("SELECT data_type, COUNT(*) FROM catalog GROUP BY data_type ORDER BY COUNT(*) DESC").fetchall()),
+        "by_domain": dict(conn.execute("SELECT domain, COUNT(*) FROM catalog GROUP BY domain ORDER BY COUNT(*) DESC").fetchall()),
+        "by_hosting_tier": dict(conn.execute("SELECT hosting_tier, COUNT(*) FROM catalog GROUP BY hosting_tier ORDER BY hosting_tier").fetchall()),
         "builtin_tables": {
             "syndromes_kb": conn.execute("SELECT COUNT(*) FROM syndromes").fetchone()[0],
             "symptom_mappings_gbt": conn.execute("SELECT COUNT(*) FROM symptom_mappings").fetchone()[0],
-            "ctcae_v5_grades": conn.execute("SELECT COUNT(*) FROM ctcae_grades").fetchone()[0],
-            "crc_inpatient_cases": conn.execute("SELECT COUNT(*) FROM crc_clinical_cases").fetchone()[0],
-            "crc_pubmed_classified": conn.execute("SELECT COUNT(*) FROM crc_literature").fetchone()[0],
+            "crc_chemo_ctcae_grades": conn.execute("SELECT COUNT(*) FROM ctcae_grades").fetchone()[0],
+            "crc_tcm_inpatient_cases": conn.execute("SELECT COUNT(*) FROM crc_clinical_cases").fetchone()[0],
+            "crc_tcm_pubmed_classified": conn.execute("SELECT COUNT(*) FROM crc_literature").fetchone()[0],
         },
     }
     if args.json:
         print(json.dumps(summary, ensure_ascii=False, indent=2))
         return
-    print("=== AI Medical & TCM Data Hub — Live SQLite Database Stats ===")
-    print(f"Catalog Sources : TCM = {summary['catalog_by_system'].get('tcm', 0)} | Western = {summary['catalog_by_system'].get('western', 0)} | Total = {sum(summary['catalog_by_system'].values())}")
-    print("Built-in Tables :", json.dumps(summary["builtin_tables"], ensure_ascii=False))
-    print("\n[TCM Resources by Data Type]")
-    for k, v in summary["tcm_by_data_type"].items():
+    print("=== AI-Native TCM Data Hub (Core & Colorectal Cancer) — Database Stats ===")
+    print(f"Total Verified TCM Datasets / Databases : {summary['total_tcm_catalog_sources']}")
+    print("Built-in Ready-to-Query SQLite Tables   :", json.dumps(summary["builtin_tables"], ensure_ascii=False))
+    print("\n[By Data Type]")
+    for k, v in summary["by_data_type"].items():
         print(f"  {k:<34} {v:>4}")
-    print("\n[All Resources (TCM + Western) by Data Type]")
-    for k, v in summary["all_by_data_type"].items():
-        print(f"  {k:<34} {v:>4}")
-    print("\n[TCM Resources by Hosting Tier]")
-    for k, v in summary["tcm_by_tier"].items():
+    print("\n[By TCM Domain]")
+    for k, v in summary["by_domain"].items():
+        print(f"  {k:<24} {v:>4}")
+    print("\n[By Hosting Tier]")
+    for k, v in summary["by_hosting_tier"].items():
         print(f"  {k:<24} {v:>4}")
 
 
 def cmd_search(args: argparse.Namespace) -> None:
     conn = get_conn()
-    clauses = ["1=1"]
-    params: list[object] = []
-    if args.system and args.system != "all":
-        clauses.append("medical_system = ?")
-        params.append(args.system)
+    clauses, params = ["1=1"], []
     if args.task:
         clauses.append("(',' || ai_tasks_csv || ',') LIKE ?")
         params.append(f"%,{args.task},%")
@@ -80,10 +76,10 @@ def cmd_search(args: argparse.Namespace) -> None:
     if args.json:
         print(json.dumps(rows, ensure_ascii=False, indent=2))
         return
-    print(f"Matched {len(rows)} record(s):")
+    print(f"Matched {len(rows)} TCM dataset(s):")
     for r in rows:
         print(f"- [{r['quality_badge']}] {r['name']} ({r['id']})")
-        print(f"    System: {r['medical_system']} | Domain: {r['domain']} | Type: {r['data_type']} | Tasks: {r['ai_tasks_csv']}")
+        print(f"    Domain: {r['domain']} | Type: {r['data_type']} | AI Tasks: {r['ai_tasks_csv']}")
         print(f"    Scale : {r['scale']} | Access: {r['access']} | License: {r['license']}")
         print(f"    URL   : {r['primary_url']}")
 
@@ -100,7 +96,7 @@ def cmd_verify(_: argparse.Namespace) -> None:
     conn = get_conn()
     cat_cnt = conn.execute("SELECT COUNT(*) FROM catalog").fetchone()[0]
     crc_cnt = conn.execute("SELECT COUNT(*) FROM crc_clinical_cases").fetchone()[0]
-    print(f"[PASS] SQLite DB online: {cat_cnt} catalog entries, {crc_cnt} CRC inpatient cases.")
+    print(f"[PASS] Pure-TCM SQLite DB online: {cat_cnt} TCM catalog entries, {crc_cnt} CRC TCM inpatient cases.")
     for manifest in sorted((ROOT / "db" / "packs").glob("*/MANIFEST.sha256")):
         pack_dir = manifest.parent
         lines = [ln.strip() for ln in manifest.read_text(encoding="utf-8").splitlines() if ln.strip()]
@@ -113,7 +109,7 @@ def cmd_verify(_: argparse.Namespace) -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="AI Medical Data Hub Unified Database CLI")
+    ap = argparse.ArgumentParser(description="TCM AI Data Hub Unified Database CLI")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p_st = sub.add_parser("stats")
@@ -121,10 +117,9 @@ def main() -> None:
     p_st.set_defaults(func=cmd_stats)
 
     p_se = sub.add_parser("search")
-    p_se.add_argument("--system", choices=["tcm", "western", "all"], default="tcm")
     p_se.add_argument("--task", help="CPT | SFT | RAG-KG | Agent-EHR | VLM | Eval")
     p_se.add_argument("--type", help="data_type filter")
-    p_se.add_argument("--domain", help="domain filter")
+    p_se.add_argument("--domain", help="domain filter (e.g. crc-oncology, clinical-ehr, classics, benchmarks-exam)")
     p_se.add_argument("--keyword", help="keyword filter")
     p_se.add_argument("--limit", type=int, default=30)
     p_se.add_argument("--json", action="store_true")

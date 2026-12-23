@@ -24,10 +24,7 @@
     },
     "medical_system": {
       "type": "string",
-      "enum": [
-        "tcm",
-        "western"
-      ]
+      "const": "tcm"
     },
     "name": {
       "type": "string",

@@ -1,19 +1,19 @@
-# 中医与中西医 AI 数据集任务选型总表 (AI-Task Dataset Router)
+# 中医药 AI 数据集全栈任务选型总表 (TCM-for-AI Task Router)
 
-> 本视图由 `python3 etl/compile_db.py` 从 [`../db/catalog_tcm.jsonl`](../db/catalog_tcm.jsonl)（**176** 项中医资源）与 [`../db/catalog_western.jsonl`](../db/catalog_western.jsonl)（**302** 项西医配对资源）自动编译生成。
+> 本视图由 `python3 etl/compile_db.py` 从唯一事实源 [`../db/catalog_tcm.jsonl`](../db/catalog_tcm.jsonl)（共 **176** 项纯中医及结直肠癌专病资源）自动编译生成，全面覆盖**大模型训练（预训练/指令问诊）、中医 EHR 病案、执业考试评测、古籍全文、中药药理菌群与四诊多模态**。
 
-| AI 服务任务 | 中医资源数 | 西医配对数 | 合计 | 中医首选开箱即用推荐 |
-| :--- | ---: | ---: | ---: | :--- |
-| **1. 继续预训练语料** (`CPT`) | 19 | 41 | **60** | `ShizhenGPT-Pretrain` (3256本书+5B网页图文)、`BAAI IndustryCorpus2 中医药`、`classical-tcm-canon` (115部) |
-| **2. 指令微调与多轮问诊** (`SFT`) | 31 | 9 | **40** | `Baize-TCM V3` (15.7万QA)、`CMtMedQA` (7万多轮问诊)、`ShizhenGPT-SFT` (31万多模态)、`SylvanL-TCM-SFT` |
-| **3. 知识图谱与检索增强** (`RAG-KG`) | 91 | 107 | **198** | `HERB 2.0`、`SymMap 2.0`、`NPASS 3.0`、`CancerHSP v1.3`、`DCABM-TCM` (API)、`TCMM` (344万关系)、`db/ontology/` |
-| **4. 临床辨证处方智能体与真实病案** (`Agent-EHR`) | 53 | 99 | **152** | [`db/packs/crc-tcm`](../db/packs/crc-tcm/) (结直肠癌292例病案+循证表)、`TCM-SD` (5.4万病历)、`TCM4NSCLC` (3790例肺癌)、`TCM-DiagCommit` |
-| **5. 四诊多模态视觉与生理信号** (`VLM`) | 21 | 119 | **140** | `TMC-Tongue` (6719张舌象)、`ScienceDB 上中医多标签舌象 v4`、`Acu361` (361穴位3D坐标)、`TCM-Ladder` |
-| **6. 评测基准与人类医师对齐** (`Eval`) | 35 | 103 | **138** | `LingLanMedBench` (2.56万题)、`TechTCM/TCMQA` (3.8万题+102名中医师62.1%基线)、`Fu_TCM`、`TCMEval-SDT/PA`、`TCM-BEST4SDT` |
+| AI 服务任务 | 收录资源数 | 首选开箱即用标杆 |
+| :--- | ---: | :--- |
+| **1. 继续预训练与古籍语料** (`CPT`) | **19** | `ShizhenGPT-Pretrain` (3256本书+5B网页+135万图)、`BAAI IndustryCorpus2 中医药`、`classical-tcm-canon` (115部经典)、`TCM-Ancient-Books` (700部) |
+| **2. 指令微调与多轮问诊训练** (`SFT`) | **31** | `Baize-TCM V3` (15.7万精校QA)、`CMtMedQA` (7万多轮问诊)、`ShizhenGPT-SFT` (31万多模态)、`SylvanL-TCM-SFT` (1.28万国标术语方药) |
+| **3. 中药药理、菌群与知识图谱** (`RAG-KG`) | **91** | `HERB 2.0`、`SymMap 2.0`、`NPASS 3.0`、`CancerHSP v1.3` (抗肠癌药理)、`TCMIO`、`gutMGene v2.0`、`DCABM-TCM` (API)、`db/ontology/` |
+| **4. 中医临床 EHR、方剂处方与结直肠癌智能体** (`Agent-EHR`) | **53** | [`db/packs/crc-tcm`](../db/packs/crc-tcm/) (结直肠癌292例住院病案+循证表)、`TCM-SD` (5.4万病历)、`TCM4NSCLC` (3790例门诊随访)、`QLU-NLP` (1500例处方病历)、`TCM-DiagCommit` |
+| **5. 四诊多模态视觉与针灸空间** (`VLM`) | **21** | `TMC-Tongue` (6719张病理舌象)、`ScienceDB 上中医多标签舌象 v4`、`Acu361` (361穴位3D坐标)、`TCM-Ladder` (8802视觉题+药材图+视频) |
+| **6. 中医考试与能力评测基准** (`Eval`) | **35** | `LingLanMedBench` (2.56万题 CC-BY)、`TechTCM/TCMQA` (3.8万题+102名中医师62.1%基线)、`Fu_TCM`、`TCMEval-SDT/PA`、`TCM-BEST4SDT`、台湾中医国考 |
 
-## 1. 继续预训练语料 (Continual Pretraining / CPT) — 中医与中西医结合资源（19 项）
+## 1. 继续预训练与古籍语料 (Continual Pretraining & Classics / CPT)（19 项）
 
-> 面向基座大模型领域知识注入：中医古籍典籍全文、教材百科、生物医学文献与图文交错预训练流
+> 古籍经典全文（内经/伤寒/金匮/温病等）、中医高校教材、行业清洗语料与多模态图文交错预训练流
 
 | 质检 | 数据集 / 数据库 | 数据类型 (`data_type`) | 规模与内容 | 门槛 / 协议 | 入口 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -37,9 +37,9 @@
 | 🔴 Demo/Offline | **OpenTCM 古籍溯源应用仓（注意与妇科 KG 同名区分）** | `Knowledge-Graph-Triples` | 古籍检索溯源工程框架（预期本地 160k_index.jsonl） | 开放 / 未标注 | [入口](https://github.com/XY1123-TCM/OpenTCM) |
 | 🔴 Demo/Offline | **书同文 · 中华医典** | `Unstructured-Text-Corpus` | 书同文古籍数字化（中华医典为其产品） | 付费/机构 / 商业 | [入口](http://www.unihan.com.cn/) |
 
-## 2. 指令微调与多轮问诊 (Instruction Tuning & Dialogue / SFT) — 中医与中西医结合资源（31 项）
+## 2. 指令微调与多轮问诊训练 (Instruction Tuning & Dialogue / SFT)（31 项）
 
-> 面向临床追问与思维链对齐：单轮知识问答、真实医患多轮问诊、名老中医辨证推理链指令集
+> 中医单轮知识问答、真实医患多轮问诊对话、国标术语解释与名医辨证思维链（CoT）微调集
 
 | 质检 | 数据集 / 数据库 | 数据类型 (`data_type`) | 规模与内容 | 门槛 / 协议 | 入口 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -75,9 +75,9 @@
 | 🔵 Web/API/DUA | **MedDialog 中英医疗对话** | `Instruction-Dialogue-SFT` | 中文约 110 万场医患对话 | 注册（gated） / 需同意 HF 条款 | [入口](https://hf-mirror.com/datasets/medical_dialog（gated) |
 | 🔵 Web/API/DUA | **TCM-Ladder** | `Evaluation-Benchmark-QA` | 多模态 QA | 开放 / 未标注 | [入口](https://tcmladder.com) |
 
-## 3. 知识图谱与检索增强 (Knowledge Graph, Pharmacology & RAG) — 中医与中西医结合资源（91 项）
+## 3. 中药药理、菌群与知识图谱 (Pharmacology, Microbiome & RAG-KG)（91 项）
 
-> 面向外部循证与靶点推理：草药–成分–靶点–疾病库、转录组/代谢组/肠道菌群库、药典与国际术语本体
+> 草药–成分–靶点–疾病库、抗肠癌药理库、药效转录谱、入血毒理、肠道菌群互作、药典与证候本体
 
 | 质检 | 数据集 / 数据库 | 数据类型 (`data_type`) | 规模与内容 | 门槛 / 协议 | 入口 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -173,9 +173,9 @@
 | 🔴 Demo/Offline | **TCMSP / TCMSP 2.3** | `Pharmacology-Omics-Relational` | 草药–成分–靶点–疾病 + ADME/OB/DL 参数 | 开放（邮箱注册下载） / 学术使用 | [入口](https://tcmsp-e.com/tcmsp.php) |
 | 🔴 Demo/Offline | **TM-MC 东北亚传统药物成分库** | `Pharmacology-Omics-Relational` | v1 约 536 药材，2.0 约 3.4 万化合物 | — / 未标注 | [入口](http://informatics.kiom.re.kr/compound/) |
 
-## 4. 临床辨证处方智能体与真实病案 (Clinical Agent & EHR) — 中医与中西医结合资源（53 项）
+## 4. 中医临床 EHR、方剂处方与结直肠癌智能体 (Clinical EHR & CRC Agent)（53 项）
 
-> 面向诊疗闭环执行：真实脱敏住院/门诊病案、结直肠癌首发专病包、处方生成、化疗不良反应与临床队列
+> 结直肠癌首发住院病案包（292例）、真实世界脱敏中医住院/门诊病历、名医处方与分步辨证决策集
 
 | 质检 | 数据集 / 数据库 | 数据类型 (`data_type`) | 规模与内容 | 门槛 / 协议 | 入口 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -233,9 +233,9 @@
 | 🔵 Web/API/DUA | **TCMSSD 中医证候标准化数据库** | `Ontology-Terminology-Standard` | 证候标准化 | 开放 / 未标注 | [入口](http://tcmssd.ratcm.cn/) |
 | 🔵 Web/API/DUA | **古籍方剂核心数据集 V1.0（中国中医科学院）** | `Ontology-Terminology-Standard` | 双人核验的标准化古籍方剂与病案核心记录 | 注册申请（国家人口健康科学数据中心） / PHDA 协议 | [入口](https://www.ncmi.cn/phda/dataDetails.do?id=CSTR:17970.11.A008X.202601.4.V1.0&language=en) |
 
-## 5. 四诊多模态视觉与生理信号 (Multimodal Vision & Biosignals / VLM) — 中医与中西医结合资源（21 项）
+## 5. 四诊多模态视觉与针灸空间 (Tongue / Face / Herb / Acupoint VLM)（21 项）
 
-> 面向望闻问切感知建模：标准化舌象分割检测、药材识别、针灸三维经穴与动作视频、西医放射病理信号
+> 标准化舌象分割与病理多标签图像、中药材视觉图、针灸 361 穴位三维坐标与操作视频
 
 | 质检 | 数据集 / 数据库 | 数据类型 (`data_type`) | 规模与内容 | 门槛 / 协议 | 入口 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -261,9 +261,9 @@
 | 🔵 Web/API/DUA | **书格 Shuge** | `Multimodal-Vision-Signal` | 高清古籍影像（含中医典籍） | 开放 / 多为公有领域 | [入口](https://www.shuge.org/) |
 | 🔵 Web/API/DUA | **结直肠癌多中心前瞻性舌象诊断队列（Sun et al.）** | `Multimodal-Vision-Signal` | 多中心前瞻性结直肠癌临床舌象机器学习队列（*IEEE JBHI* 2026） | 需联系作者 DUA / 受控申请 | [入口](https://pubmed.ncbi.nlm.nih.gov/40601462/) |
 
-## 6. 评测基准与人类医师对齐 (Evaluation Benchmarks & Human Baselines) — 中医与中西医结合资源（35 项）
+## 6. 中医考试与能力评测基准 (TCM Licensing Exams & Benchmarks / Eval)（35 项）
 
-> 面向模型能力客观量化：执业医师考题、分步辨证评测、处方安全审核及真实执业中医师对照基线
+> 国家与台湾执业中医师考题、考研真题、辨证论治评测、处方安全审核基准及执业中医师人类基线
 
 | 质检 | 数据集 / 数据库 | 数据类型 (`data_type`) | 规模与内容 | 门槛 / 协议 | 入口 |
 | :--- | :--- | :--- | :--- | :--- | :--- |

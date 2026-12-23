@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use this dataset registry, converters, or the TCM-CRC open data pack in your research, please cite this repository and the corresponding upstream primary datasets."
-title: "AI Medical Data Hub: AI-Ready Traditional Chinese & Integrative Medicine Open Dataset Registry and Disease Packs"
+message: "If you use this TCM AI database, ETL cleaners, or the Colorectal Cancer TCM (crc-tcm) open data pack in your research, please cite this repository and the corresponding upstream datasets."
+title: "AI-Native TCM Data Hub: Comprehensive Traditional Chinese Medicine AI Database and Colorectal Cancer Benchmark Pack"
 type: dataset
 authors:
   - family-names: "Huang"
@@ -13,7 +13,7 @@ keywords:
   - "Medical AI"
   - "Large Language Models"
   - "Colorectal Cancer"
+  - "Clinical EHR"
   - "Syndrome Differentiation"
-  - "Clinical Agents"
 date-released: "2026-12-23"
-version: "2.0.0"
+version: "2.2.0"
