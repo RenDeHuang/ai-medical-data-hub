@@ -1,0 +1,197 @@
+{
+  "dictionary_id": "crc_master_cases",
+  "dataset_id": "tcm-crc-ai",
+  "title": "中医名家结直肠癌结构化医案数据字典（TCM-Symptom-NER 伪 JSON 修复版）",
+  "file_path": "db/packs/crc-tcm/clinical_cases/crc_master_cases.jsonl",
+  "sqlite_table": "crc_master_cases",
+  "format": "jsonl",
+  "encoding": "utf-8",
+  "license": "Academic-Open (TCM-Symptom-NER)",
+  "row_count": 5,
+  "sha256": "836c2c7bd668ee72cbac333cbbdce9c535b9b4aff684b0ed8f79f8bf58614759",
+  "primary_key": "case_id",
+  "join_keys": {
+    "syndromes": "db/ontology/syndromes_1027.jsonl#Name"
+  },
+  "fields": [
+    {
+      "name": "schema",
+      "type": "const(clinical_case.v1)",
+      "nullable": false,
+      "desc": "遵循 schemas/clinical_case.schema.json"
+    },
+    {
+      "name": "dataset",
+      "type": "string",
+      "nullable": false,
+      "desc": "tcm-symptom-ner"
+    },
+    {
+      "name": "case_id",
+      "type": "string",
+      "nullable": false,
+      "desc": "医案唯一主键"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "nullable": false,
+      "desc": "医案标题与治法方名"
+    },
+    {
+      "name": "disease_tcm",
+      "type": "string",
+      "nullable": false,
+      "desc": "中医病名"
+    },
+    {
+      "name": "disease_western",
+      "type": "string",
+      "nullable": false,
+      "desc": "西医诊断（直肠癌/结肠癌）"
+    },
+    {
+      "name": "chief_complaint",
+      "type": "string",
+      "nullable": false,
+      "desc": "主症摘要"
+    },
+    {
+      "name": "present_illness",
+      "type": "string",
+      "nullable": false,
+      "desc": "完整医案病程与按语"
+    },
+    {
+      "name": "four_exams",
+      "type": "object",
+      "nullable": false,
+      "desc": "结构化舌脉（已校验并修复舌脉颠倒）"
+    },
+    {
+      "name": "syndromes",
+      "type": "array<string>",
+      "nullable": false,
+      "desc": "证候列表"
+    },
+    {
+      "name": "treatment_rule",
+      "type": "string",
+      "nullable": false,
+      "desc": "代表方剂/治法"
+    },
+    {
+      "name": "prescription_herbs",
+      "type": "array<string>",
+      "nullable": false,
+      "desc": "处方中药列表"
+    },
+    {
+      "name": "quality_flags",
+      "type": "array<string>",
+      "nullable": false,
+      "desc": "清洗修复审计标记（如 repaired_hash_pseudo_json）"
+    },
+    {
+      "name": "source_dataset",
+      "type": "string",
+      "nullable": false,
+      "desc": "tcm-symptom-ner"
+    },
+    {
+      "name": "source_id",
+      "type": "string",
+      "nullable": false,
+      "desc": "原始行号与记录 ID"
+    },
+    {
+      "name": "source_license",
+      "type": "string",
+      "nullable": false,
+      "desc": "Academic-Open (TCM-Symptom-NER)"
+    },
+    {
+      "name": "record_sha256",
+      "type": "string",
+      "nullable": false,
+      "desc": "规范化载荷 SHA-256 指纹"
+    }
+  ],
+  "known_trap_ids": [
+    "TRAP-003"
+  ],
+  "sample_record": {
+    "schema": "clinical_case.v1",
+    "dataset": "tcm-symptom-ner",
+    "case_id": "symptom_ner_558",
+    "record_index": 311,
+    "title": "扶正祛邪并进治卵巢癌直肠癌",
+    "disease_tcm": "癥瘕 肠覃",
+    "disease_western": "卵巢癌，直肠癌",
+    "chief_complaint": "少腹部阵发性疼痛，胀满",
+    "present_illness": "张某，女，49岁，工人。1992年6月29日初诊。  患者1992年5月28日因便血3月，经省某医院检查，诊断为直肠癌，即住院行手术切除。在手术中发现右卵巢肿块而行切除手术，并化疗1次。6月23日，因少腹疼痛较甚，经复查发现，腹部及膀胱有转移灶，最后确诊为卵巢浆液性乳头状腺癌Ⅲ期，伴结肠、淋巴结及脂肪纤维结缔组织转移性腺癌。患者拒绝再次手术，要求中医治疗。经病友介绍，前来诊治。诊时少腹部阵发性疼痛，胀满，头晕乏力，纳差，面色苍黄，夜寐不安，神怠，行走乏力，需由家属二人扶持。血象检查白细胞3x10^9/L，血红蛋白82g/L，血小板80xl0^9/L。苔白腻，脉虚。诊为正气亏虚，邪毒内滞，予扶正祛邪并进。  西洋参3克（另煎），黄芪18克，制黄精15克，猪苓15克，半枝莲15克，七叶一枝花18克，白花蛇舌草15克，蒲公英30克，延胡索15克，白芍15克，川朴9克，淮小麦30克，红枣30克。  7月11日二诊：药后阵痛明显减轻，腹胀消失，饮食略有增加，自感体力略有恢复，行走亦能自主。  7月25日三诊：腹阵痛消失，纳食、二便正常，体力恢复较好，精神大振。血象检査：白细胞3.8x10^9/L#血红蛋白105g/L，血小板100xl0^9/L。药效已显，上方去延胡，再服。  8月29日复诊：症情稳好，寐安，饮食、二便如常，血象检査同上。原方加归脾丸30克（包煎）。另配服“扶正消瘤合剂”（系根据笔者数十年临床经验研制而成的纯中药制剂）。  10月25日复诊诸症基本消失，体力恢复良好，血象检查正常。经原住院医院B超、CT等复查，病灶消失，未见异殊。续以上方略作加减，先后共调治近2年（其间自练气功3个月，后终止），其病基本治愈。为巩固疗效，尚在间断服药，一切稳好。  【按】卵巢癌、直肠癌属于中医学“癥瘕”、“肠覃”等范畴，其发病原因尚不明确。前者可能与环境、生活条件及营养因素等有关，后者可能与大肠慢性炎症、息肉和腺瘤有关。而中医学认为，此二病多由脏腑虚弱，正气不足，湿浊内生，或气滞血瘀，邪毒蕴结肠道或胞宫所致。本案例既患卵巢癌Ⅲ期，又伴发直肠癌及腹腔淋巴转移性癌，先后两次手术，术后不久又见腹部及膀胱转移病灶，正气亏虚，元气大伤，邪毒稽留不去，此时若再作手术或放、化疗，其正气必将衰败，病呈危象，或一蹶不起。对此，中医治疗先以扶正固本为主，辅以祛邪抗瘤治之，待正气渐复，病情较稳定，则可继以扶正祛邪并重，随证加减而治，方能控制病情，乃至改善、治愈、康复。",
+    "secondary_symptoms": "头晕乏力，纳差，面色苍黄，夜寐不安，神怠，行走乏力",
+    "four_exams": {
+      "tongue": "苔白腻",
+      "pulse": "脉虚"
+    },
+    "syndromes": [],
+    "treatment_rule": "",
+    "prescription_herbs": [
+      "西洋参",
+      "3",
+      "克",
+      "另煎",
+      "黄芪",
+      "18",
+      "克",
+      "制黄精",
+      "15",
+      "克",
+      "猪苓",
+      "15",
+      "克",
+      "半枝莲",
+      "15",
+      "克",
+      "七叶一枝花",
+      "18",
+      "克",
+      "白花蛇舌草",
+      "15",
+      "克",
+      "蒲公英",
+      "30",
+      "克",
+      "延胡索",
+      "15",
+      "克",
+      "白芍",
+      "15",
+      "克",
+      "川朴",
+      "9",
+      "克",
+      "淮小麦",
+      "30",
+      "克",
+      "红枣",
+      "30",
+      "克"
+    ],
+    "quality_flags": [
+      "repaired_hash_pseudo_json"
+    ],
+    "license": "Academic-Open (TCM-Symptom-NER)",
+    "source_dataset": "tcm-symptom-ner",
+    "source_id": "row_311_id_558",
+    "source_license": "Academic-Open (TCM-Symptom-NER)",
+    "funnel_tier": "L1-Direct-CRC",
+    "matched_anchors": [
+      "tcm_classic:肠覃",
+      "zh:直肠癌",
+      "zh:肠癌"
+    ],
+    "record_sha256": "239701a9b0b9eb1dde006f6fc4b34917066077edf729a979d205be7ee9657009"
+  }
+}

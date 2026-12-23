@@ -34,15 +34,15 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Explicit modern Chinese CRC terms (negative lookbehind prevents 十二指肠癌 / 小肠癌 / 空肠癌 / 回肠癌)
 MODERN_CRC_ZH_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
-    ("zh:结直肠癌", re.compile(r"结直肠(?:癌|恶性肿瘤|腺癌|腺瘤癌变)")),
-    ("zh:结肠癌", re.compile(r"(?:升|降|横|乙状)?结肠(?:癌|恶性肿瘤|腺癌|肿瘤伴恶变)")),
-    ("zh:直肠癌", re.compile(r"直肠(?:癌|恶性肿瘤|腺癌|类癌)")),
-    ("zh:大肠癌", re.compile(r"大肠(?:癌|恶性肿瘤|腺癌)")),
-    ("zh:盲肠或肛管癌", re.compile(r"(?:盲肠|肛管|肛门)(?:癌|恶性肿瘤|鳞癌|腺癌)")),
-    ("zh:肠癌", re.compile(r"(?<!十二指)(?<!小)(?<!空)(?<!回)肠癌")),
+    ("zh:结直肠癌", re.compile(r"(?:结直肠|結直腸)(?:癌|恶性肿瘤|惡性腫瘤|腺癌|腺瘤癌变|腺瘤癌變)")),
+    ("zh:结肠癌", re.compile(r"(?:升|降|横|橫|乙状|乙狀)?(?:结肠|結腸)(?:癌|恶性肿瘤|惡性腫瘤|腺癌|肿瘤伴恶变)")),
+    ("zh:直肠癌", re.compile(r"(?:直肠|直腸)(?:癌|恶性肿瘤|惡性腫瘤|腺癌|类癌|類癌)")),
+    ("zh:大肠癌", re.compile(r"(?:大肠|大腸)(?:癌|恶性肿瘤|惡性腫瘤|腺癌)")),
+    ("zh:盲肠或肛管癌", re.compile(r"(?:盲肠|盲腸|肛管|肛门|肛門)(?:癌|恶性肿瘤|惡性腫瘤|鳞癌|鱗癌|腺癌)")),
+    ("zh:肠癌", re.compile(r"(?<!十二指)(?<!小)(?<!空)(?<!回)(?:肠癌|腸癌)")),
 ]
 
-NON_CRC_GI_FALSE_POSITIVES_RE = re.compile(r"(?:十二指肠癌|小肠癌|空肠癌|回肠癌)")
+NON_CRC_GI_FALSE_POSITIVES_RE = re.compile(r"(?:十二指[肠腸]癌|小[肠腸]癌|空[肠腸]癌|回[肠腸]癌)")
 
 MODERN_CRC_EN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     (
@@ -83,15 +83,16 @@ CELL_LINE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 
 # Classical TCM synonyms split by specificity
 HIGH_SPEC_CLASSICAL_TERMS: list[tuple[str, re.Pattern[str]]] = [
-    ("tcm_classic:锁肛痔", re.compile(r"锁肛痔")),
-    ("tcm_classic:盘肛痈", re.compile(r"盘肛痈")),
-    ("tcm_classic:肛门岩", re.compile(r"肛门(?:岩|癌)")),
+    ("tcm_classic:锁肛痔", re.compile(r"(?:锁肛痔|鎖肛痔)")),
+    ("tcm_classic:盘肛痈", re.compile(r"(?:盘肛痈|盤肛癰)")),
+    ("tcm_classic:肛门岩", re.compile(r"(?:肛门|肛門)(?:岩|癌)")),
 ]
 
 CONTEXTUAL_CLASSICAL_TERMS: list[tuple[str, re.Pattern[str]]] = [
-    ("tcm_classic:肠蕈", re.compile(r"肠蕈")),
-    ("tcm_classic:肠覃", re.compile(r"肠覃")),
-    ("tcm_classic:脏毒", re.compile(r"脏毒")),
+    ("tcm_classic:肠蕈", re.compile(r"(?:肠蕈|腸蕈)")),
+    ("tcm_classic:肠覃", re.compile(r"(?:肠覃|腸覃)")),
+    # Guard against 脾脏毒热 / 肝脏毒 / 五脏毒邪 lexical collisions
+    ("tcm_classic:脏毒", re.compile(r"(?<![脾肝心肺肾腎五六腑])(?:脏毒|臟毒)")),
 ]
 
 NEOPLASTIC_MASS_CONTEXT_RE = re.compile(
@@ -100,7 +101,7 @@ NEOPLASTIC_MASS_CONTEXT_RE = re.compile(
 )
 
 BENIGN_ANORECTAL_ONLY_RE = re.compile(
-    r"(?:单纯(?:内痔|外痔|混合痔|肛裂)|血栓性外痔|急性细菌性痢疾|阿米巴痢疾|小儿水泻)"
+    r"(?:单纯(?:内痔|外痔|混合痔|肛裂)|血栓性外痔|急性细菌性痢疾|阿米巴痢疾|小儿水泻|小儿脓血痢|目内生疮|眼内生疮|金疮)"
 )
 
 PURE_GYNECOLOGY_ONLY_RE = re.compile(

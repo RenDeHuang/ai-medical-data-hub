@@ -4,7 +4,7 @@
 
 | 质检 | ID | 名称 | 支柱 | 获取方式 | 规模与内容 | 协议 | 入口 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 🟢 AI-Ready | `tcm-crc-ai` | **TCM-CRC 结直肠癌中西医结合开源 AI 数据包** | `clinical-datasets` | `in_repo` | 292 例真实脱敏肠癌住院病历 + 148 证候词表 + 1,027 证候定义 + 3,642 篇 PubMed 肠癌中医分类语料 + 727 条 IF≥10 科学问题 + CTCAE v5.0 化疗毒性表 + 68 条口语四诊映射 | 分层：CC BY-NC-SA 4.0 / Public Domain / CC BY 4.0 | [仓内直达](../../db/packs/crc-tcm/) |
+| 🟢 AI-Ready | `tcm-crc-ai` | **TCM-CRC 结直肠癌中西医结合开源 AI 数据包** | `clinical-datasets` | `in_repo` | 292 例肠癌住院病案 + 5 例名家肠癌医案 + 345 条肠癌多轮问诊 + 41 条古籍病证条文 + 150 题肠癌医考与处方安全评测集 + 3,642 篇 PubMed 分类题录 + 727 条 IF>=10 问题 + CTCAE/证候/口语本体 | 分层：CC BY-NC-SA 4.0 / Public Domain / CC BY 4.0 | [仓内直达](../../db/packs/crc-tcm/) |
 | 🟢 AI-Ready | `guide-gbt-16751` | **GB/T 16751 中医临床诊疗术语国家标准（病/证/治法 + 仓内肠癌口语映射）** | `guidelines-and-standards` | `in_repo` | GB/T 16751.1/2/3 国家标准官方入口 + 仓内 68 条肠癌口语四诊标准映射表 | CC BY 4.0（仓内映射表）；国标原文见国家标准全文公开系统 | [仓内直达](../../db/ontology/symptom_mapping_gbt.tsv) |
 | 🟢 AI-Ready | `guide-ctcae-v5-crc` | **NCI CTCAE v5.0 结直肠癌核心化疗毒副反应分级标准（仓内已物化）** | `guidelines-and-standards` | `in_repo` | 6 类肠癌核心化疗毒副反应 × 24 条官方 CTCAE v5.0 分级判定标准 + NCIt/MedDRA 编码 | Public Domain (US NCI) | [仓内直达](../../db/ontology/ctcae_v5_oncology.tsv) |
 | 🟢 AI-Ready | `dongyuan` | **DongYuan 东垣中西医结合脾胃病诊疗框架** | `clinical-datasets` | `git_clone` | 面向脾胃/消化系统疾病的中西医双模型知识推理数据与代码 | 未标注 | [官方入口](https://github.com/DYJG-research/DongYuan) |

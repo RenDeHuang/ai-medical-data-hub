@@ -1,0 +1,149 @@
+{
+  "dictionary_id": "crc_dialogues_sft",
+  "dataset_id": "tcm-crc-ai",
+  "title": "结直肠癌多轮真实中医/中西医问诊微调集数据字典 (CMtMedQA/Zhongjing 抽取)",
+  "file_path": "db/packs/crc-tcm/dialogues_sft/crc_dialogues_sft.jsonl",
+  "sqlite_table": "crc_dialogues_sft",
+  "format": "jsonl",
+  "encoding": "utf-8",
+  "license": "Apache-2.0",
+  "row_count": 345,
+  "sha256": "1751817d0933597da2b8adba8a688297480120944c5d614c05a10ec4ef27637e",
+  "primary_key": "id",
+  "join_keys": {
+    "norm_syndromes": "db/ontology/syndromes_1027.jsonl#Name",
+    "ctcae_keys": "db/ontology/ctcae_v5_oncology.tsv#toxicity_key"
+  },
+  "fields": [
+    {
+      "name": "schema",
+      "type": "const(sft_messages.v1)",
+      "nullable": false,
+      "desc": "遵循 schemas/sft_messages.schema.json"
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "nullable": false,
+      "desc": "仓内唯一对话主键（如 crc_dlg_0001）"
+    },
+    {
+      "name": "dataset",
+      "type": "string",
+      "nullable": false,
+      "desc": "上游注册表数据集 ID（cmtmedqa）"
+    },
+    {
+      "name": "task_type",
+      "type": "string",
+      "nullable": false,
+      "desc": "multi_turn_tcm_consultation 或 single_turn_tcm_qa"
+    },
+    {
+      "name": "department",
+      "type": "string",
+      "nullable": false,
+      "desc": "原始科室标签（如 肿瘤科、肛肠科）"
+    },
+    {
+      "name": "split",
+      "type": "enum(train|test)",
+      "nullable": false,
+      "desc": "训练/测试划分（与 crc_exam_bench 物理零重叠）"
+    },
+    {
+      "name": "turn_count",
+      "type": "integer",
+      "nullable": false,
+      "desc": "医患问答轮数"
+    },
+    {
+      "name": "messages",
+      "type": "array<object>",
+      "nullable": false,
+      "desc": "OpenAI/LLaMA-Factory 标准 role/content 消息数组"
+    },
+    {
+      "name": "source_dataset",
+      "type": "string",
+      "nullable": false,
+      "desc": "上游数据集溯源标识"
+    },
+    {
+      "name": "source_id",
+      "type": "string",
+      "nullable": false,
+      "desc": "上游原始记录 ID"
+    },
+    {
+      "name": "source_license",
+      "type": "string",
+      "nullable": false,
+      "desc": "上游开源许可证（Apache-2.0）"
+    },
+    {
+      "name": "funnel_tier",
+      "type": "string",
+      "nullable": false,
+      "desc": "肠癌漏斗命中层级（L1-Direct-CRC / L2-Peri-Treatment-CRC）"
+    },
+    {
+      "name": "matched_anchors",
+      "type": "array<string>",
+      "nullable": false,
+      "desc": "命中的结直肠癌病名/方案锚点"
+    },
+    {
+      "name": "record_sha256",
+      "type": "string",
+      "nullable": false,
+      "desc": "规范化载荷 SHA-256 指纹"
+    }
+  ],
+  "known_trap_ids": [],
+  "sample_record": {
+    "schema": "sft_messages.v1",
+    "id": "crc_dlg_0001",
+    "dataset": "cmtmedqa",
+    "task_type": "multi_turn_tcm_consultation",
+    "department": "男科",
+    "turn_count": 3,
+    "messages": [
+      {
+        "role": "user",
+        "content": "请问医生，直肠癌患者的性功能下降，可以服用伟哥吗？平时需要注意什么？"
+      },
+      {
+        "role": "assistant",
+        "content": "你好，针对直肠癌患者的性功能下降问题，我建议你不要随意服用伟哥这类药物。因为伟哥的副作用包括头痛、潮红、消化不良、鼻塞及视觉异常等，对于患有直肠癌的患者来说可能会增加额外的不适感。所以，最好在这种情况下避免使用伟哥。"
+      },
+      {
+        "role": "user",
+        "content": "那我应该注意些什么呢？"
+      },
+      {
+        "role": "assistant",
+        "content": "对于直肠癌患者来说，在性功能下降的情况下，你可以考虑以下几个方面的注意事项：\n1. 保持良好的心理状态：直肠癌患者可能因为病情的变化而对性功能下降感到沮丧或焦虑，保持积极、乐观的心态对恢复性功能非常重要。\n2. 与医生沟通：及时与治疗你的医生进行沟通，告诉他们你的症状变化，以获得更好的指导和建议。\n3. 寻求专业支持：如果性功能下降严重影响你的生活质量，你可以考虑咨询专业的性健康医生或男科医生，他们可以根据你的具体情况提供更个性化的治疗方案。\n4. 健康生活方式：保持健康的生活习惯，如均衡饮食、适量运动、充足睡眠等，对于改善性功能有积极的影响。"
+      },
+      {
+        "role": "user",
+        "content": "谢谢医生的建议，我会注意的。"
+      },
+      {
+        "role": "assistant",
+        "content": "不客气，希望我能为你提供一些帮助。如果还有其他问题，请随时向我咨询。"
+      }
+    ],
+    "license": "Apache-2.0",
+    "split": "train",
+    "source_dataset": "cmtmedqa",
+    "source_id": "CMtMedQA:j2116",
+    "source_license": "Apache-2.0",
+    "funnel_tier": "L1-Direct-CRC",
+    "matched_anchors": [
+      "zh:直肠癌",
+      "zh:肠癌"
+    ],
+    "record_sha256": "7af930bbaa021292c00bcd1aee993771faaf65d0b6746e3bc8f95a7c51347e34"
+  }
+}
