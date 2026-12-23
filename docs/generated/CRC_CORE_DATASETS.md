@@ -1,0 +1,32 @@
+# L0 结直肠癌专病核心资产全表（共 26 项）
+
+> AUTO-GENERATED VIEW — DO NOT EDIT MANUALLY. Compiled deterministically by `python3 etl/compile_db.py` from SSOT (`contracts/` + `registry/`).
+
+| 质检 | ID | 名称 | 支柱 | 获取方式 | 规模与内容 | 协议 | 入口 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 🟢 AI-Ready | `tcm-crc-ai` | **TCM-CRC 结直肠癌中西医结合开源 AI 数据包** | `clinical-datasets` | `in_repo` | 292 例真实脱敏肠癌住院病历 + 148 证候词表 + 1,027 证候定义 + 3,642 篇 PubMed 肠癌中医分类语料 + 727 条 IF≥10 科学问题 + CTCAE v5.0 化疗毒性表 + 68 条口语四诊映射 | 分层：CC BY-NC-SA 4.0 / Public Domain / CC BY 4.0 | [仓内直达](../../db/packs/crc-tcm/) |
+| 🟢 AI-Ready | `guide-gbt-16751` | **GB/T 16751 中医临床诊疗术语国家标准（病/证/治法 + 仓内肠癌口语映射）** | `guidelines-and-standards` | `in_repo` | GB/T 16751.1/2/3 国家标准官方入口 + 仓内 68 条肠癌口语四诊标准映射表 | CC BY 4.0（仓内映射表）；国标原文见国家标准全文公开系统 | [仓内直达](../../db/ontology/symptom_mapping_gbt.tsv) |
+| 🟢 AI-Ready | `guide-ctcae-v5-crc` | **NCI CTCAE v5.0 结直肠癌核心化疗毒副反应分级标准（仓内已物化）** | `guidelines-and-standards` | `in_repo` | 6 类肠癌核心化疗毒副反应 × 24 条官方 CTCAE v5.0 分级判定标准 + NCIt/MedDRA 编码 | Public Domain (US NCI) | [仓内直达](../../db/ontology/ctcae_v5_oncology.tsv) |
+| 🟢 AI-Ready | `dongyuan` | **DongYuan 东垣中西医结合脾胃病诊疗框架** | `clinical-datasets` | `git_clone` | 面向脾胃/消化系统疾病的中西医双模型知识推理数据与代码 | 未标注 | [官方入口](https://github.com/DYJG-research/DongYuan) |
+| 🟢 AI-Ready | `sciencedb` | **ScienceDB 中西医结合结直肠癌预后因果分析代码集** | `clinical-datasets` | `sciencedb_cstr` | 吉林省中西医结合医院肛肠/肿瘤团队 COADREAD 遗传因果与预后分析配套数据代码 | 见 ScienceDB | [官方入口](https://doi.org/10.57760/sciencedb.0140t) |
+| 🟢 AI-Ready | `symmap-2-0-umls` | **SymMap 2.0（症状–UMLS 肠癌映射）** | `clinical-datasets` | `web_portal_manual` | 1,717 中医症状 ↔ 961 西医 UMLS 症状（可锚定 UMLS: C0009402 结直肠肿瘤反查草药与靶点） | 学术使用 | [官方入口](http://www.symmap.org/download/) |
+| 🟢 AI-Ready | `sciencedb-v1` | **ScienceDB 中医证候指数评定量表 V1** | `exams-and-benchmarks` | `sciencedb_cstr` | 中医证候量化评定量表数据（元数据含结直肠肿瘤应用场景） | 见 ScienceDB | [官方入口](https://www.scidb.cn/en/detail?dataSetId=e26b47dcf53242689e511de2a037544c) |
+| 🟢 AI-Ready | `who-icd-11-26-tm1-tm2` | **WHO ICD-11 第 26 章传统医学病证本体（TM1 & TM2）** | `guidelines-and-standards` | `rest_api` | TM1 含 150 种传统医学疾病与 196 种证候编码（2025 新增 TM2），官方 REST API 支持本地容器离线部署 | CC BY-ND 3.0 IGO | [官方入口](https://icd.who.int/icdapi) |
+| 🟢 AI-Ready | `gmrepo-v3` | **GMrepo v3 人类肠道宏基因组结直肠癌专页** | `pharmacology-and-omics` | `web_portal_manual` | 全库 118,965 样本；提供 MeSH: D015179（结直肠肿瘤）专属菌群标志物页面与可编程 REST API | CC BY-NC | [官方入口](https://gmrepo.humangut.info/phenotypes/D015179/909656) |
+| 🟢 AI-Ready | `itcm` | **ITCM 整合中医药药效转录组平台** | `pharmacology-and-omics` | `web_portal_manual` | 25,857 方剂 + 496 个中药活性成分的 1,488 条统一 RNA-seq 扰动转录谱（支持 CMap/GSEA 逆向匹配肠癌差异基因） | 学术使用 | [官方入口](http://itcm.biotcm.net/) |
+| 🟢 AI-Ready | `tcmio` | **TCMIO 中医药免疫肿瘤学数据库** | `pharmacology-and-omics` | `web_portal_manual` | 400 个肿瘤免疫靶点（PD-1/PD-L1/VEGF/STAT3/EGFR 等）、1,493 首方剂、618 味中药、16,437 个成分、15.7 万配体–靶点互作 | 学术使用 | [官方入口](http://tcmio.xielab.net/) |
+| 🟢 AI-Ready | `gutmgene-v2-0` | **gutMGene v2.0 肠道菌群与代谢物靶基因库** | `pharmacology-and-omics` | `web_portal_manual` | 4,860 条文献因果/相关关联 + 2,476,040 条人类与小鼠代谢重构关联 | CC BY-NC 4.0 | [官方入口](http://bio-computing.hrbmu.edu.cn/gutmgene) |
+| 🔵 Web/API/DUA | `cancerhsp-v1-3` | **CancerHSP v1.3 抗癌中药系统药理学库** | `clinical-datasets` | `web_portal_manual` | 2,439 味抗癌中药、3,575 个抗癌成分（含 9 项 ADME 参数）、832 个靶蛋白、492 种肿瘤细胞系（含 HCT116/HT-29/SW480/LoVo 等结肠癌细胞系）活性数据 | 学术使用 | [官方入口](https://old.tcmsp-e.com/CancerHSP.php) |
+| 🔵 Web/API/DUA | `evi-bert-rct` | **Evi-BERT 中医临床 RCT 证据抽取语料** | `clinical-datasets` | `web_portal_manual` | 覆盖结直肠癌、中风等 11 个国家中医药优势病种共 24,244 条中文 RCT 证据标注与 113 条抽取规则 | CC BY（论文） | [官方入口](https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2024.1454945/full) |
+| 🔵 Web/API/DUA | `herb-2-0` | **HERB 2.0 本草组鉴（肿瘤检索）** | `clinical-datasets` | `web_portal_manual` | 6,892 中药、44,595 成分、6,743 方剂、8,558 临床试验（可按 Colorectal Neoplasms / DisGeNET 过滤） | 学术使用 | [官方入口](http://herb.ac.cn/v2) |
+| 🔵 Web/API/DUA | `npact` | **NPACT 植物源抗癌化合物活性靶点库** | `clinical-datasets` | `web_portal_manual` | 1,574 个经实验验证的植物抗癌化合物（含结肠癌等细胞系 IC50/EC50/GI50 与体内外活性） | 学术使用 | [官方入口](http://crdd.osdd.net/raghava/npact/) |
+| 🔵 Web/API/DUA | `cctcm` | **ccTCM 肿瘤相关中药定量成分库** | `clinical-datasets` | `web_portal_manual` | 273 味抗肿瘤药材、1,449 个定量化学成分与癌症信号通路关联 | 学术使用 | [官方入口](http://www.cctcm.org.cn) |
+| 🔵 Web/API/DUA | `sun-et-al` | **结直肠癌多中心前瞻性舌象诊断队列（Sun et al.）** | `clinical-datasets` | `dua_required` | 多中心前瞻性结直肠癌临床舌象机器学习队列（*IEEE JBHI* 2026） | 受控申请 | [官方入口](https://pubmed.ncbi.nlm.nih.gov/40601462/) |
+| 🔵 Web/API/DUA | `pmc-ncbi-nlm-nih-gov-articles-pmc10623286` | **结直肠癌术前中医证候–肠道菌群配对队列** | `clinical-datasets` | `dua_required` | 109 例排除手术/化疗干扰的初治结直肠癌患者中医证型与粪便菌群测序研究 | 学术 | [官方入口](https://pmc.ncbi.nlm.nih.gov/articles/PMC10623286/) |
+| 🔵 Web/API/DUA | `guide-caca-crc` | **CACA《中国肿瘤整合诊治指南（结直肠癌 / 中西医整合）》官方索引** | `guidelines-and-standards` | `web_portal_manual` | 中国抗癌协会结直肠癌整合诊治与中西医结合康复指南官方索引 | Copyrighted — Official Metadata Index Only | [官方入口](http://www.caca.org.cn/) |
+| 🔵 Web/API/DUA | `guide-csco-crc` | **CSCO《结直肠癌诊疗指南》官方索引与分子分型锚点** | `guidelines-and-standards` | `web_portal_manual` | 中国临床肿瘤学会（CSCO）年度更新结直肠癌分级推荐诊疗指南索引 | Copyrighted — Official Metadata Index Only | [官方入口](https://www.csco.org.cn/) |
+| 🔵 Web/API/DUA | `guide-nccn-crc` | **NCCN Colorectal Cancer Clinical Practice Guidelines 官方索引** | `guidelines-and-standards` | `web_portal_manual` | NCCN 结肠癌与直肠癌临床实践指南（国际金标准）官方入口 | NCCN Proprietary — Official Portal Index Only | [官方入口](https://www.nccn.org/guidelines/category_1) |
+| 🔵 Web/API/DUA | `guide-cacm-crc-tcm` | **中华中医药学会 / 中国中西医结合学会 结直肠癌诊疗指南与专家共识（官方元数据索引）** | `guidelines-and-standards` | `web_portal_manual` | 中华中医药学会与中西医结合学会结直肠癌中医指南、团体标准与专家共识权威索引 | Copyrighted — Metadata & Official Index Only | [官方入口](https://www.cacm.org.cn/) |
+| 🔵 Web/API/DUA | `guide-nhc-crc` | **国家卫生健康委员会《中国结直肠癌诊疗规范》官方与 PubMed 索引** | `guidelines-and-standards` | `web_portal_manual` | 国家卫健委最新版《中国结直肠癌诊疗规范》官方与英文精简版 PubMed 索引 | Official Government Protocol — Metadata Index Only | [官方入口](https://pubmed.ncbi.nlm.nih.gov/?term=Chinese+Protocol+of+Diagnosis+and+Treatment+of+Colorectal+Cancer) |
+| 🔵 Web/API/DUA | `masi` | **MASI 菌群–活性物质互作库** | `pharmacology-and-omics` | `web_portal_manual` | 806 种微生物、119 种草药活性物质、11,215 条物质↔菌群↔疾病互作记录 | 学术使用 | [官方入口](https://www.aiddlab.com/MASI/) |
+| 🔵 Web/API/DUA | `microbetcm` | **MicrobeTCM 中医药微生物组数据库** | `pharmacology-and-omics` | `web_portal_manual` | 171 种疾病（含结直肠疾病）、725 种微生物、1,468 首方剂、1,032 味中药、35 组针灸处方对菌群调控记录 | 学术使用 | [官方入口](https://www.microbetcm.com) |

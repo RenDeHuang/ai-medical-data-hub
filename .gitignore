@@ -1,5 +1,19 @@
-.DS_Store
+# Local private raw data lake & downloaded model weights (NEVER commit to Git)
+data_lake/
+models/
+raw_private/
+*.parquet
+*.tar.gz
+*.tar.zst
+*.zip
+
+# Python & OS artifacts
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
+.DS_Store
+
+# Temporary scratch & harvest inbox
 tmp/
 db/candidates_inbox.json
+docs/whitepapers/build/

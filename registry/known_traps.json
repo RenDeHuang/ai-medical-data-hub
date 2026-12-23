@@ -1,0 +1,96 @@
+{
+  "contract_id": "tcm-crc.known_traps.v1",
+  "description": "Verified traps across TCM & CRC open datasets: demo-only repositories, broken domains, corrupted CSV/JSON schemas, patient-level data leakage, and license/copyright red lines.",
+  "traps": [
+    {
+      "trap_id": "TRAP-001",
+      "dataset_ids": ["tcm-crc-ai"],
+      "severity": "high",
+      "category": "data_leakage_and_missing_outcomes",
+      "title": "TCM-SD-CRC-292 存在 292 条记录对应 290 名患者，且不含处方剂量与生存随访",
+      "detail": "db/packs/crc-tcm/clinical_cases/tcm_sd_crc_292.jsonl 包含 292 条真实肠癌住院记录，但其中有 2 名患者存在二次住院记录（290 名独立 user_id）。此外，该表包含病理、四诊和标准证型，但不含具体方药组成剂量与 OS/DFS 随访结局。",
+      "mitigation": "划分训练/验证/测试集必须按 user_id 分组（GroupKFold / GroupShuffleSplit）防止跨折信息泄漏；涉及处方剂量或生存分析须明确声明缺口并引入合规扩展队列。"
+    },
+    {
+      "trap_id": "TRAP-002",
+      "dataset_ids": ["tcmbench"],
+      "severity": "critical",
+      "category": "demo_only_fake_open",
+      "title": "TCMBench 公开仓库仅释放极少量 Demo 样本，非完整评测集",
+      "detail": "TCMBench 论文声称 6,482 题，但公开 GitHub 仓库每类任务仅附带极少量样例（约 4 条 demo），完整评测集未公开释放。",
+      "mitigation": "切勿将 TCMBench 公开仓作为正式评测基线；改用 LingLanMedBench (25,620 题 CC BY 4.0)、TechTCM/TCMQA (3.8 万题+执业中医师 62.1% 人类基线) 或 MTCMB。"
+    },
+    {
+      "trap_id": "TRAP-003",
+      "dataset_ids": ["tcm-symptom-ner"],
+      "severity": "high",
+      "category": "dirty_schema_and_field_swap",
+      "title": "TCM-Symptom-NER 存在伪 JSON 分隔符与舌脉字段反置错误",
+      "detail": "原始 dataset/case_summary.csv 使用 '#' 作为伪分隔符导致标准 json.loads 直接报错；第 102 条记录舌象与脉象字段颠倒；第 153、194 条混入二诊舌象。",
+      "mitigation": "严禁直接解析原始 CSV；先通过 etl/pull_and_clean.py 清洗并检查输出的 quality_flags 字段。"
+    },
+    {
+      "trap_id": "TRAP-004",
+      "dataset_ids": ["opentcm-kg", "opentcm"],
+      "severity": "high",
+      "category": "repo_name_collision_empty_shell",
+      "title": "同名 OpenTCM 仓库混淆陷阱（空壳代码仓 vs 真实知识图谱仓）",
+      "detail": "XY1123-TCM/OpenTCM 仅为应用代码仓，未附带大语料与 SQLite 知识库；真实可下载的古籍知识图谱位于 OpenTCM01/OpenTCM。",
+      "mitigation": "检索古籍知识图谱数据时固定使用 id='opentcm' (OpenTCM01/OpenTCM)，不要拉取 XY1123-TCM/OpenTCM。"
+    },
+    {
+      "trap_id": "TRAP-005",
+      "dataset_ids": ["2025-2026"],
+      "severity": "medium",
+      "category": "github_code_only_data_on_zenodo",
+      "title": "赵汉青门诊中医处方数据集 GitHub 仅含代码，数据本体在 Zenodo",
+      "detail": "作者 GitHub 仓库不含真实处方 CSV，335 首临床处方与 5,951 条药味记录托管于 Zenodo DOI。",
+      "mitigation": "直接按 acquisition.primary_url 指向的 Zenodo DOI 下载原始 CSV 数据包。"
+    },
+    {
+      "trap_id": "TRAP-006",
+      "dataset_ids": ["tcmchat-dataset-600k"],
+      "severity": "medium",
+      "category": "hf_viewer_shard_schema_mismatch",
+      "title": "TCMChat-600k 存在 HuggingFace Viewer 分片 Schema 冲突",
+      "detail": "不同 JSONL 分片字段命名略有差异，直接调用默认 load_dataset() 易报 Arrow schema cast error。",
+      "mitigation": "使用 huggingface-cli download 拉取原始文件后逐分片统一映射至 schemas/sft_messages.schema.json。"
+    },
+    {
+      "trap_id": "TRAP-007",
+      "dataset_ids": ["tcmsp-tcmsp-2-3", "cancerhsp-v1-3", "herb-2-0"],
+      "severity": "high",
+      "category": "domain_outage_and_mirror_routing",
+      "title": "传统中药药理平台存在主域名失效或访问波动（TCMSP / HERB）",
+      "detail": "TCMSP 原域名 tcmspw.com 已不可达；CancerHSP 需通过旧版 TCMSP 镜像站访问；HERB 2.0 偶发 DNS 波动。",
+      "mitigation": "CancerHSP 固定走 https://old.tcmsp-e.com/CancerHSP.php；HERB 2.0 可备选官方 IP 入口 http://47.92.70.12 或优先与 NPASS 3.0 / SymMap 2.0 交叉验证。"
+    },
+    {
+      "trap_id": "TRAP-008",
+      "dataset_ids": ["guide-cacm-crc-tcm", "guide-csco-crc", "guide-caca-crc", "guide-nccn-crc", "guide-nhc-crc"],
+      "severity": "critical",
+      "category": "copyright_and_license_red_line",
+      "title": "权威临床诊疗指南 PDF 全文受版权保护，严禁提交至公开 Git 仓库",
+      "detail": "CSCO、NCCN、中华中医药学会及商业出版指南全文受版权与访问协议约束，仅允许在公开仓库中记录官方元数据、检索锚点、标准分级编码（如公共领域 CTCAE v5.0）与合法获取路径。",
+      "mitigation": "研究团队需通过官方平台合法获取原文并在本地 .gitignore 私有知识库构建向量索引，严禁将 PDF/教材切片推送至 GitHub。"
+    },
+    {
+      "trap_id": "TRAP-009",
+      "dataset_ids": ["etm-db", "tm-mc", "hit-2-0", "him", "p450r", "cemtdd", "unihan-com-cn"],
+      "severity": "medium",
+      "category": "offline_or_degraded_portals",
+      "title": "已实测失效或空壳的传统中医药网页库（Tier-D 黑名单）",
+      "detail": "ETM-DB、TM-MC、HIM、P450R、HIT 2.0 等传统网页平台经实测返回 404/不可达或空壳页，会导致 AI 课题方案依赖不可获取的数据源。",
+      "mitigation": "制定课题数据方案时自动跳过 Tier-D-BrokenOrDemo 条目，优先选用 CancerHSP v1.3、TCMIO、ITCM、HERB 2.0、SymMap 2.0、NPASS 3.0 等核验可达替代库。"
+    },
+    {
+      "trap_id": "TRAP-010",
+      "dataset_ids": ["tcm-crc-ai", "techtcm-tcmqa", "linglanmedbench", "mtcmb", "fu-tcm-fu-tcm"],
+      "severity": "high",
+      "category": "benchmark_contamination_guard",
+      "title": "大模型微调与评测混用污染风险",
+      "detail": "若将 TechTCM/TCMQA、LingLanMedBench、MTCMB、Fu_TCM 或 TCM-SD-CRC-292 的 test 分片混入 SFT 训练语料，将导致评测指标虚高失效。",
+      "mitigation": "遵循 SOP-02 与 research_playbooks.json，训练语料仅从 CPT/SFT 目录与 train 分片抽取，评测集严格只读隔离。"
+    }
+  ]
+}

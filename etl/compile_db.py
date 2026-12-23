@@ -1,8 +1,20 @@
 #!/usr/bin/env python3
-"""compile_db.py — Compiles pure-TCM db/catalog_tcm.jsonl + db/ontology/ +
-db/packs/crc-tcm/ into db/tcm_ai_hub.sqlite (FTS5), validates schemas, and
-auto-renders docs/AI_TASKS_INDEX.md, docs/DATA_TAXONOMY.md, and
-docs/TCM_ACCESS_AND_EHR_INDEX.md.
+"""compile_db.py — v3.0 SSOT Compiler for TCM-CRC AI Data Hub.
+
+Reads SSOT strictly from:
+  - hub-manifest.json
+  - contracts/*.json
+  - registry/catalog_tcm_crc.jsonl
+  - registry/data_dictionaries/*.json
+  - registry/known_traps.json
+  - db/ontology/*
+  - db/packs/crc-tcm/*
+
+Outputs (deterministic, compiled, read-only):
+  - db/tcm_ai_hub.sqlite (12 relational tables + 6 FTS5 virtual tables)
+  - db/catalog_tcm.jsonl (backwards-compatible flat view)
+  - docs/generated/*.md
+  - docs/AI_TASKS_INDEX.md, docs/DATA_TAXONOMY.md, docs/TCM_ACCESS_AND_EHR_INDEX.md
 """
 from __future__ import annotations
 
@@ -13,35 +25,60 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+CONTRACTS_DIR = ROOT / "contracts"
+REGISTRY_DIR = ROOT / "registry"
+DICT_DIR = REGISTRY_DIR / "data_dictionaries"
 DB_DIR = ROOT / "db"
 DOCS_DIR = ROOT / "docs"
+GEN_DOCS_DIR = DOCS_DIR / "generated"
 SQLITE_PATH = DB_DIR / "tcm_ai_hub.sqlite"
 
-REQUIRED_CATALOG_KEYS = {
-    "id", "medical_system", "name", "primary_url", "domain",
-    "data_type", "ai_tasks", "hosting_tier", "quality_badge",
-    "scale", "modality", "access", "license",
+REQUIRED_TOP_KEYS = {
+    "id", "medical_system", "name", "crc_tier", "resource_pillar",
+    "domain", "data_type", "hosting_tier", "quality_badge",
+    "acquisition", "inventory", "research_utility", "structure",
 }
 
 TASK_META = [
-    ("CPT", "1. 继续预训练与古籍语料 (Continual Pretraining & Classics / CPT)", "古籍经典全文（内经/伤寒/金匮/温病等）、中医高校教材、行业清洗语料与多模态图文交错预训练流"),
-    ("SFT", "2. 指令微调与多轮问诊训练 (Instruction Tuning & Dialogue / SFT)", "中医单轮知识问答、真实医患多轮问诊对话、国标术语解释与名医辨证思维链（CoT）微调集"),
-    ("RAG-KG", "3. 中药药理、菌群与知识图谱 (Pharmacology, Microbiome & RAG-KG)", "草药–成分–靶点–疾病库、抗肠癌药理库、药效转录谱、入血毒理、肠道菌群互作、药典与证候本体"),
-    ("Agent-EHR", "4. 中医临床 EHR、方剂处方与结直肠癌智能体 (Clinical EHR & CRC Agent)", "结直肠癌首发住院病案包（292例）、真实世界脱敏中医住院/门诊病历、名医处方与分步辨证决策集"),
-    ("VLM", "5. 四诊多模态视觉与针灸空间 (Tongue / Face / Herb / Acupoint VLM)", "标准化舌象分割与病理多标签图像、中药材视觉图、针灸 361 穴位三维坐标与操作视频"),
-    ("Eval", "6. 中医考试与能力评测基准 (TCM Licensing Exams & Benchmarks / Eval)", "国家与台湾执业中医师考题、考研真题、辨证论治评测、处方安全审核基准及执业中医师人类基线"),
+    ("CPT", "1. 继续预训练与古籍语料 (CPT & Classics)", "古籍经典全文、中医教材、行业清洗预训练语料与多模态图文交错语料"),
+    ("SFT", "2. 指令微调与多轮问诊训练 (SFT & Dialogue)", "中医单轮知识问答、真实医患多轮问诊对话、国标术语解释与辨证思维链微调集"),
+    ("Model-Backbone", "3. 开源中医与中文医疗模型权重 (Open TCM/Medical Models)", "可直接用于结直肠癌专病 LoRA/SFT 微调或零样本对比基线的开源模型家族"),
+    ("RAG-KG", "4. 中药药理、菌群与知识图谱 (Pharmacology, Microbiome & RAG-KG)", "抗肠癌中药药理库、免疫肿瘤靶点、药效转录谱、肠道菌群互作、药典与证候本体"),
+    ("Agent-EHR", "5. 结直肠癌及中医临床 EHR 与智能体 (Clinical EHR & CRC Agent)", "结直肠癌 292 例脱敏住院病案、真实世界脱敏门诊/住院病历、名医处方与分步辨证决策集"),
+    ("Guideline-Anchor", "6. 诊疗指南、临床标准与 AI 报告规范 (Guidelines & Standards)", "结直肠癌中医/中西医结合/CSCO/CACA/NCCN 权威指南官方索引、CTCAE v5.0、GB/T 16751 与 TRIPOD+AI"),
+    ("VLM", "7. 四诊多模态视觉与针灸空间 (Tongue / Herb / Acupoint VLM)", "标准化病理多标签舌象图像、中药材视觉集、361 穴位三维坐标与操作视频"),
+    ("Eval", "8. 中医执业考试与能力评测基准 (Exams & Benchmarks / Eval)", "国家与台湾执业中医师考题、辨证论治评测、处方安全审核基准与执业中医师人类基线"),
 ]
 
+PILLAR_LABELS = {
+    "clinical-datasets": "临床与专病数据集",
+    "training-and-models": "模型训练语料与开源中医模型",
+    "classics-and-knowledge": "中医古籍与方药知识图谱",
+    "guidelines-and-standards": "诊疗指南、编码与报告标准",
+    "exams-and-benchmarks": "考试题库与 AI 评测基准",
+    "pharmacology-and-omics": "药理靶点、转录组与肠道菌群",
+}
+
+TIER_ORDER = {"L0-CRC-Core": 0, "L1-CRC-Adjacent": 1, "L2-TCM-Foundation": 2}
+HOSTING_ORDER = {
+    "Tier-A-InRepo": 0,
+    "Tier-B-OpenDownload": 1,
+    "Tier-C-WebOrDUA": 2,
+    "Tier-D-BrokenOrDemo": 3,
+}
+
 DATA_TYPE_DESC = {
-    "Pharmacology-Omics-Relational": "中药系统药理、组学与肠道菌群关系库（草药–成分–靶点、抗癌细胞系活性、药效转录谱、入血代谢与菌群互作）",
-    "Multimodal-Vision-Signal": "四诊多模态图像与三维空间数据（标准化舌象、中药材图、针灸 3D 经穴坐标与推拿针灸动作视频）",
-    "Instruction-Dialogue-SFT": "大模型指令微调与医患问诊对话流（真实多轮中医问诊、精校问答对、方药解释指令）",
-    "Structured-Clinical-EHR-Cohort": "中医临床电子病历（EHR）与处方队列（结直肠癌住院病案、专科门诊纵向复诊记录、带处方脱敏病历、体质量表）",
-    "Unstructured-Text-Corpus": "中医古籍典籍与循证文献语料（700+ 古医籍全文、中医教材预训练语料、结直肠癌中医 PubMed 循证题录）",
-    "Evaluation-Benchmark-QA": "中医执业考试与大模型评测集（国家医考/药师考题、辨证思维评测、处方审核题库、执业中医师对照基线）",
-    "Ontology-Terminology-Standard": "中医临床术语、病证编码与毒副反应标准（GB/T 16751、WHO ICD-11 TM1、SNOMED-TCM、肿瘤化疗 CTCAE 分级）",
-    "Knowledge-Graph-Triples": "中医药实体关系知识图谱（千万级症状/证候/方药三元组、妇科与古籍溯源知识图谱）",
-    "Portal-Index-Meta": "中医药权威数据中心与注册检索门户（中国中医科学院平台、NGDC 中医库、ScienceDB、国家人口健康数据中心）",
+    "Pharmacology-Omics-Relational": "中药系统药理、组学与肠道菌群关系库（草药–成分–靶点、抗癌细胞系活性、药效转录谱、菌群互作）",
+    "Multimodal-Vision-Signal": "四诊多模态图像与三维空间数据（标准化舌象、中药材图、针灸 3D 经穴坐标）",
+    "Instruction-Dialogue-SFT": "大模型指令微调与医患问诊对话流（真实多轮中医问诊、精校问答对、方药指令）",
+    "Structured-Clinical-EHR-Cohort": "中医临床电子病历（EHR）与处方队列（结直肠癌住院病案、专科门诊随访、脱敏处方病历）",
+    "Unstructured-Text-Corpus": "中医古籍典籍与循证文献语料（700+ 古医籍全文、教材预训练语料、肠癌 PubMed 循证题录）",
+    "Evaluation-Benchmark-QA": "中医执业考试与大模型评测集（国家/台湾医考、辨证思维评测、处方安全审核与人类医生基线）",
+    "Ontology-Terminology-Standard": "中医临床术语、病证编码与毒副反应标准（GB/T 16751、WHO ICD-11 TM1、SNOMED-TCM）",
+    "Clinical-Guideline-Standard": "结直肠癌中西医诊疗指南官方索引、CTCAE v5.0 分级与 TRIPOD+AI/CONSORT-AI 报告规范",
+    "Open-Model-Weights": "开源中医及中文医疗大模型权重与微调框架（ShizhenGPT、Zhongjing、HuatuoGPT-II 等）",
+    "Knowledge-Graph-Triples": "中医药实体关系知识图谱（症状/证候/方药/古籍溯源三元组）",
+    "Portal-Index-Meta": "中医药权威数据中心与注册检索门户（中国中医科学院、NGDC、ScienceDB 等）",
 }
 
 
@@ -49,7 +86,100 @@ def load_jsonl(path: Path) -> list[dict]:
     return [json.loads(ln) for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()]
 
 
-def build_sqlite(tcm_items: list[dict]) -> dict[str, int]:
+def load_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def validate_contracts(
+    items: list[dict],
+    dicts: list[dict],
+    playbooks: list[dict],
+    traps: list[dict],
+) -> None:
+    schema = load_json(CONTRACTS_DIR / "dataset_contract.schema.json")
+    props = schema["properties"]
+    valid_tiers = set(props["crc_tier"]["enum"])
+    valid_pillars = set(props["resource_pillar"]["enum"])
+    valid_domains = set(props["domain"]["enum"])
+    valid_dtypes = set(props["data_type"]["enum"])
+    valid_hosting = set(props["hosting_tier"]["enum"])
+    valid_methods = set(props["acquisition"]["properties"]["method"]["enum"])
+
+    ids: set[str] = set()
+    for it in items:
+        missing = REQUIRED_TOP_KEYS - set(it.keys())
+        if missing:
+            raise ValueError(f"Entry {it.get('id')} missing top keys: {missing}")
+        if it["id"] in ids:
+            raise ValueError(f"Duplicate entry id: {it['id']}")
+        ids.add(it["id"])
+        if it["crc_tier"] not in valid_tiers:
+            raise ValueError(f"{it['id']} invalid crc_tier: {it['crc_tier']}")
+        if it["resource_pillar"] not in valid_pillars:
+            raise ValueError(f"{it['id']} invalid resource_pillar: {it['resource_pillar']}")
+        if it["domain"] not in valid_domains:
+            raise ValueError(f"{it['id']} invalid domain: {it['domain']}")
+        if it["data_type"] not in valid_dtypes:
+            raise ValueError(f"{it['id']} invalid data_type: {it['data_type']}")
+        if it["hosting_tier"] not in valid_hosting:
+            raise ValueError(f"{it['id']} invalid hosting_tier: {it['hosting_tier']}")
+        if it["acquisition"]["method"] not in valid_methods:
+            raise ValueError(f"{it['id']} invalid acquisition.method: {it['acquisition']['method']}")
+        dref = it["structure"].get("dictionary_ref")
+        if dref and not (ROOT / dref).exists():
+            raise ValueError(f"{it['id']} references missing dictionary: {dref}")
+
+    for d in dicts:
+        if d["dataset_id"] not in ids:
+            raise ValueError(f"Dictionary {d['dictionary_id']} references unknown dataset_id: {d['dataset_id']}")
+        if not (ROOT / d["file_path"]).exists():
+            raise ValueError(f"Dictionary {d['dictionary_id']} file_path missing on disk: {d['file_path']}")
+
+    for pb in playbooks:
+        for field in ("primary_datasets_l0", "supporting_datasets_l1_l2", "recommended_models", "recommended_guidelines"):
+            for ref in pb.get(field, []):
+                if ref not in ids:
+                    raise ValueError(f"Playbook {pb['id']}.{field} references unknown id: {ref}")
+
+    for tr in traps:
+        for ref in tr.get("dataset_ids", []):
+            if ref not in ids:
+                raise ValueError(f"Trap {tr['trap_id']} references unknown dataset_id: {ref}")
+
+
+def sync_legacy_catalog(items: list[dict]) -> None:
+    flat_lines = []
+    for it in items:
+        flat = {
+            "id": it["id"],
+            "medical_system": it["medical_system"],
+            "name": it["name"],
+            "crc_tier": it["crc_tier"],
+            "resource_pillar": it["resource_pillar"],
+            "primary_url": it["acquisition"]["primary_url"],
+            "all_urls": it["acquisition"].get("all_urls", [it["acquisition"]["primary_url"]]),
+            "domain": it["domain"],
+            "data_type": it["data_type"],
+            "ai_tasks": it["research_utility"]["ai_tasks"],
+            "hosting_tier": it["hosting_tier"],
+            "quality_badge": it["quality_badge"],
+            "scale": it["inventory"]["scale_summary"],
+            "modality": it["inventory"]["modality"],
+            "access": it["acquisition"]["access"],
+            "license": it["acquisition"]["license"],
+            "notes": it.get("notes", ""),
+            "doc_views": it.get("doc_views", []),
+        }
+        flat_lines.append(json.dumps(flat, ensure_ascii=False))
+    (DB_DIR / "catalog_tcm.jsonl").write_text("\n".join(flat_lines) + "\n", encoding="utf-8")
+
+
+def build_sqlite(
+    items: list[dict],
+    dicts: list[dict],
+    playbooks: list[dict],
+    traps: list[dict],
+) -> dict[str, int]:
     if SQLITE_PATH.exists():
         SQLITE_PATH.unlink()
     conn = sqlite3.connect(SQLITE_PATH)
@@ -57,24 +187,65 @@ def build_sqlite(tcm_items: list[dict]) -> dict[str, int]:
 
     cur.executescript("""
     PRAGMA journal_mode = DELETE;
+
     CREATE TABLE catalog (
         id TEXT PRIMARY KEY,
         name TEXT NOT NULL,
+        crc_tier TEXT NOT NULL,
+        resource_pillar TEXT NOT NULL,
         primary_url TEXT NOT NULL,
+        acquisition_method TEXT NOT NULL,
+        download_cmd TEXT NOT NULL,
         domain TEXT NOT NULL,
         data_type TEXT NOT NULL,
         ai_tasks_csv TEXT NOT NULL,
+        research_tracks_csv TEXT NOT NULL,
         hosting_tier TEXT NOT NULL,
         quality_badge TEXT NOT NULL,
+        materialized_in_repo INTEGER NOT NULL,
         scale TEXT,
         modality TEXT,
         access TEXT,
         license TEXT,
-        notes TEXT
+        dictionary_ref TEXT,
+        notes TEXT,
+        contract_json TEXT NOT NULL
     );
     CREATE VIRTUAL TABLE catalog_fts USING fts5(
-        id, name, domain, data_type, ai_tasks_csv, scale, notes,
+        id, name, crc_tier, resource_pillar, domain, data_type, ai_tasks_csv, research_tracks_csv, scale, notes,
         content='catalog', content_rowid='rowid'
+    );
+
+    CREATE TABLE data_dictionaries (
+        dictionary_id TEXT PRIMARY KEY,
+        dataset_id TEXT NOT NULL,
+        title TEXT NOT NULL,
+        file_path TEXT NOT NULL,
+        sqlite_table TEXT,
+        format TEXT NOT NULL,
+        license TEXT NOT NULL,
+        row_count INTEGER NOT NULL,
+        sha256 TEXT NOT NULL,
+        dictionary_json TEXT NOT NULL
+    );
+
+    CREATE TABLE research_playbooks (
+        id TEXT PRIMARY KEY,
+        title_zh TEXT NOT NULL,
+        title_en TEXT NOT NULL,
+        keywords_csv TEXT NOT NULL,
+        playbook_json TEXT NOT NULL
+    );
+
+    CREATE TABLE known_traps (
+        trap_id TEXT PRIMARY KEY,
+        severity TEXT NOT NULL,
+        category TEXT NOT NULL,
+        dataset_ids_csv TEXT NOT NULL,
+        title TEXT NOT NULL,
+        detail TEXT NOT NULL,
+        mitigation TEXT NOT NULL,
+        trap_json TEXT NOT NULL
     );
 
     CREATE TABLE syndromes (
@@ -103,6 +274,18 @@ def build_sqlite(tcm_items: list[dict]) -> dict[str, int]:
         grade_ncit_code TEXT,
         criteria TEXT NOT NULL,
         PRIMARY KEY (toxicity_key, grade)
+    );
+
+    CREATE TABLE tcm_oncology_endpoints (
+        endpoint_zh TEXT PRIMARY KEY,
+        pubmed_corpus_mentions INTEGER NOT NULL
+    );
+
+    CREATE TABLE crc_pharmacology_bridges (
+        slug TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        url TEXT NOT NULL,
+        filter_strategy TEXT NOT NULL
     );
 
     CREATE TABLE crc_clinical_cases (
@@ -138,31 +321,96 @@ def build_sqlite(tcm_items: list[dict]) -> dict[str, int]:
         pmid, study_type, modalities, question, title, mesh,
         content='crc_literature', content_rowid='rowid'
     );
+
+    CREATE TABLE crc_if10_questions (
+        question_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        pmid TEXT NOT NULL,
+        topics_csv TEXT NOT NULL,
+        question TEXT NOT NULL,
+        confidence REAL NOT NULL
+    );
+    CREATE VIRTUAL TABLE crc_if10_fts USING fts5(
+        pmid, topics_csv, question,
+        content='crc_if10_questions', content_rowid='question_id'
+    );
     """)
 
-    for it in tcm_items:
-        missing = REQUIRED_CATALOG_KEYS - set(it.keys())
-        if missing:
-            raise ValueError(f"Catalog entry {it.get('id')} missing keys: {missing}")
+    for it in items:
+        acq = it["acquisition"]
+        inv = it["inventory"]
+        util = it["research_utility"]
+        st = it["structure"]
         cur.execute(
-            "INSERT INTO catalog VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "INSERT INTO catalog VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (
                 it["id"],
                 it["name"],
-                it["primary_url"],
+                it["crc_tier"],
+                it["resource_pillar"],
+                acq["primary_url"],
+                acq["method"],
+                acq["download_cmd"],
                 it["domain"],
                 it["data_type"],
-                ",".join(it["ai_tasks"]),
+                ",".join(util["ai_tasks"]),
+                ",".join(util["crc_research_tracks"]),
                 it["hosting_tier"],
                 it["quality_badge"],
-                it.get("scale", ""),
-                it.get("modality", ""),
-                it.get("access", ""),
-                it.get("license", ""),
+                1 if inv.get("materialized_in_repo") else 0,
+                inv.get("scale_summary", ""),
+                inv.get("modality", ""),
+                acq.get("access", ""),
+                acq.get("license", ""),
+                st.get("dictionary_ref"),
                 it.get("notes", ""),
+                json.dumps(it, ensure_ascii=False),
             ),
         )
     cur.execute("INSERT INTO catalog_fts(catalog_fts) VALUES('rebuild')")
+
+    for d in dicts:
+        cur.execute(
+            "INSERT INTO data_dictionaries VALUES (?,?,?,?,?,?,?,?,?,?)",
+            (
+                d["dictionary_id"],
+                d["dataset_id"],
+                d["title"],
+                d["file_path"],
+                d.get("sqlite_table"),
+                d["format"],
+                d["license"],
+                int(d["row_count"]),
+                d["sha256"],
+                json.dumps(d, ensure_ascii=False),
+            ),
+        )
+
+    for pb in playbooks:
+        cur.execute(
+            "INSERT INTO research_playbooks VALUES (?,?,?,?,?)",
+            (
+                pb["id"],
+                pb["title_zh"],
+                pb["title_en"],
+                ",".join(pb.get("keywords", [])),
+                json.dumps(pb, ensure_ascii=False),
+            ),
+        )
+
+    for tr in traps:
+        cur.execute(
+            "INSERT INTO known_traps VALUES (?,?,?,?,?,?,?,?)",
+            (
+                tr["trap_id"],
+                tr["severity"],
+                tr["category"],
+                ",".join(tr.get("dataset_ids", [])),
+                tr["title"],
+                tr["detail"],
+                tr["mitigation"],
+                json.dumps(tr, ensure_ascii=False),
+            ),
+        )
 
     syn_rows = load_jsonl(DB_DIR / "ontology" / "syndromes_1027.jsonl")
     for s in syn_rows:
@@ -174,14 +422,35 @@ def build_sqlite(tcm_items: list[dict]) -> dict[str, int]:
 
     with (DB_DIR / "ontology" / "symptom_mapping_gbt.tsv").open("r", encoding="utf-8") as f:
         for row in csv.DictReader(f, delimiter="\t"):
-            cur.execute("INSERT OR REPLACE INTO symptom_mappings VALUES (?,?)", (row["colloquial_expression"], row["standard_tcm_symptom"]))
+            cur.execute(
+                "INSERT OR REPLACE INTO symptom_mappings VALUES (?,?)",
+                (row["colloquial_expression"], row["standard_tcm_symptom"]),
+            )
 
     with (DB_DIR / "ontology" / "ctcae_v5_oncology.tsv").open("r", encoding="utf-8") as f:
         for row in csv.DictReader(f, delimiter="\t"):
             cur.execute(
                 "INSERT INTO ctcae_grades VALUES (?,?,?,?,?,?,?,?)",
-                (row["toxicity_key"], row["ctcae_term"], row["zh_name"], row["ncit_code"], row["meddra_code"], int(row["grade"]), row["grade_ncit_code"], row["criteria"]),
+                (
+                    row["toxicity_key"], row["ctcae_term"], row["zh_name"],
+                    row["ncit_code"], row["meddra_code"], int(row["grade"]),
+                    row["grade_ncit_code"], row["criteria"],
+                ),
             )
+
+    ep_obj = load_json(DB_DIR / "ontology" / "tcm_oncology_endpoints_22.json")
+    for ep in ep_obj["endpoints"]:
+        cur.execute(
+            "INSERT OR REPLACE INTO tcm_oncology_endpoints VALUES (?,?)",
+            (ep["endpoint_zh"], int(ep["pubmed_corpus_mentions"])),
+        )
+
+    anc_obj = load_json(DB_DIR / "packs" / "crc-tcm" / "pharmacology_links" / "crc_pharmacology_query_anchors.json")
+    for b in anc_obj["external_database_bridges"]:
+        cur.execute(
+            "INSERT OR REPLACE INTO crc_pharmacology_bridges VALUES (?,?,?,?)",
+            (b["slug"], b["name"], b["url"], b["filter_strategy"]),
+        )
 
     crc_cases = load_jsonl(DB_DIR / "packs" / "crc-tcm" / "clinical_cases" / "tcm_sd_crc_292.jsonl")
     for c in crc_cases:
@@ -201,153 +470,287 @@ def build_sqlite(tcm_items: list[dict]) -> dict[str, int]:
             lit_cnt += 1
     cur.execute("INSERT INTO crc_lit_fts(crc_lit_fts) VALUES('rebuild')")
 
+    if10_rows = load_jsonl(DB_DIR / "packs" / "crc-tcm" / "literature_corpus" / "tcm_crc_if10_questions_727.jsonl")
+    for q in if10_rows:
+        cur.execute(
+            "INSERT INTO crc_if10_questions(pmid, topics_csv, question, confidence) VALUES (?,?,?,?)",
+            (str(q["pmid"]), ",".join(q.get("topics") or []), q["question"], float(q["confidence"]) if q.get("confidence") is not None else 0.0),
+        )
+    cur.execute("INSERT INTO crc_if10_fts(crc_if10_fts) VALUES('rebuild')")
+
     conn.commit()
     conn.close()
     return {
-        "catalog_tcm": len(tcm_items),
+        "catalog_total": len(items),
+        "data_dictionaries": len(dicts),
+        "research_playbooks": len(playbooks),
+        "known_traps": len(traps),
         "syndromes": len(syn_rows),
         "crc_cases": len(crc_cases),
         "crc_literature": lit_cnt,
+        "crc_if10_questions": len(if10_rows),
+        "tcm_oncology_endpoints": len(ep_obj["endpoints"]),
+        "crc_pharmacology_bridges": len(anc_obj["external_database_bridges"]),
     }
 
 
-def render_docs(tcm_items: list[dict]) -> None:
-    # 1. docs/AI_TASKS_INDEX.md
-    lines = [
-        "# 中医药 AI 数据集全栈任务选型总表 (TCM-for-AI Task Router)",
+def render_docs(
+    items: list[dict],
+    dicts: list[dict],
+    playbooks: list[dict],
+    traps: list[dict],
+    counts: dict[str, int],
+) -> None:
+    GEN_DOCS_DIR.mkdir(parents=True, exist_ok=True)
+    header_banner = "> AUTO-GENERATED VIEW — DO NOT EDIT MANUALLY. Compiled deterministically by `python3 etl/compile_db.py` from SSOT (`contracts/` + `registry/`)."
+
+    # --- 1. docs/generated/CATALOG_SUMMARY.md ---
+    by_tier = Counter(x["crc_tier"] for x in items)
+    by_pillar = Counter(x["resource_pillar"] for x in items)
+    by_host = Counter(x["hosting_tier"] for x in items)
+    sum_lines = [
+        "# 中医结直肠癌专属 AI 数据库实时资产总览 (Generated Summary)",
         "",
-        f"> 本视图由 `python3 etl/compile_db.py` 从唯一事实源 [`../db/catalog_tcm.jsonl`](../db/catalog_tcm.jsonl)（共 **{len(tcm_items)}** 项纯中医及结直肠癌专病资源）自动编译生成，全面覆盖**大模型训练（预训练/指令问诊）、中医 EHR 病案、执业考试评测、古籍全文、中药药理菌群与四诊多模态**。",
+        header_banner,
         "",
-        "| AI 服务任务 | 收录资源数 | 首选开箱即用标杆 |",
+        f"- **SSOT 总收录核验资源**：**{len(items)}** 项（零重复，全部通过 `contracts/dataset_contract.schema.json` 四段式契约校验）",
+        f"- **仓内已物化 L0 数据字典**：**{counts['data_dictionaries']}** 份（SHA-256 绑定）",
+        f"- **结直肠癌科研课题 Playbooks**：**{counts['research_playbooks']}** 套",
+        f"- **已记录避坑与排雷条款**：**{counts['known_traps']}** 条",
+        "",
+        "## 一、按结直肠癌专病相关性三环分布 (`crc_tier`)",
+        "",
+        "| 专病层级 (`crc_tier`) | 收录数量 | AI 使用边界 |",
         "| :--- | ---: | :--- |",
+        f"| `L0-CRC-Core`（结直肠癌专病核心） | **{by_tier['L0-CRC-Core']}** | 直接作为结直肠癌研究样本、专病循证、抗肠癌药理菌群与权威指南锚点 |",
+        f"| `L1-CRC-Adjacent`（肿瘤/四诊/药理关联） | **{by_tier['L1-CRC-Adjacent']}** | 跨瘤种肿瘤医案、四诊多模态、通用抗癌药理/毒理与临床 AI 报告规范 |",
+        f"| `L2-TCM-Foundation`（泛中医通用底座） | **{by_tier['L2-TCM-Foundation']}** | 仅用于基座模型训练、古籍检索、通用医考基线与术语对齐，禁止误作肠癌临床样本 |",
+        "",
+        "## 二、按六大资源支柱分布 (`resource_pillar`)",
+        "",
+        "| 资源支柱 (`resource_pillar`) | 中文含义 | 收录数量 |",
+        "| :--- | :--- | ---: |",
     ]
-    recs = {
-        "CPT": "`ShizhenGPT-Pretrain` (3256本书+5B网页+135万图)、`BAAI IndustryCorpus2 中医药`、`classical-tcm-canon` (115部经典)、`TCM-Ancient-Books` (700部)",
-        "SFT": "`Baize-TCM V3` (15.7万精校QA)、`CMtMedQA` (7万多轮问诊)、`ShizhenGPT-SFT` (31万多模态)、`SylvanL-TCM-SFT` (1.28万国标术语方药)",
-        "RAG-KG": "`HERB 2.0`、`SymMap 2.0`、`NPASS 3.0`、`CancerHSP v1.3` (抗肠癌药理)、`TCMIO`、`gutMGene v2.0`、`DCABM-TCM` (API)、`db/ontology/`",
-        "Agent-EHR": "[`db/packs/crc-tcm`](../db/packs/crc-tcm/) (结直肠癌292例住院病案+循证表)、`TCM-SD` (5.4万病历)、`TCM4NSCLC` (3790例门诊随访)、`QLU-NLP` (1500例处方病历)、`TCM-DiagCommit`",
-        "VLM": "`TMC-Tongue` (6719张病理舌象)、`ScienceDB 上中医多标签舌象 v4`、`Acu361` (361穴位3D坐标)、`TCM-Ladder` (8802视觉题+药材图+视频)",
-        "Eval": "`LingLanMedBench` (2.56万题 CC-BY)、`TechTCM/TCMQA` (3.8万题+102名中医师62.1%基线)、`Fu_TCM`、`TCMEval-SDT/PA`、`TCM-BEST4SDT`、台湾中医国考",
-    }
+    for code, zh in PILLAR_LABELS.items():
+        sum_lines.append(f"| `{code}` | {zh} | **{by_pillar.get(code, 0)}** |")
+
+    sum_lines.extend([
+        "",
+        "## 三、按托管与获取门槛分布 (`hosting_tier`)",
+        "",
+        "| 托管层级 | 收录数量 | 说明 |",
+        "| :--- | ---: | :--- |",
+        f"| `Tier-A-InRepo` | **{by_host.get('Tier-A-InRepo', 0)}** | 仓内直读（克隆即查，含 SHA-256 校验与精确数据字典） |",
+        f"| `Tier-B-OpenDownload` | **{by_host.get('Tier-B-OpenDownload', 0)}** | 开放可下载（附可执行命令、镜像与肠癌抽取规则） |",
+        f"| `Tier-C-WebOrDUA` | **{by_host.get('Tier-C-WebOrDUA', 0)}** | 网页检索 / API / DUA 申请 / 版权指南官方元数据入口 |",
+        f"| `Tier-D-BrokenOrDemo` | **{by_host.get('Tier-D-BrokenOrDemo', 0)}** | 已核验失效或仅含 Demo 的黑名单条目（防 AI 踩坑） |",
+        "",
+        "## 四、仓内 SQLite (`db/tcm_ai_hub.sqlite`) 零网络直查核心表",
+        "",
+        "| SQLite 表名 | 记录数 | 说明 |",
+        "| :--- | ---: | :--- |",
+        f"| `crc_clinical_cases` | **{counts['crc_cases']}** | 真实脱敏结直肠癌中医住院病历（290 唯一患者，含病理/免疫组化/四诊/标准证候） |",
+        f"| `crc_literature` | **{counts['crc_literature']}** | PubMed 中医药治疗结直肠癌分类循证文献题录 |",
+        f"| `crc_if10_questions` | **{counts['crc_if10_questions']}** | IF≥10 结直肠癌中医药精细机制与临床科学问题集 |",
+        f"| `syndromes` | **{counts['syndromes']}** | 标准中医证候定义与典型四诊表现知识库 |",
+        "| `symptom_mappings` | **68** | 结直肠癌患者口语主诉 -> GB/T 16751 标准四诊术语映射 |",
+        "| `ctcae_grades` | **24** | NCI CTCAE v5.0 结直肠癌核心化疗毒副反应 1–5 级客观标准 |",
+        f"| `tcm_oncology_endpoints` | **{counts['tcm_oncology_endpoints']}** | PRISMA 12,799 篇中医肿瘤文献归类核心结局指标（COS） |",
+        f"| `crc_pharmacology_bridges` | **{counts['crc_pharmacology_bridges']}** | CancerHSP/TCMIO/ITCM/HERB/SymMap/GMrepo 肠癌跨库检索桥接表 |",
+    ])
+    (GEN_DOCS_DIR / "CATALOG_SUMMARY.md").write_text("\n".join(sum_lines) + "\n", encoding="utf-8")
+
+    # --- 2. docs/generated/CRC_CORE_DATASETS.md ---
+    l0 = sorted([x for x in items if x["crc_tier"] == "L0-CRC-Core"], key=lambda x: (HOSTING_ORDER[x["hosting_tier"]], x["resource_pillar"], x["name"]))
+    l0_lines = [
+        f"# L0 结直肠癌专病核心资产全表（共 {len(l0)} 项）",
+        "",
+        header_banner,
+        "",
+        "| 质检 | ID | 名称 | 支柱 | 获取方式 | 规模与内容 | 协议 | 入口 |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+    ]
+    for it in l0:
+        url = it["acquisition"]["primary_url"]
+        link = f"[仓内直达](../../{url})" if url.startswith("db/") else f"[官方入口]({url})"
+        l0_lines.append(
+            f"| {it['quality_badge']} | `{it['id']}` | **{it['name'].replace('|', '/')}** | `{it['resource_pillar']}` | "
+            f"`{it['acquisition']['method']}` | {it['inventory']['scale_summary'].replace('|', '/')} | "
+            f"{it['acquisition']['license'].replace('|', '/')} | {link} |"
+        )
+    (GEN_DOCS_DIR / "CRC_CORE_DATASETS.md").write_text("\n".join(l0_lines) + "\n", encoding="utf-8")
+
+    # --- 3. docs/generated/OPEN_MODELS_AND_GUIDELINES.md ---
+    models = [x for x in items if x["domain"] == "open-models"]
+    guides = [x for x in items if x["domain"] == "guidelines-standards"]
+    mg_lines = [
+        "# 开源中医/医疗模型底座与结直肠癌诊疗指南索引",
+        "",
+        header_banner,
+        "",
+        f"## 一、开源中医与中文医疗大模型底座（{len(models)} 项）",
+        "",
+        "| ID | 模型家族 | 层级 | 规模与定位 | 获取入口 |",
+        "| :--- | :--- | :--- | :--- | :--- |",
+    ]
+    for it in models:
+        mg_lines.append(
+            f"| `{it['id']}` | **{it['name'].replace('|', '/')}** | `{it['crc_tier']}` | "
+            f"{it['inventory']['scale_summary'].replace('|', '/')} | [官方入口]({it['acquisition']['primary_url']}) |"
+        )
+    mg_lines.extend([
+        "",
+        f"## 二、结直肠癌中西医诊疗指南、临床标准与 AI 报告规范（{len(guides)} 项）",
+        "",
+        "> **合规红线**：本仓严格遵守版权法规，仅仓内直读公共领域/CC-BY 标准表（CTCAE v5.0、GB/T 16751 口语映射），对商业/学会版权指南（CSCO/NCCN/CACM/CACA）仅保留官方检索索引与合规获取指引，绝不托管版权 PDF 全文。",
+        "",
+        "| 质检 | ID | 指南 / 标准名称 | 获取门槛 | 协议 | 入口 |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- |",
+    ])
+    for it in guides:
+        url = it["acquisition"]["primary_url"]
+        link = f"[仓内直达](../../{url})" if url.startswith("db/") else f"[官方入口]({url})"
+        mg_lines.append(
+            f"| {it['quality_badge']} | `{it['id']}` | **{it['name'].replace('|', '/')}** | "
+            f"{it['acquisition']['access'].replace('|', '/')} | {it['acquisition']['license'].replace('|', '/')} | {link} |"
+        )
+    (GEN_DOCS_DIR / "OPEN_MODELS_AND_GUIDELINES.md").write_text("\n".join(mg_lines) + "\n", encoding="utf-8")
+
+    # --- 4. docs/generated/DATA_DICTIONARIES_INDEX.md ---
+    dd_lines = [
+        f"# 仓内已物化 L0 数据字典总览（共 {len(dicts)} 张核心表）",
+        "",
+        header_banner,
+        "",
+        "| 字典 ID | 标题 | 文件路径 | SQLite 表 | 行数 | 许可证 | 主键 |",
+        "| :--- | :--- | :--- | :--- | ---: | :--- | :--- |",
+    ]
+    for d in sorted(dicts, key=lambda x: x["dictionary_id"]):
+        dd_lines.append(
+            f"| `{d['dictionary_id']}` | {d['title']} | `{d['file_path']}` | `{d.get('sqlite_table') or '—'}` | "
+            f"**{d['row_count']}** | {d['license']} | `{d['primary_key']}` |"
+        )
+    dd_lines.append("\n> AI 可通过 `python3 interfaces/cli.py schema <dictionary_id> --json` 获取完整字段列表、类型、连接键与真实样例行。")
+    (GEN_DOCS_DIR / "DATA_DICTIONARIES_INDEX.md").write_text("\n".join(dd_lines) + "\n", encoding="utf-8")
+
+    # --- 5. docs/generated/KNOWN_TRAPS_BLACKLIST.md ---
+    tr_lines = [
+        f"# 已知假开源、脏数据、防泄漏与合规排雷清单（共 {len(traps)} 条）",
+        "",
+        header_banner,
+        "",
+        "| 编号 | 级别 | 类别 | 关联资源 ID | 问题说明 | 规避与修复方案 |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- |",
+    ]
+    for t in traps:
+        tr_lines.append(
+            f"| `{t['trap_id']}` | `{t['severity']}` | `{t['category']}` | `{', '.join(t['dataset_ids'])}` | "
+            f"{t['title'].replace('|', '/')} | {t['mitigation'].replace('|', '/')} |"
+        )
+    (GEN_DOCS_DIR / "KNOWN_TRAPS_BLACKLIST.md").write_text("\n".join(tr_lines) + "\n", encoding="utf-8")
+
+    # --- 6. Legacy compatible generated views in docs/ ---
+    # docs/AI_TASKS_INDEX.md
+    lines = [
+        "# 中医结直肠癌 AI 资源全栈任务选型总表 (Task Router)",
+        "",
+        header_banner,
+        "",
+        f"> 当前 SSOT（[`registry/catalog_tcm_crc.jsonl`](../registry/catalog_tcm_crc.jsonl)）共收录 **{len(items)}** 项核验资源，涵盖**临床数据集、训练语料与开源模型、古籍、诊疗指南与标准、考试评测、药理菌群**。",
+        "",
+        "| AI 任务与研究支柱 | 收录资源数 |",
+        "| :--- | ---: |",
+    ]
     for code, title, _ in TASK_META:
-        cnt = sum(1 for x in tcm_items if code in x["ai_tasks"])
-        lines.append(f"| **{title.split(' (')[0]}** (`{code}`) | **{cnt}** | {recs[code]} |")
+        cnt = sum(1 for x in items if code in x["research_utility"]["ai_tasks"])
+        lines.append(f"| **{title}** (`{code}`) | **{cnt}** |")
 
     for code, title, desc in TASK_META:
-        sub = [x for x in tcm_items if code in x["ai_tasks"]]
-        sub.sort(key=lambda x: (x["hosting_tier"], x["name"]))
+        sub = [x for x in items if code in x["research_utility"]["ai_tasks"]]
+        sub.sort(key=lambda x: (TIER_ORDER[x["crc_tier"]], HOSTING_ORDER[x["hosting_tier"]], x["name"]))
         lines.extend([
             "",
             f"## {title}（{len(sub)} 项）",
             "",
             f"> {desc}",
             "",
-            "| 质检 | 数据集 / 数据库 | 数据类型 (`data_type`) | 规模与内容 | 门槛 / 协议 | 入口 |",
-            "| :--- | :--- | :--- | :--- | :--- | :--- |",
+            "| 专病层级 | 质检 | 名称 | 数据类型 | 规模与内容 | 协议 | 入口 |",
+            "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
         ])
         for it in sub:
-            url = it["primary_url"]
+            url = it["acquisition"]["primary_url"]
             link = f"[直达](../{url})" if url.startswith("db/") else f"[入口]({url})"
             lines.append(
-                f"| {it['quality_badge']} | **{it['name'].replace('|', '/')}** | `{it['data_type']}` | "
-                f"{it['scale'].replace('|', '/')} | {it['access']} / {it['license']} | {link} |"
+                f"| `{it['crc_tier']}` | {it['quality_badge']} | **{it['name'].replace('|', '/')}** | `{it['data_type']}` | "
+                f"{it['inventory']['scale_summary'].replace('|', '/')} | {it['acquisition']['license'].replace('|', '/')} | {link} |"
             )
     (DOCS_DIR / "AI_TASKS_INDEX.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # 2. docs/DATA_TAXONOMY.md
-    dt_tcm = Counter(x["data_type"] for x in tcm_items)
-    dom_tcm = Counter(x["domain"] for x in tcm_items)
+    # docs/DATA_TAXONOMY.md
+    dt_cnt = Counter(x["data_type"] for x in items)
+    dom_cnt = Counter(x["domain"] for x in items)
     tax_lines = [
-        "# 中医 AI 数据库全景说明书：有什么数据、怎么分类、AI 用途与数据类型",
+        "# 中医结直肠癌 AI 数据库全景分类说明书 (Auto-Generated Taxonomy)",
         "",
-        f"> 本仓库**纯粹聚焦中医药 AI 全栈数据与结直肠癌（CRC）中医专病数据**（已剔除无关泛西医目录）。当前由 `etl/compile_db.py` 实时统计的唯一事实源共收录 **{len(tcm_items)} 项**去重核验中医数据源，并预编译为单文件全文检索库 `db/tcm_ai_hub.sqlite`。",
+        header_banner,
         "",
-        "## 一、数据库里有什么？（全栈中医底座 + 结直肠癌首发专病包）",
+        f"> 当前 SSOT 共收录 **{len(items)} 项**核验资源（`L0-CRC-Core`: {by_tier['L0-CRC-Core']}，`L1-CRC-Adjacent`: {by_tier['L1-CRC-Adjacent']}，`L2-TCM-Foundation`: {by_tier['L2-TCM-Foundation']}），预编译为单文件检索库 `db/tcm_ai_hub.sqlite`。",
         "",
-        "1. **结直肠癌（CRC）中医专病内置基准包（`db/packs/crc-tcm/`，克隆即查）**：",
-        "   - **住院病案**：292 例真实脱敏结直肠癌中医住院记录（涵盖 290 名患者，含手术病理、免疫组化、四诊舌脉与标准证型，`CC BY-NC-SA 4.0`）。",
-        "   - **循证文献与高分问题集**：3,642 篇 PubMed 中医药治疗结直肠癌分类循证表（研究类型/干预模态/临床问题）+ 727 条高影响因子（IF≥10）机制与临床问题抽取。",
-        "   - **肠癌药理与菌群跨库锚点**：对接 `CancerHSP v1.3`（12 种肠癌细胞系抗癌中药筛选）、`TCMIO`（肿瘤免疫靶点）、`ITCM`（中药转录组）、`MicrobeTCM` 与 `gutMGene v2.0` / `GMrepo v3 (D015179)` 的标准检索锚点，以及结直肠癌化疗毒副反应（奥沙利铂神经毒性、化疗腹泻、手足综合征等）客观分级映射表。",
-        "2. **跨病种中医公共本体库（`db/ontology/`，克隆即查）**：",
-        "   - 1,027 条标准证候病机定义与典型四诊表现、148 项核心证候闭合词表、68 条患者日常口语→`GB/T 16751` 标准中医四诊术语映射表、22 类中医肿瘤标准临床终点。",
-        f"3. **全网全栈中医 AI 数据主目录（`db/catalog_tcm.jsonl`，{len(tcm_items)} 项）**：",
-        "   - 完整覆盖 **大模型预训练与微调语料、中医真实世界 EHR 病案与处方、执业中医师考试与评测基准、中医古籍数字化全文、中药成分靶点与毒理代谢、舌脉面诊与三维针灸多模态、中医临床编码标准**。",
+        "## 一、按数据类型分布 (`data_type`)",
         "",
-        "## 二、数据类型是什么？（9 大数据类型统计与 JSON Schema 对照）",
-        "",
-        "| 数据类型编码 (`data_type`) | 包含的中医数据形态 | 收录数量 | 标准契约 (`schemas/`) |",
-        "| :--- | :--- | ---: | :--- |",
+        "| 数据类型编码 (`data_type`) | 形态说明 | 收录数量 |",
+        "| :--- | :--- | ---: |",
     ]
-    schema_map = {
-        "Pharmacology-Omics-Relational": "`kg_triple.schema.json`",
-        "Multimodal-Vision-Signal": "`catalog_entry.schema.json`",
-        "Instruction-Dialogue-SFT": "`sft_messages.schema.json`",
-        "Structured-Clinical-EHR-Cohort": "`clinical_case.schema.json`",
-        "Unstructured-Text-Corpus": "`pretrain_corpus.schema.json`",
-        "Evaluation-Benchmark-QA": "`sft_messages.schema.json`",
-        "Ontology-Terminology-Standard": "`kg_triple.schema.json`",
-        "Knowledge-Graph-Triples": "`kg_triple.schema.json`",
-        "Portal-Index-Meta": "`catalog_entry.schema.json`",
-    }
     for dt_code, dt_desc in DATA_TYPE_DESC.items():
-        tax_lines.append(f"| `{dt_code}` | {dt_desc} | **{dt_tcm.get(dt_code, 0)}** | {schema_map[dt_code]} |")
-
+        tax_lines.append(f"| `{dt_code}` | {dt_desc} | **{dt_cnt.get(dt_code, 0)}** |")
     tax_lines.extend([
         "",
-        "## 三、怎么按中医学科与模态分类？（15 个专科子域分布）",
+        "## 二、按专科子域分布 (`domain`)",
         "",
-        "| 专科域编码 (`domain`) | 收录数 | 对应人类查阅分册 |",
-        "| :--- | ---: | :--- |",
+        "| 专科域编码 (`domain`) | 收录数量 |",
+        "| :--- | ---: |",
     ])
-    doc_map = {
-        "herb-targets": "[`docs/tcm/herb_targets.md`](tcm/herb_targets.md)",
-        "nlp-llm-kg": "[`docs/tcm/nlp.md`](tcm/nlp.md)",
-        "clinical-ehr": "[`docs/tcm/ehr_cases.md`](tcm/ehr_cases.md)",
-        "crc-oncology": "🌟 [`docs/tcm/crc_oncology.md`](tcm/crc_oncology.md)",
-        "benchmarks-exam": "[`docs/tcm/benchmarks.md`](tcm/benchmarks.md)",
-        "formulas": "[`docs/tcm/formulas.md`](tcm/formulas.md)",
-        "meta-registry": "[`docs/tcm/index.md`](tcm/index.md)",
-        "classics": "[`docs/tcm/classics.md`](tcm/classics.md)",
-        "tongue-pulse-vlm": "[`docs/tcm/tongue_pulse.md`](tcm/tongue_pulse.md)",
-        "acupuncture": "[`docs/tcm/acupuncture.md`](tcm/acupuncture.md)",
-        "east-asia": "[`docs/tcm/east_asia.md`](tcm/east_asia.md)",
-        "syndrome-ontology": "[`docs/tcm/syndrome.md`](tcm/syndrome.md)",
-        "metabolism-tox": "[`docs/tcm/metabolism_tox.md`](tcm/metabolism_tox.md)",
-        "pharmacopoeia": "[`docs/tcm/pharmacopoeia.md`](tcm/pharmacopoeia.md)",
-        "masters-cases": "[`docs/tcm/masters_cases.md`](tcm/masters_cases.md)",
-    }
-    for dom, cnt in dom_tcm.most_common():
-        tax_lines.append(f"| `{dom}` | {cnt} | {doc_map.get(dom, '—')} |")
-
+    for dom, cnt in dom_cnt.most_common():
+        tax_lines.append(f"| `{dom}` | **{cnt}** |")
     (DOCS_DIR / "DATA_TAXONOMY.md").write_text("\n".join(tax_lines) + "\n", encoding="utf-8")
 
-    # 3. docs/TCM_ACCESS_AND_EHR_INDEX.md (Pure-TCM replacement for old Western ACCESS_INDEX & EHR_INDEX!)
-    ehr_items = [x for x in tcm_items if x["data_type"] == "Structured-Clinical-EHR-Cohort" or x["domain"] in ("clinical-ehr", "crc-oncology", "masters-cases")]
-    acc_lines = [
-        "# 中医临床 EHR 病案与访问门槛分级总表",
-        "",
-        "> 纯中医及结直肠癌专病临床病历、真实处方与分档获取速查表（由 `etl/compile_db.py` 自动生成）。",
-        "",
-        "## 一、中医临床 EHR / 真实世界医案与处方专表",
-        "",
-        "| 质检 | 数据集名称 | 专科域 | 真实规模与字段内容 | 获取门槛 | 协议 | 入口 |",
-        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+    # docs/TCM_ACCESS_AND_EHR_INDEX.md
+    ehr_items = [
+        x for x in items
+        if x["data_type"] == "Structured-Clinical-EHR-Cohort"
+        or x["domain"] in ("clinical-ehr", "crc-oncology", "masters-cases", "guidelines-standards")
     ]
-    for it in sorted(ehr_items, key=lambda x: (x["hosting_tier"], x["name"])):
-        url = it["primary_url"]
+    ehr_items.sort(key=lambda x: (TIER_ORDER[x["crc_tier"]], HOSTING_ORDER[x["hosting_tier"]], x["name"]))
+    acc_lines = [
+        "# 结直肠癌及中医临床 EHR、指南与访问门槛分级总表",
+        "",
+        header_banner,
+        "",
+        "| 专病层级 | 质检 | ID | 名称 | 域 | 规模与内容 | 门槛 | 协议 | 入口 |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+    ]
+    for it in ehr_items:
+        url = it["acquisition"]["primary_url"]
         link = f"[直达](../{url})" if url.startswith("db/") else f"[入口]({url})"
         acc_lines.append(
-            f"| {it['quality_badge']} | **{it['name'].replace('|', '/')}** | `{it['domain']}` | "
-            f"{it['scale'].replace('|', '/')} | {it['access']} | {it['license']} | {link} |"
+            f"| `{it['crc_tier']}` | {it['quality_badge']} | `{it['id']}` | **{it['name'].replace('|', '/')}** | `{it['domain']}` | "
+            f"{it['inventory']['scale_summary'].replace('|', '/')} | {it['acquisition']['access'].replace('|', '/')} | "
+            f"{it['acquisition']['license'].replace('|', '/')} | {link} |"
         )
     (DOCS_DIR / "TCM_ACCESS_AND_EHR_INDEX.md").write_text("\n".join(acc_lines) + "\n", encoding="utf-8")
 
 
 def main() -> None:
-    tcm_items = load_jsonl(DB_DIR / "catalog_tcm.jsonl")
-    counts = build_sqlite(tcm_items)
-    render_docs(tcm_items)
-    print(f"[OK] Compiled pure-TCM SQLite DB & docs: {json.dumps(counts, ensure_ascii=False)}")
+    items = load_jsonl(REGISTRY_DIR / "catalog_tcm_crc.jsonl")
+    dicts = [load_json(p) for p in sorted(DICT_DIR.glob("*.json"))]
+    playbooks = load_json(CONTRACTS_DIR / "research_playbooks.json")["playbooks"]
+    traps = load_json(REGISTRY_DIR / "known_traps.json")["traps"]
+
+    validate_contracts(items, dicts, playbooks, traps)
+    sync_legacy_catalog(items)
+    counts = build_sqlite(items, dicts, playbooks, traps)
+    render_docs(items, dicts, playbooks, traps, counts)
+    print(f"[OK] Compiled v3.0 TCM-CRC AI Hub SQLite & generated docs: {json.dumps(counts, ensure_ascii=False)}")
 
 
 if __name__ == "__main__":

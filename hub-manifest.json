@@ -1,0 +1,58 @@
+{
+  "schema_version": "tcm-crc-hub.manifest.v3",
+  "id": "ai-medical-data-hub",
+  "display_name": "TCM-CRC AI Data Hub (中医结直肠癌专属 AI 数据库)",
+  "version": "3.0.0",
+  "license_code": "MIT",
+  "license_data_policy": "contracts/storage_compliance_policy.json",
+  "primary_language": "zh-CN",
+  "secondary_languages": ["en"],
+  "disease_focus": {
+    "name_zh": "结直肠癌（大肠癌 / 肠蕈 / 锁肛痔 / 脏毒）",
+    "name_en": "Colorectal Neoplasms (CRC)",
+    "icd10": ["C18", "C19", "C20"],
+    "icd11_western": ["2B90", "2B91", "2B92"],
+    "mesh_ids": ["D015179", "D003110", "D012004"],
+    "umls_cui": ["C0009402", "C0009375", "C0034885"]
+  },
+  "authority_order": [
+    "user_current_research_goal",
+    "hub-manifest.json",
+    "contracts/*.json",
+    "registry/catalog_tcm_crc.jsonl",
+    "registry/data_dictionaries/*.json",
+    "registry/known_traps.json",
+    "db/tcm_ai_hub.sqlite (compiled readback via interfaces/cli.py --json)",
+    "docs/project.md, architecture.md, invariants.md, decisions.md, status.md",
+    "docs/sops/*.md & docs/whitepapers/*.md",
+    "docs/generated/*.md (compiled read-only views)"
+  ],
+  "ssot": {
+    "contracts_dir": "contracts/",
+    "catalog": "registry/catalog_tcm_crc.jsonl",
+    "data_dictionaries_dir": "registry/data_dictionaries/",
+    "known_traps": "registry/known_traps.json",
+    "ontology_dir": "db/ontology/",
+    "core_pack_dir": "db/packs/crc-tcm/"
+  },
+  "compiled_outputs": {
+    "sqlite_db": "db/tcm_ai_hub.sqlite",
+    "legacy_catalog_compat": "db/catalog_tcm.jsonl",
+    "generated_docs_dir": "docs/generated/"
+  },
+  "entrypoints": {
+    "agent_protocol": "AGENTS.md",
+    "cli": "interfaces/cli.py",
+    "mcp_server": "interfaces/mcp_server.py",
+    "compiler": "etl/compile_db.py",
+    "research_skill": "skills/tcm-crc-research/SKILL.md",
+    "verification_gate": "scripts/verify.sh",
+    "whitepaper": "docs/whitepapers/tcm-crc-ai-hub-whitepaper.md"
+  },
+  "storage_endpoints": {
+    "tier_a_github_repo": "https://github.com/RenDeHuang/ai-medical-data-hub",
+    "tier_b_hf_planned": "https://huggingface.co/datasets/RenDeHuang/Open-CRC-TCM",
+    "tier_b_hf_mirror": "https://hf-mirror.com/datasets/RenDeHuang/Open-CRC-TCM",
+    "tier_d_archival_targets": ["Zenodo", "ScienceDB"]
+  }
+}

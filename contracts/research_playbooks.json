@@ -1,0 +1,173 @@
+{
+  "contract_id": "tcm-crc.research_playbooks.v1",
+  "description": "Maps concrete TCM Colorectal Cancer (CRC) research topics to curated L0/L1/L2 datasets, open models, clinical guidelines, join keys, methodological guardrails, and output deliverables.",
+  "playbooks": [
+    {
+      "id": "crc_syndrome_ehr_agent",
+      "title_zh": "结直肠癌真实世界中医辨证论治与临床决策智能体",
+      "title_en": "CRC Real-World TCM Syndrome Differentiation & Clinical Decision Agent",
+      "keywords": ["辨证", "证候", "病历", "住院", "四诊", "智能体", "agent", "ehr", "处方", "决策", "气虚血瘀", "湿热", "脾虚"],
+      "primary_datasets_l0": ["tcm-crc-ai", "sciencedb-v1", "sciencedb", "dongyuan"],
+      "supporting_datasets_l1_l2": ["tcm-sd", "tcm-symptom-ner", "tcm-diagcommit", "tcm4nsclc", "tcm-tbosd-qlu-nlp", "tcm-prescription-recommendation"],
+      "recommended_models": ["model-shizhengpt", "model-zhongjing", "model-huatuogpt-ii"],
+      "recommended_guidelines": ["guide-cacm-crc-tcm", "guide-gbt-16751", "who-icd-11-26-tm1-tm2", "guide-equator-ai"],
+      "join_keys": ["norm_syndrome -> syndromes.name", "colloquial_term -> symptom_mappings.standard_tcm_symptom", "ICD-10 C18-C20"],
+      "standard_methods": [
+        "基于 292 例肠癌住院病历统计高频证型分布与手术病理/免疫组化特征关联",
+        "构建 患者口语->GB/T 16751 标准四诊词->148 证候知识库 RAG + 分步辨证 Agent",
+        "使用按 patient_id 分组交叉验证（防止 292 条/290 患者同人泄漏）并对照 TCM-DiagCommit / Fu_TCM 评测"
+      ],
+      "key_gaps_and_warnings": [
+        "TCM-SD-CRC-292 含手术病理与四诊证型，但不含具体方药剂量与 OS/DFS 生存随访；涉及处方剂量预测需补充合规院内队列或方剂数据。",
+        "TCM-SD 衍生数据为 CC BY-NC-SA 4.0，仅限学术与非商业用途。"
+      ],
+      "deliverables": [
+        "结直肠癌证候分布与四诊表型基线报告",
+        "可审计多步辨证 Agent 原型及防泄漏验证集",
+        "符合 TRIPOD+AI 规范的方法学实验记录"
+      ]
+    },
+    {
+      "id": "crc_chemo_toxicity_management",
+      "title_zh": "结直肠癌围化疗期毒副反应（OIPN/腹泻/手足综合征/骨髓抑制）中西医协同管理",
+      "title_en": "Integrative Management of CRC Chemotherapy Toxicities (OIPN/CID/HFS/Myelosuppression)",
+      "keywords": ["化疗", "毒副反应", "神经毒性", "oipn", "奥沙利铂", "腹泻", "伊立替康", "cid", "手足综合征", "hfs", "卡培他滨", "骨髓抑制", "减毒增效", "ctcae", "围手术期", "lars"],
+      "primary_datasets_l0": ["tcm-crc-ai", "evi-bert-rct"],
+      "supporting_datasets_l1_l2": ["cmtmedqa", "baize-v3", "tcm-prescription-recommendation", "tcmeval-pa"],
+      "recommended_models": ["model-shizhengpt", "model-huatuogpt-ii", "model-zhongjing"],
+      "recommended_guidelines": ["guide-ctcae-v5-crc", "guide-csco-crc", "guide-nccn-crc", "guide-cacm-crc-tcm", "guide-equator-ai"],
+      "join_keys": ["toxicity_key(oipn|cid|hfs|wbc|plt|alt) + grade -> ctcae_grades", "colloquial_term -> symptom_mappings", "pmid -> crc_literature"],
+      "standard_methods": [
+        "用 symptom_mappings 将患者口语主诉（手脚麻、扣不上纽扣、拉水等）标准化并自动映射至 CTCAE v5.0 分级（Grade 1-5）",
+        "从 crc_literature (3,642 篇) 与 crc_if10_questions (727 条) 抽取化疗减毒增效循证证据与干预模态",
+        "结合 TCMEval-PA 处方安全审核规则建立化疗期中药配伍与肝肾/骨髓安全预警机制"
+      ],
+      "key_gaps_and_warnings": [
+        "公开数据缺乏化疗周期纵向随访与真实 PROs 评分轨迹；若做风险预测模型需结合前瞻性随访队列并遵循 PROBAST/TRIPOD+AI。"
+      ],
+      "deliverables": [
+        "化疗毒副反应口语采集->CTCAE 自动分级与中医辨证随访引擎",
+        "肠癌减毒增效循证证据矩阵与处方安全审查规则表"
+      ]
+    },
+    {
+      "id": "crc_pharmacology_microbiome_mechanism",
+      "title_zh": "中药抗结直肠癌“成分–靶点–免疫微环境–肠道菌群”多组学机制研究",
+      "title_en": "Multi-Omics Mechanism of TCM Against CRC: Herb-Target-Immunity-Microbiome Axis",
+      "keywords": ["药理", "网络药理", "靶点", "成分", "细胞系", "hct116", "ht-29", "sw480", "免疫", "pd-1", "微环境", "转录组", "菌群", "肠道菌群", "代谢", "机制", "重定位", "单味药", "复方"],
+      "primary_datasets_l0": ["tcm-crc-ai", "cancerhsp-v1-3", "tcmio", "itcm", "herb-2-0", "symmap-2-0-umls", "gmrepo-v3", "microbetcm", "gutmgene-v2-0", "masi", "cctcm", "npact", "pmc-ncbi-nlm-nih-gov-articles-pmc10623286"],
+      "supporting_datasets_l1_l2": ["npass-3-0-2026", "batman-tcm-2-0", "etcm-2-0", "dcabm-tcm", "herbcomb", "tcmm", "tcmpg-2-0"],
+      "recommended_models": ["model-shizhengpt"],
+      "recommended_guidelines": ["guide-caca-crc", "guide-equator-ai"],
+      "join_keys": ["MeSH:D015179", "UMLS:C0009402", "CellLines(HCT116,HT-29,SW480,LoVo,Caco-2)", "HGNC Gene Symbols (PDCD1,CD274,VEGFA,STAT3,KRAS,EGFR)", "NCBI Taxon ID"],
+      "standard_methods": [
+        "按 MeSH D015179 / UMLS C0009402 与 12 株肠癌细胞系从 CancerHSP/HERB 2.0/SymMap 2.0 筛出候选抗肠癌中药与活性成分",
+        "对接 TCMIO 免疫靶点与 ITCM 1,488 条中药转录组扰动谱执行 CMap/GSEA 逆向重定位",
+        "通过 GMrepo v3 (D015179) 提取肠癌标志菌群，与 MicrobeTCM / gutMGene v2.0 交叉构建“中药–菌群–代谢物–肠癌靶基因”四层网络",
+        "与 crc_if10_questions (727 条高影响因子机制问题) 交叉验证科学假说新颖性"
+      ],
+      "key_gaps_and_warnings": [
+        "TCMSP 原域名已不可达，需走旧版镜像或改用 CancerHSP v1.3 / HERB 2.0 / NPASS 3.0。",
+        "网络药理预测易产生高假阳性，必须叠加 ITCM 转录谱、ccTCM 定量成分或细胞系活性（IC50）过滤，并规划湿实验验证。"
+      ],
+      "deliverables": [
+        "结直肠癌“方药–成分–靶点–菌群”可复现异构图谱（符合 kg_triple.schema.json）",
+        "高优先级候选复方/单体清单与机制验证实验设计"
+      ]
+    },
+    {
+      "id": "crc_literature_evidence_cos",
+      "title_zh": "中医药治疗结直肠癌循证全景、文献计量与核心结局指标（COS）挖掘",
+      "title_en": "Evidence Landscape, Bibliometrics & Core Outcome Sets (COS) in TCM-CRC",
+      "keywords": ["文献", "pubmed", "循证", "综述", "meta", "rct", "临床试验", "结局指标", "cos", "选题", "热点", "if10", "科研问题", "prisma"],
+      "primary_datasets_l0": ["tcm-crc-ai", "evi-bert-rct"],
+      "supporting_datasets_l1_l2": ["tcm-qg-chip2020", "herb-2-0"],
+      "recommended_models": ["model-shizhengpt", "model-huatuogpt-ii"],
+      "recommended_guidelines": ["guide-equator-ai", "guide-cacm-crc-tcm", "guide-nhc-crc"],
+      "join_keys": ["pmid -> crc_literature.pmid = crc_if10_questions.pmid", "endpoint_zh -> tcm_oncology_endpoints"],
+      "standard_methods": [
+        "直接 SQL 查询 crc_literature（3,642 篇）按年份、研究类型（RCT/队列/动物/机制）、干预模态和临床问题做趋势分析",
+        "关联 crc_if10_questions（727 条 IF>=10 问题）定位顶刊尚未解决的肠癌关键机制与转化痛点",
+        "结合 tcm_oncology_endpoints（22 类标准化结局）梳理临床试验核心结局指标（COS）缺口"
+      ],
+      "key_gaps_and_warnings": [
+        "仓内 PubMed 语料仅含公开题录与结构化分类标签，不含受版权保护的论文全文；做系统综述全文提取须按 PMID 通过合法机构权限下载全文。"
+      ],
+      "deliverables": [
+        "中医药结直肠癌证据图谱（Evidence Gap Map）与年度演进图表",
+        "高价值科研选题与临床试验核心结局指标（COS）清单"
+      ]
+    },
+    {
+      "id": "crc_classics_rag_knowledge",
+      "title_zh": "中医古籍（肠蕈/锁肛痔/脏毒）与诊疗指南循证 RAG 知识引擎",
+      "title_en": "TCM Classics & Clinical Guidelines RAG Knowledge Engine for CRC",
+      "keywords": ["古籍", "经典", "伤寒", "金匮", "内经", "温病", "肠蕈", "锁肛痔", "脏毒", "rag", "知识库", "指南", "共识", "方剂", "溯源"],
+      "primary_datasets_l0": ["tcm-crc-ai"],
+      "supporting_datasets_l1_l2": ["115", "700", "panckooai-tcm-datasets", "opentcm", "tcm-prescription-recommendation", "tcm-knowledge-graph", "chatmed-kg"],
+      "recommended_models": ["model-shizhengpt", "model-zhongjing", "model-sunsimiao"],
+      "recommended_guidelines": ["guide-cacm-crc-tcm", "guide-csco-crc", "guide-caca-crc", "guide-nccn-crc", "guide-nhc-crc", "guide-gbt-16751"],
+      "join_keys": ["classical_tcm_terms(肠蕈|肠覃|锁肛痔|脏毒|盘肛痈)", "syndrome -> syndromes.name", "GB/T 16751"],
+      "standard_methods": [
+        "利用经典异名同构词表（肠蕈/肠覃/锁肛痔/脏毒）从 115 部/700 部古籍语料中检索并抽取历代论治条文与经方",
+        "将古籍条文、1,027 证候定义与权威指南官方推荐分层构建带来源引用（Provenance）的混合检索引擎",
+        "实现“现代肠癌分期/治疗阶段 ↔ 中医古籍病机 ↔ 现代指南规范”三层可溯源问答"
+      ],
+      "key_gaps_and_warnings": [
+        "注意避开 XY1123-TCM/OpenTCM 空壳仓；真实古籍 KG 数据请使用 OpenTCM01/OpenTCM 或 115/700 部开放全文库。",
+        "商业指南（CSCO/CACM/NCCN）版权全文不得入仓，私有部署 RAG 时须由用户通过官方渠道合规获取后本地建库。"
+      ],
+      "deliverables": [
+        "带古籍书名/卷章溯源的结直肠癌古今文献 RAG 知识库",
+        "肠癌中医古籍病机与现代指南推荐对照矩阵"
+      ]
+    },
+    {
+      "id": "crc_llm_training_and_eval",
+      "title_zh": "中医结直肠癌垂直大模型训练（CPT/SFT）与执业医考/临床评测基准",
+      "title_en": "TCM-CRC Domain LLM Training (CPT/SFT) & Licensing/Clinical Evaluation",
+      "keywords": ["大模型", "llm", "训练", "微调", "预训练", "cpt", "sft", "lora", "模型", "考试", "考题", "医考", "评测", "benchmark", "eval", "问答", "问诊"],
+      "primary_datasets_l0": ["tcm-crc-ai"],
+      "supporting_datasets_l1_l2": ["shizhengpt", "baai-industrycorpus2", "baize-v3", "cmtmedqa", "sylvanl-sft", "tcmchat-dataset-600k", "hwtcm-sft-v1", "linglanmedbench", "techtcm-tcmqa", "fu-tcm-fu-tcm", "mtcmb", "tcm-best4sdt", "tcmeval-pa", "taiwan-tcm-exam-data"],
+      "recommended_models": ["model-shizhengpt", "model-huatuogpt-ii", "model-zhongjing", "model-sunsimiao", "model-bianque"],
+      "recommended_guidelines": ["guide-gbt-16751", "guide-ctcae-v5-crc", "guide-equator-ai"],
+      "join_keys": ["schemas/pretrain_corpus.schema.json", "schemas/sft_messages.schema.json", "schemas/clinical_case.schema.json"],
+      "standard_methods": [
+        "基座选择：以 ShizhenGPT / HuatuoGPT-II / Qwen 为底座，先用 L2 语料（BAAI IndustryCorpus2 + Baize V3 + SylvanL-SFT）保底通用中医能力",
+        "专病精调：注入 L0 肠癌 292 例住院病案、PubMed 循证问题、以及从 CMtMedQA/古籍抽出的肠癌子集做领域 SFT/DPO",
+        "双层评测：用 TechTCM/TCMQA（62.1% 执业中医师人类基线）+ LingLanMedBench + TCMEval-PA 测通用中医与安全底线，用独立留出的肠癌病案与临床问题测专病能力"
+      ],
+      "key_gaps_and_warnings": [
+        "严禁将评测集（TCMQA/MTCMB/Fu_TCM/TCM-SD test）混入训练语料导致刷榜污染。",
+        "TCMBench 公开仓库仅含每任务 4 条 demo，切勿将其作为正式评测基准；TCMChat-600k 存在 HF Viewer 分片 schema 不一致问题，须按原始 JSONL 加载。"
+      ],
+      "deliverables": [
+        "可复现的中医结直肠癌模型训练数据配方与去污染流水线",
+        "通用医考基线 + 处方安全审核 + 肠癌专病三维评测报告"
+      ]
+    },
+    {
+      "id": "crc_four_exam_multimodal_vlm",
+      "title_zh": "结直肠癌四诊客观化（舌象/中药材/多模态问诊）视觉大模型研究",
+      "title_en": "CRC Four-Diagnostics Multimodal Vision Modeling (Tongue / Herb / VLM)",
+      "keywords": ["舌象", "舌诊", "望诊", "多模态", "视觉", "图像", "vlm", "脉象", "中药材", "四诊", "客观化"],
+      "primary_datasets_l0": ["sun-et-al", "tcm-crc-ai"],
+      "supporting_datasets_l1_l2": ["tmc-tongue", "doi-org-10-57760-sciencedb-11000", "tcm-vision-benchmark", "tcm-ladder", "fu-tcm-fu-tcm", "acu361"],
+      "recommended_models": ["model-shizhengpt"],
+      "recommended_guidelines": ["guide-gbt-16751", "guide-equator-ai"],
+      "join_keys": ["tongue_pathology_labels -> syndromes.typical_manifestations", "CRC tongue screening cohort (PMID:40601462)"],
+      "standard_methods": [
+        "以 TMC-Tongue（6,719 张多标签病理舌象）与 ScienceDB 上中医多标签舌象 v4 预训练/微调舌象特征提取器或 VLM",
+        "参考 Sun et al. 结直肠癌多中心前瞻性舌象诊断队列范式，将舌质/舌苔客观表征与肠癌证候/筛查标签对齐",
+        "在 TCM-Vision-Benchmark 与 Fu_TCM 上评测多模态辨证准确率"
+      ],
+      "key_gaps_and_warnings": [
+        "公开舌象图像大多非结直肠癌单一瘤种队列；跨瘤种用于肠癌筛查或证候预测时，须独立设计肠癌前瞻性外验证并严格控制光照/白平衡偏移。"
+      ],
+      "deliverables": [
+        "标准化舌象病理多标签识别模型与四诊特征融合接口",
+        "结直肠癌舌象-证候关联探索方案与外部验证协议"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "dictionary_id": "tcm_oncology_endpoints_22",
+  "dataset_id": "tcm-crc-ai",
+  "title": "22 类中医肿瘤标准临床结局指标（COS）频次词典",
+  "file_path": "db/ontology/tcm_oncology_endpoints_22.json",
+  "sqlite_table": "tcm_oncology_endpoints",
+  "format": "json",
+  "encoding": "utf-8",
+  "license": "CC BY 4.0",
+  "row_count": 22,
+  "sha256": "5113fefa588eedd6acfe44c4da6e5b6d258bf9cdb335a152d04ddd683d91cd4d",
+  "primary_key": "endpoint_zh",
+  "join_keys": {
+    "endpoint_zh": "crc_literature.question / PRISMA 12,799 oncology studies"
+  },
+  "fields": [
+    {
+      "name": "endpoint_zh",
+      "type": "string",
+      "nullable": false,
+      "desc": "归一化中医肿瘤临床结局类别名称"
+    },
+    {
+      "name": "pubmed_corpus_mentions",
+      "type": "integer",
+      "nullable": false,
+      "desc": "在 PRISMA 筛选的 12,799 篇 PubMed 中医肿瘤文献中的出现频次"
+    }
+  ],
+  "known_trap_ids": [],
+  "sample_record": {
+    "endpoint_zh": "安全性/不良反应",
+    "pubmed_corpus_mentions": 2254
+  }
+}

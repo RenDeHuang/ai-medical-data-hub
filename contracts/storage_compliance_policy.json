@@ -1,0 +1,59 @@
+{
+  "contract_id": "tcm-crc.storage_compliance_policy.v1",
+  "storage_tiers": [
+    {
+      "tier": "Node-1-Local-Private-RawLake",
+      "location": "Local workstation or lab cluster (.gitignore, NEVER committed to Git)",
+      "size_budget": "10 GB - 100 GB+",
+      "contents": "Raw un-filtered upstream downloads (TCM-SD full 54k, CMtMedQA full, ShizhenGPT pretrain shards, private hospital cohorts under IRB/DUA).",
+      "rule": "Strictly excluded from GitHub; no absolute local paths may appear in tracked repository files."
+    },
+    {
+      "tier": "Node-2-GitHub-Hub-Core",
+      "location": "https://github.com/RenDeHuang/ai-medical-data-hub",
+      "size_budget": "< 35 MB for db/packs/ + db/ontology/ + SQLite",
+      "contents": "Contracts, SSOT registry, data dictionaries, SOPs, whitepaper, ETL/CLI/MCP/Skills, compiled SQLite FTS5, and lightweight verified CRC-Core packs.",
+      "rule": "NEVER use GitHub Git LFS (1 GB/month free bandwidth trap). All pack files require SHA-256 verification in MANIFEST.sha256."
+    },
+    {
+      "tier": "Node-3-HuggingFace-Large-Datasets",
+      "location": "https://huggingface.co/datasets/RenDeHuang/Open-CRC-TCM (CN mirror: hf-mirror.com)",
+      "size_budget": "Up to 300 GB+ free",
+      "contents": "GB-scale Parquet subsets, multimodal tongue/herb image packs, pharmacotranscriptomic matrices, and derived CRC corpora.",
+      "rule": "CLI download plans must provide both global HF and CN hf-mirror.com endpoints."
+    },
+    {
+      "tier": "Node-4-Archival-DOI-CSTR",
+      "location": "Zenodo (zenodo.org) + ScienceDB (scidb.cn)",
+      "size_budget": "Up to 50 GB per frozen release",
+      "contents": "Frozen versioned releases (.tar.zst / .zip) for journal peer review (e.g., Scientific Data) and grant deliverables.",
+      "rule": "Assign immutable DOI and CSTR; record release hashes in hub-manifest.json and CITATION.cff."
+    }
+  ],
+  "license_isolation": {
+    "repository_code_license": "MIT",
+    "data_license_rule": "Data packs MUST declare upstream licenses explicitly in LICENSE_DATA.md and in each registry acquisition.license field; never relicense CC BY-NC-SA 4.0 datasets as MIT.",
+    "known_pack_licenses": {
+      "clinical_cases": "CC BY-NC-SA 4.0 (TCM-SD derived; academic non-commercial only)",
+      "ctcae_v5_crc_core": "Public Domain (U.S. NCI)",
+      "literature_and_standards": "CC BY 4.0"
+    }
+  },
+  "forbidden_commit_patterns": [
+    {
+      "id": "no_local_home_paths",
+      "pattern": "(/Users/[A-Za-z0-9._-]+/|/home/[A-Za-z0-9._-]+/|C:\\\\Users\\\\)",
+      "reason": "Prevent leaking personal workstation usernames or local private directory layouts."
+    },
+    {
+      "id": "no_copyrighted_guideline_pdfs",
+      "extensions": [".pdf", ".epub", ".mobi"],
+      "allowed_dirs": ["docs/whitepapers/build/"],
+      "reason": "Prevent accidental upload of copyrighted CSCO/NCCN/CACM guideline PDFs or paywalled journal full texts."
+    },
+    {
+      "id": "no_raw_private_emails",
+      "reason": "PubMed or clinical exports must strip private author/patient emails prior to commit."
+    }
+  ]
+}

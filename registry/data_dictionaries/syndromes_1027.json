@@ -1,0 +1,56 @@
+{
+  "dictionary_id": "syndromes_1027",
+  "dataset_id": "tcm-crc-ai",
+  "title": "1,027 条标准中医证候知识库数据字典",
+  "file_path": "db/ontology/syndromes_1027.jsonl",
+  "sqlite_table": "syndromes",
+  "format": "jsonl",
+  "encoding": "utf-8",
+  "license": "CC BY-NC-SA 4.0",
+  "row_count": 1027,
+  "sha256": "3a74da01110f4598843267df1200e877419ac6138902b8270dce58b6ed6b9752",
+  "primary_key": "id",
+  "join_keys": {
+    "Name": "crc_clinical_cases.norm_syndrome"
+  },
+  "fields": [
+    {
+      "name": "id",
+      "type": "integer",
+      "nullable": false,
+      "desc": "证候顺序编号"
+    },
+    {
+      "name": "Name",
+      "type": "string",
+      "nullable": false,
+      "desc": "标准证候名称"
+    },
+    {
+      "name": "Definition",
+      "type": "string",
+      "nullable": true,
+      "desc": "证候病机定义及常见西医关联病种"
+    },
+    {
+      "name": "Typical_performance",
+      "type": "string",
+      "nullable": true,
+      "desc": "典型四诊症状与舌脉表现"
+    },
+    {
+      "name": "Common_isease",
+      "type": "string",
+      "nullable": true,
+      "desc": "上游保留字段名（拼写为 Common_isease），记录常见病症、治法与代表方剂"
+    }
+  ],
+  "known_trap_ids": [],
+  "sample_record": {
+    "Name": "风寒袭肺证",
+    "Definition": "是指风寒侵袭，肺气失宣，以恶寒，无汗，咳嗽，胸闷气喘，吐白痰，苔白，脉浮紧等为常见症的证候。常见于咳嗽等疾病中。西医学小儿支气管炎、急性气管-支气管炎中可见本证。",
+    "Typical_performance": "咳嗽，咳痰清稀，鼻塞，流清涕，喉痒，兼有恶寒重、发热轻，或见身痛无汗，舌苔薄白，脉浮紧。",
+    "Common_isease": "1、咳嗽\n\n症见咳嗽声重，气急咽痒，咳痰稀薄色白，鼻塞，流清涕，头痛，肢体酸痛，恶寒，发热，无汗，舌苔薄白，脉浮或浮紧。治宜疏风散寒，宣肺止咳。方用三拗汤合止嗽散加减。\n\n2、小儿支气管炎\n\n症见咳嗽频作，痰稀色白易咯，鼻塞，喷嚏，流清涕，恶寒，发热，无汘，咽痒声重，口不渴，头痛，全身酸痛，舌质淡红，苔薄白，脉浮紧或指纹浮红。治宜疏风散寒，宣肺止咳。方用华盖散加减。\n\n3、急性气管-支气管炎\n\n咳嗽声重，气急咽痒，咳痰稀白，鼻塞流涕，恶寒发热，无汗，头痛，肢体酸楚，舌苔薄白，脉浮或浮紧。治宜疏风散寒，宣肺止咳。方用止嗽散合三拗汤。",
+    "id": 0
+  }
+}

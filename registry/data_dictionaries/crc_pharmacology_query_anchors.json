@@ -1,0 +1,53 @@
+{
+  "dictionary_id": "crc_pharmacology_query_anchors",
+  "dataset_id": "tcm-crc-ai",
+  "title": "结直肠癌中药药理与肠道菌群跨库查询锚点字典",
+  "file_path": "db/packs/crc-tcm/pharmacology_links/crc_pharmacology_query_anchors.json",
+  "sqlite_table": "crc_pharmacology_bridges",
+  "format": "json",
+  "encoding": "utf-8",
+  "license": "CC BY 4.0",
+  "row_count": 6,
+  "sha256": "9dcb97d574d2847ea19bdf52e6746fc4c6e5fb2c62c49c3db0c5b0bfe95eb6dd",
+  "primary_key": "slug",
+  "join_keys": {
+    "mesh_ids": "D015179 / D003110 / D012004",
+    "umls_cui": "C0009402 / C0009375 / C0034885",
+    "cell_lines": "HCT116 / HT-29 / SW480 / SW620 / LoVo / Caco-2 / DLD-1 / RKO / HCT-8 / LS174T / CT26 / MC38"
+  },
+  "fields": [
+    {
+      "name": "slug",
+      "type": "string",
+      "nullable": false,
+      "desc": "目标外部药理/菌群库唯一标识"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "nullable": false,
+      "desc": "外部数据库名称"
+    },
+    {
+      "name": "url",
+      "type": "string(uri)",
+      "nullable": false,
+      "desc": "官方核验入口 URL"
+    },
+    {
+      "name": "filter_strategy",
+      "type": "string",
+      "nullable": false,
+      "desc": "针对结直肠癌的精确过滤与表连接策略"
+    }
+  ],
+  "known_trap_ids": [
+    "TRAP-007"
+  ],
+  "sample_record": {
+    "slug": "cancerhsp",
+    "name": "CancerHSP v1.3",
+    "url": "https://old.tcmsp-e.com/CancerHSP.php",
+    "filter_strategy": "Filter 3,575 anticancer herbal ingredients across colon/rectal cell lines (HCT116, HT-29, SW480, LoVo, Caco-2) and 832 predicted targets."
+  }
+}

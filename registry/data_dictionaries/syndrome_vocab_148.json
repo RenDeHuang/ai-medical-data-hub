@@ -1,0 +1,37 @@
+{
+  "dictionary_id": "syndrome_vocab_148",
+  "dataset_id": "tcm-crc-ai",
+  "title": "148 项核心标准中医证候闭合词表",
+  "file_path": "db/ontology/syndrome_vocab_148.txt",
+  "sqlite_table": null,
+  "format": "txt(one-term-per-line)",
+  "encoding": "utf-8",
+  "license": "CC BY-NC-SA 4.0",
+  "row_count": 148,
+  "sha256": "09dfc1a75fbdc0ad046bde39b2efdfa588cf5c94c19a9a7bccacd61930c090c2",
+  "primary_key": "line_term",
+  "join_keys": {
+    "term": "crc_clinical_cases.norm_syndrome / syndromes.name"
+  },
+  "fields": [
+    {
+      "name": "syndrome_name",
+      "type": "string",
+      "nullable": false,
+      "desc": "每行 1 个归一化证候标准名，用于辨证分类头与约束解码"
+    }
+  ],
+  "known_trap_ids": [],
+  "sample_record": {
+    "sample_terms": [
+      "气虚不摄证",
+      "气虚血瘀证",
+      "湿热下注证",
+      "脾肾两虚证",
+      "正虚瘀结证",
+      "气滞血瘀证",
+      "湿热蕴结证",
+      "湿热蕴毒证"
+    ]
+  }
+}
