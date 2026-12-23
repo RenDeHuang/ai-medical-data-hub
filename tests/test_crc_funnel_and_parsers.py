@@ -108,6 +108,14 @@ class TestCRCSemanticFunnel(unittest.TestCase):
         self.assertFalse(m_gastric.matched)
         self.assertEqual(m_gastric.exclusion_reason, "other_primary_cancer_regimen")
 
+    def test_traditional_chinese_and_spleen_toxic_heat_guard(self) -> None:
+        m_tw = self.funnel.evaluate("85歲患者患大腸癌末期，術後化療手足麻木。")
+        self.assertTrue(m_tw.matched)
+        self.assertIn("zh:大肠癌", m_tw.matched_anchors)
+
+        m_spleen = self.funnel.evaluate("眼内生疮，是因为脾脏毒热，向上熏蒸，使得眼睑内生疮。")
+        self.assertFalse(m_spleen.matched)
+
     def test_provenance_injection(self) -> None:
         m = self.funnel.evaluate("直肠癌术后湿热下注证")
         rec = self.funnel.inject_provenance(

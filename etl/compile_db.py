@@ -333,6 +333,84 @@ def build_sqlite(
         pmid, topics_csv, question,
         content='crc_if10_questions', content_rowid='question_id'
     );
+
+    CREATE TABLE crc_dialogues_sft (
+        id TEXT PRIMARY KEY,
+        dataset TEXT NOT NULL,
+        task_type TEXT NOT NULL,
+        department TEXT,
+        split TEXT NOT NULL,
+        turn_count INTEGER NOT NULL,
+        messages_json TEXT NOT NULL,
+        source_dataset TEXT NOT NULL,
+        source_id TEXT NOT NULL,
+        source_license TEXT NOT NULL,
+        funnel_tier TEXT NOT NULL,
+        matched_anchors_csv TEXT NOT NULL
+    );
+    CREATE VIRTUAL TABLE crc_dialogues_fts USING fts5(
+        id, department, messages_json, matched_anchors_csv,
+        content='crc_dialogues_sft', content_rowid='rowid'
+    );
+
+    CREATE TABLE crc_classics_rag (
+        passage_id TEXT PRIMARY KEY,
+        book_code TEXT NOT NULL,
+        book_title TEXT NOT NULL,
+        author TEXT,
+        dynasty TEXT,
+        year TEXT,
+        chapter TEXT,
+        section TEXT,
+        classical_category TEXT NOT NULL,
+        content TEXT NOT NULL,
+        source_dataset TEXT NOT NULL,
+        source_id TEXT NOT NULL,
+        source_license TEXT NOT NULL,
+        matched_anchors_csv TEXT NOT NULL
+    );
+    CREATE VIRTUAL TABLE crc_classics_fts USING fts5(
+        passage_id, book_title, dynasty, chapter, section, classical_category, content,
+        content='crc_classics_rag', content_rowid='rowid'
+    );
+
+    CREATE TABLE crc_master_cases (
+        case_id TEXT PRIMARY KEY,
+        title TEXT NOT NULL,
+        disease_tcm TEXT,
+        disease_western TEXT,
+        chief_complaint TEXT,
+        present_illness TEXT,
+        tongue TEXT,
+        pulse TEXT,
+        syndromes_csv TEXT,
+        treatment_rule TEXT,
+        prescription_herbs_csv TEXT,
+        quality_flags_csv TEXT,
+        source_dataset TEXT NOT NULL,
+        source_id TEXT NOT NULL,
+        source_license TEXT NOT NULL
+    );
+
+    CREATE TABLE crc_exam_bench (
+        bench_id TEXT PRIMARY KEY,
+        eval_track TEXT NOT NULL,
+        question_type TEXT NOT NULL,
+        question TEXT NOT NULL,
+        options_json TEXT NOT NULL,
+        answer TEXT NOT NULL,
+        explanation TEXT,
+        human_doctor_acc REAL,
+        split TEXT NOT NULL,
+        source_dataset TEXT NOT NULL,
+        source_id TEXT NOT NULL,
+        source_license TEXT NOT NULL,
+        funnel_tier TEXT NOT NULL
+    );
+    CREATE VIRTUAL TABLE crc_exam_fts USING fts5(
+        bench_id, eval_track, question_type, question, options_json, explanation, source_dataset,
+        content='crc_exam_bench', content_rowid='rowid'
+    );
     """)
 
     for it in items:
@@ -478,6 +556,70 @@ def build_sqlite(
         )
     cur.execute("INSERT INTO crc_if10_fts(crc_if10_fts) VALUES('rebuild')")
 
+    dlg_path = DB_DIR / "packs" / "crc-tcm" / "dialogues_sft" / "crc_dialogues_sft.jsonl"
+    dlg_rows = load_jsonl(dlg_path) if dlg_path.exists() else []
+    for r in dlg_rows:
+        cur.execute(
+            "INSERT INTO crc_dialogues_sft VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                r["id"], r["dataset"], r["task_type"], r.get("department", ""),
+                r.get("split", "train"), int(r.get("turn_count", 1)),
+                json.dumps(r["messages"], ensure_ascii=False),
+                r["source_dataset"], r["source_id"], r["source_license"],
+                r["funnel_tier"], ",".join(r.get("matched_anchors", [])),
+            ),
+        )
+    if dlg_rows:
+        cur.execute("INSERT INTO crc_dialogues_fts(crc_dialogues_fts) VALUES('rebuild')")
+
+    cls_path = DB_DIR / "packs" / "crc-tcm" / "classics_rag" / "crc_classics_rag.jsonl"
+    cls_rows = load_jsonl(cls_path) if cls_path.exists() else []
+    for r in cls_rows:
+        cur.execute(
+            "INSERT INTO crc_classics_rag VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                r["passage_id"], r["book_code"], r["book_title"], r.get("author", ""),
+                r.get("dynasty", ""), r.get("year", ""), r.get("chapter", ""),
+                r.get("section", ""), r["classical_category"], r["content"],
+                r["source_dataset"], r["source_id"], r["source_license"],
+                ",".join(r.get("matched_anchors", [])),
+            ),
+        )
+    if cls_rows:
+        cur.execute("INSERT INTO crc_classics_fts(crc_classics_fts) VALUES('rebuild')")
+
+    mc_path = DB_DIR / "packs" / "crc-tcm" / "clinical_cases" / "crc_master_cases.jsonl"
+    mc_rows = load_jsonl(mc_path) if mc_path.exists() else []
+    for r in mc_rows:
+        fe = r.get("four_exams") or {}
+        cur.execute(
+            "INSERT INTO crc_master_cases VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                r["case_id"], r.get("title", ""), r.get("disease_tcm", ""),
+                r.get("disease_western", ""), r.get("chief_complaint", ""),
+                r.get("present_illness", ""), fe.get("tongue", ""), fe.get("pulse", ""),
+                ",".join(r.get("syndromes", [])), r.get("treatment_rule", ""),
+                ",".join(r.get("prescription_herbs", [])), ",".join(r.get("quality_flags", [])),
+                r["source_dataset"], r["source_id"], r["source_license"],
+            ),
+        )
+
+    ex_path = DB_DIR / "packs" / "crc-tcm" / "exam_bench" / "crc_exam_bench.jsonl"
+    ex_rows = load_jsonl(ex_path) if ex_path.exists() else []
+    for r in ex_rows:
+        cur.execute(
+            "INSERT INTO crc_exam_bench VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                r["bench_id"], r["eval_track"], r["question_type"], r["question"],
+                json.dumps(r.get("options") or {}, ensure_ascii=False),
+                r["answer"], r.get("explanation", ""), r.get("human_doctor_acc"),
+                r["split"], r["source_dataset"], r["source_id"], r["source_license"],
+                r["funnel_tier"],
+            ),
+        )
+    if ex_rows:
+        cur.execute("INSERT INTO crc_exam_fts(crc_exam_fts) VALUES('rebuild')")
+
     conn.commit()
     conn.close()
     return {
@@ -491,6 +633,10 @@ def build_sqlite(
         "crc_if10_questions": len(if10_rows),
         "tcm_oncology_endpoints": len(ep_obj["endpoints"]),
         "crc_pharmacology_bridges": len(anc_obj["external_database_bridges"]),
+        "crc_dialogues_sft": len(dlg_rows),
+        "crc_classics_rag": len(cls_rows),
+        "crc_master_cases": len(mc_rows),
+        "crc_exam_bench": len(ex_rows),
     }
 
 

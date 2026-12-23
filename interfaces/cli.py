@@ -49,6 +49,10 @@ def cmd_stats(args: argparse.Namespace) -> None:
         },
         "materialized_builtin_tables": {
             "crc_clinical_cases": conn.execute("SELECT COUNT(*) FROM crc_clinical_cases").fetchone()[0],
+            "crc_master_cases": conn.execute("SELECT COUNT(*) FROM crc_master_cases").fetchone()[0],
+            "crc_dialogues_sft": conn.execute("SELECT COUNT(*) FROM crc_dialogues_sft").fetchone()[0],
+            "crc_classics_rag": conn.execute("SELECT COUNT(*) FROM crc_classics_rag").fetchone()[0],
+            "crc_exam_bench": conn.execute("SELECT COUNT(*) FROM crc_exam_bench").fetchone()[0],
             "crc_literature": conn.execute("SELECT COUNT(*) FROM crc_literature").fetchone()[0],
             "crc_if10_questions": conn.execute("SELECT COUNT(*) FROM crc_if10_questions").fetchone()[0],
             "syndromes": conn.execute("SELECT COUNT(*) FROM syndromes").fetchone()[0],

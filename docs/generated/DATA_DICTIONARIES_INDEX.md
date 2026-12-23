@@ -1,9 +1,13 @@
-# 仓内已物化 L0 数据字典总览（共 9 张核心表）
+# 仓内已物化 L0 数据字典总览（共 13 张核心表）
 
 > AUTO-GENERATED VIEW — DO NOT EDIT MANUALLY. Compiled deterministically by `python3 etl/compile_db.py` from SSOT (`contracts/` + `registry/`).
 
 | 字典 ID | 标题 | 文件路径 | SQLite 表 | 行数 | 许可证 | 主键 |
 | :--- | :--- | :--- | :--- | ---: | :--- | :--- |
+| `crc_classics_rag` | 中医古籍肠癌病证与鉴别条文 RAG 语料数据字典（81 部古医籍精洗） | `db/packs/crc-tcm/classics_rag/crc_classics_rag.jsonl` | `crc_classics_rag` | **41** | Apache-2.0 (Classical Text Public Domain) | `passage_id` |
+| `crc_dialogues_sft` | 结直肠癌多轮真实中医/中西医问诊微调集数据字典 (CMtMedQA/Zhongjing 抽取) | `db/packs/crc-tcm/dialogues_sft/crc_dialogues_sft.jsonl` | `crc_dialogues_sft` | **345** | Apache-2.0 | `id` |
+| `crc_exam_bench` | 结直肠癌中医专病考题与肿瘤处方安全评测基准数据字典（与训练集物理隔离） | `db/packs/crc-tcm/exam_bench/crc_exam_bench.jsonl` | `crc_exam_bench` | **150** | Mixed Open Academic/Permissive (Apache-2.0 / CC BY 4.0 / Academic-Open per source_license) | `bench_id` |
+| `crc_master_cases` | 中医名家结直肠癌结构化医案数据字典（TCM-Symptom-NER 伪 JSON 修复版） | `db/packs/crc-tcm/clinical_cases/crc_master_cases.jsonl` | `crc_master_cases` | **5** | Academic-Open (TCM-Symptom-NER) | `case_id` |
 | `crc_pharmacology_query_anchors` | 结直肠癌中药药理与肠道菌群跨库查询锚点字典 | `db/packs/crc-tcm/pharmacology_links/crc_pharmacology_query_anchors.json` | `crc_pharmacology_bridges` | **6** | CC BY 4.0 | `slug` |
 | `ctcae_v5_oncology` | NCI CTCAE v5.0 结直肠癌核心化疗毒副反应分级字典 | `db/ontology/ctcae_v5_oncology.tsv` | `ctcae_grades` | **24** | Public Domain (US NCI) | `(toxicity_key, grade)` |
 | `pubmed_tcm_crc_3642` | PubMed 中医药治疗结直肠癌 3,642 篇分类文献全景数据字典 | `db/packs/crc-tcm/literature_corpus/pubmed_tcm_crc_3642.tsv` | `crc_literature` | **3642** | CC BY 4.0 | `pmid` |

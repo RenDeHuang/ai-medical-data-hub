@@ -26,3 +26,18 @@
   - `clinical_standards/tcm_colloquial_symptom_mapping.json` 及 `.tsv`
   - `pharmacology_links/crc_pharmacology_query_anchors.json`
 - **许可条款**：遵循 **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**，欢迎在大模型微调、RAG 检索、多智能体评测及综述研究中引用本仓库。
+
+## 4. 结直肠癌多轮医患问诊与古籍条文（`dialogues_sft/` & `classics_rag/`）— `Apache-2.0`
+
+- **涵盖文件**：
+  - `dialogues_sft/crc_dialogues_sft.jsonl`（抽取并脱敏清洗自 `Zhongjing / CMtMedQA`，严格遵循 `Apache-2.0` 开源协议，并与评测集物理隔离）
+  - `classics_rag/crc_classics_rag.jsonl`（抽取自 `MCM` 81 部中医古医籍，仓库协议 `Apache-2.0`，古医籍原文属公共领域 Public Domain）
+
+## 5. 名家结构化肠癌医案与专病评测集（`crc_master_cases.jsonl` & `exam_bench/`）— 逐记录分层授权
+
+- **涵盖文件**：
+  - `clinical_cases/crc_master_cases.jsonl`：修复 `#` 伪 JSON 与舌脉颠倒自 `TCM-Symptom-NER`（`Academic-Open`，仅限非商业学术研究并保留上游署名）。
+  - `exam_bench/crc_exam_bench.jsonl`：每条题目在 `source_license` 字段精确携带上游许可证：
+    - `MTCMB`、`TCM-BEST4SDT`、`TCM-Ladder`、`TCM-QA-datasets` 子集：`Apache-2.0`；
+    - `TCMEval-PA`（肿瘤/有毒中药处方安全审核子集）与 `TCMEval-SDT` 子集：`CC BY 4.0`；
+    - `TechTCM/TCMQA`（含 102 名执业中医师作答正确率基线子集）与 `taiwan-tcm-exam-data`（台湾中医师国考公开试题子集）：`Academic-Open`。
