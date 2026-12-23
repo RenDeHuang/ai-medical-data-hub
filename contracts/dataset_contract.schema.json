@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tcm-crc-ai-hub:contract:dataset:v3.0",
+  "title": "TCM-CRC AI Hub Four-Part Dataset & Resource Contract",
+  "description": "Every resource registered in registry/catalog_tcm_crc.jsonl MUST answer four machine-readable questions for AI agents: (1) acquisition (where/how to download), (2) inventory (what data exists), (3) research_utility (what it is useful/unsuitable for), and (4) structure (schema, join keys, sample/dictionary reference, and known traps).",
+  "type": "object",
+  "required": [
+    "id",
+    "medical_system",
+    "name",
+    "crc_tier",
+    "resource_pillar",
+    "domain",
+    "data_type",
+    "hosting_tier",
+    "quality_badge",
+    "acquisition",
+    "inventory",
+    "research_utility",
+    "structure"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "medical_system": {
+      "type": "string",
+      "enum": ["tcm", "tcm-integrative"]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "crc_tier": {
+      "type": "string",
+      "enum": ["L0-CRC-Core", "L1-CRC-Adjacent", "L2-TCM-Foundation"]
+    },
+    "resource_pillar": {
+      "type": "string",
+      "enum": [
+        "clinical-datasets",
+        "training-and-models",
+        "classics-and-knowledge",
+        "guidelines-and-standards",
+        "exams-and-benchmarks",
+        "pharmacology-and-omics"
+      ]
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "crc-oncology",
+        "clinical-ehr",
+        "open-models",
+        "guidelines-standards",
+        "benchmarks-exam",
+        "classics",
+        "nlp-llm-kg",
+        "formulas",
+        "herb-targets",
+        "tongue-pulse-vlm",
+        "syndrome-ontology",
+        "metabolism-tox",
+        "acupuncture",
+        "pharmacopoeia",
+        "masters-cases",
+        "east-asia",
+        "meta-registry"
+      ]
+    },
+    "data_type": {
+      "type": "string",
+      "enum": [
+        "Structured-Clinical-EHR-Cohort",
+        "Unstructured-Text-Corpus",
+        "Instruction-Dialogue-SFT",
+        "Knowledge-Graph-Triples",
+        "Pharmacology-Omics-Relational",
+        "Multimodal-Vision-Signal",
+        "Evaluation-Benchmark-QA",
+        "Ontology-Terminology-Standard",
+        "Clinical-Guideline-Standard",
+        "Open-Model-Weights",
+        "Portal-Index-Meta"
+      ]
+    },
+    "hosting_tier": {
+      "type": "string",
+      "enum": [
+        "Tier-A-InRepo",
+        "Tier-B-OpenDownload",
+        "Tier-C-WebOrDUA",
+        "Tier-D-BrokenOrDemo"
+      ]
+    },
+    "quality_badge": {
+      "type": "string"
+    },
+    "acquisition": {
+      "type": "object",
+      "required": [
+        "method",
+        "primary_url",
+        "access",
+        "license",
+        "auth_required",
+        "download_cmd"
+      ],
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "in_repo",
+            "hf_hub",
+            "git_clone",
+            "zenodo_doi",
+            "sciencedb_cstr",
+            "figshare_doi",
+            "dryad_doi",
+            "tianchi",
+            "modelscope",
+            "rest_api",
+            "web_portal_manual",
+            "dua_required",
+            "unavailable_or_demo"
+          ]
+        },
+        "primary_url": { "type": "string", "minLength": 1 },
+        "all_urls": { "type": "array", "items": { "type": "string" } },
+        "mirror_url": { "type": ["string", "null"] },
+        "download_cmd": { "type": "string" },
+        "access": { "type": "string" },
+        "license": { "type": "string" },
+        "auth_required": { "type": "boolean" },
+        "size_tier": {
+          "type": "string",
+          "enum": ["small(<50MB)", "medium(50MB-2GB)", "large(>2GB)", "web-api-or-portal", "unknown"]
+        },
+        "crc_extraction_rule": { "type": ["string", "null"] }
+      }
+    },
+    "inventory": {
+      "type": "object",
+      "required": ["scale_summary", "modality", "materialized_in_repo"],
+      "properties": {
+        "scale_summary": { "type": "string" },
+        "modality": { "type": "string" },
+        "materialized_in_repo": { "type": "boolean" },
+        "total_records": { "type": ["integer", "null"] },
+        "crc_records": { "type": ["integer", "null"] },
+        "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "research_utility": {
+      "type": "object",
+      "required": ["ai_tasks", "crc_research_tracks", "recommended_for", "not_suitable_for"],
+      "properties": {
+        "ai_tasks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": ["CPT", "SFT", "RAG-KG", "Agent-EHR", "VLM", "Eval", "Model-Backbone", "Guideline-Anchor"]
+          }
+        },
+        "crc_research_tracks": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "recommended_for": { "type": "array", "items": { "type": "string" } },
+        "not_suitable_for": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "structure": {
+      "type": "object",
+      "required": ["format", "schema_ref", "join_keys", "known_trap_ids"],
+      "properties": {
+        "format": { "type": "string" },
+        "schema_ref": { "type": "string" },
+        "dictionary_ref": { "type": ["string", "null"] },
+        "primary_key": { "type": ["string", "null"] },
+        "join_keys": { "type": "array", "items": { "type": "string" } },
+        "known_trap_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "notes": { "type": "string" },
+    "doc_views": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "contract_id": "tcm-crc.domain_descriptor.v1",
+  "repository_mission": "Build an AI-first, auditable, dedicated data and research-routing hub for Traditional Chinese Medicine in Colorectal Cancer (中医结直肠癌专属 AI 数据库), covering datasets, open TCM/medical models, classical texts, clinical guidelines & standards, licensing exams & benchmarks, and pharmacology/microbiome multi-omics.",
+  "disease_scope": {
+    "target_disease_zh": "结直肠癌（结肠癌、直肠癌、大肠癌、乙状结肠癌、肛管癌、结直肠腺瘤癌变）",
+    "target_disease_en": "Colorectal Neoplasms / Colorectal Cancer (CRC)",
+    "classical_tcm_equivalents": [
+      "肠蕈",
+      "肠覃",
+      "锁肛痔",
+      "脏毒",
+      "盘肛痈",
+      "症瘕",
+      "积聚（肠腑）",
+      "下利脓血"
+    ],
+    "peri_treatment_contexts": [
+      "围手术期胃肠功能恢复（术后肠麻痹/术后疲乏）",
+      "奥沙利铂致周围神经毒性（OIPN）",
+      "伊立替康致迟发性腹泻（CID）",
+      "卡培他滨致手足综合征（HFS）",
+      "化疗相关骨髓抑制（白细胞/中性粒细胞/血小板减少）",
+      "低位前切除综合征（LARS）",
+      "放化疗相关肝损伤与癌因性疲乏（CRF）",
+      "术后复发转移预防与免疫微环境调控"
+    ]
+  },
+  "concentric_tiers": {
+    "L0-CRC-Core": {
+      "label": "结直肠癌专病核心层",
+      "definition": "直接面向结直肠癌的临床病案、文献循证、抗肠癌药理与细胞系、肠癌肠道菌群、肠癌诊疗指南与专病基准包。",
+      "ai_usage_rule": "优先作为结直肠癌课题的直接研究样本、直接循证证据或专病评测集。"
+    },
+    "L1-CRC-Adjacent": {
+      "label": "肿瘤与围治疗期关联层",
+      "definition": "跨瘤种肿瘤医案/终点/毒理、抗肿瘤中药药理与免疫微环境、四诊客观化（舌象/中药材）、中药入血代谢与菌群通库、通用医学研究报告指南。",
+      "ai_usage_rule": "作为机制验证、迁移学习、毒副反应评估、四诊多模态建模或中西医结合方法学支撑，使用时须显式按肠癌锚点过滤或声明跨瘤种迁移假设。"
+    },
+    "L2-TCM-Foundation": {
+      "label": "中医通用能力底座层",
+      "definition": "泛中医大模型预训练/微调语料、开源中医基础模型、中医古籍典籍库、国家与地区执业中医师考题、通用中药方剂与证候本体。",
+      "ai_usage_rule": "严禁将 L2 通用样本误判为结直肠癌临床队列；仅用于基座模型训练/微调、古籍条文检索、术语标准化或通用中医能力基线评测。"
+    }
+  },
+  "resource_pillars": [
+    {
+      "code": "clinical-datasets",
+      "name_zh": "临床与专病数据集",
+      "description": "结直肠癌住院/门诊脱敏病历、证候处方队列、四诊多模态舌脉影像、循证文献与高分科学问题集。"
+    },
+    {
+      "code": "training-and-models",
+      "name_zh": "模型训练语料与开源中医模型",
+      "description": "中医 CPT 预训练语料、SFT 医患多轮问诊与指令集，以及可直接复用的开源中医/医疗大模型权重与微调框架。"
+    },
+    {
+      "code": "classics-and-knowledge",
+      "name_zh": "中医古籍与方药知识图谱",
+      "description": "历代中医古籍数字化全文、古籍分块语料、方剂典籍、药典与中医实体关系知识图谱。"
+    },
+    {
+      "code": "guidelines-and-standards",
+      "name_zh": "诊疗指南、编码与报告标准",
+      "description": "结直肠癌中医/中西医结合/现代肿瘤诊疗指南官方索引（不含版权全文）、GB/T 16751、WHO ICD-11 TM1、CTCAE v5.0 与 TRIPOD+AI/CONSORT-AI 规范。"
+    },
+    {
+      "code": "exams-and-benchmarks",
+      "name_zh": "考试题库与 AI 评测基准",
+      "description": "国家/台湾执业中医师考题、考研真题、辨证论治评测、处方安全审核基准及执业中医师人类对照基线。"
+    },
+    {
+      "code": "pharmacology-and-omics",
+      "name_zh": "药理靶点、转录组与肠道菌群",
+      "description": "抗肠癌中药成分-靶点-细胞系数据库、肿瘤免疫微环境靶点库、中药药效转录谱、入血毒理与肠道菌群代谢互作库。"
+    }
+  ],
+  "strict_exclusions": [
+    "无关泛西医全科数据集（如急诊 ICU、眼科、骨科等与结直肠癌及中西医结合无直接锚点的西医库）",
+    "未经公开脱敏审批的医院私有电子病历队列或名老中医未发表临床医案",
+    "受版权保护的指南 PDF 全文、教材扫描件与付费期刊论文全文",
+    "仅含付费微信/QQ 导流而无公开可验证数据的伪开源项目"
+  ]
+}

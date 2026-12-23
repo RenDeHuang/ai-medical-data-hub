@@ -1,0 +1,19 @@
+TCM-CRC AI Data Hub (ai-medical-data-hub)
+Copyright (c) 2026 RenDeHuang and contributors
+
+Code, schemas, contracts, ETL scripts, CLI, MCP server, and verification tools
+in this repository are licensed under the MIT License (see LICENSE).
+
+Data packs, ontology files, and upstream dataset references remain subject to
+their respective upstream licenses and attribution terms, including but not
+limited to:
+- TCM-SD derived colorectal cancer clinical cases and syndrome knowledge:
+  CC BY-NC-SA 4.0 (Ren et al., CCL 2022, arXiv:2203.10839).
+- NCI CTCAE v5.0 grading terms and NCIt codes:
+  Public Domain (U.S. National Cancer Institute, Enterprise Vocabulary Services).
+- PubMed TCM-CRC classified bibliographic metadata, IF>=10 clinical questions,
+  colloquial-to-GB/T 16751 symptom mappings, oncology endpoints, and pharmacology
+  bridge anchors: CC BY 4.0.
+
+See db/packs/crc-tcm/LICENSE_DATA.md and contracts/storage_compliance_policy.json
+for complete data licensing details.

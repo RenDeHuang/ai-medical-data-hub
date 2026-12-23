@@ -1,19 +1,30 @@
 cff-version: 1.2.0
-message: "If you use this TCM AI database, ETL cleaners, or the Colorectal Cancer TCM (crc-tcm) open data pack in your research, please cite this repository and the corresponding upstream datasets."
-title: "AI-Native TCM Data Hub: Comprehensive Traditional Chinese Medicine AI Database and Colorectal Cancer Benchmark Pack"
+title: "TCM-CRC AI Data Hub: An AI-First Single-Source-of-Truth Database for Traditional Chinese Medicine in Colorectal Cancer"
+message: "If you use the contracts, registry, data dictionaries, CLI/MCP tools, or colorectal cancer TCM open data pack in your research, please cite this repository and respect upstream dataset licenses in db/packs/crc-tcm/LICENSE_DATA.md."
 type: dataset
 authors:
-  - family-names: "Huang"
-    given-names: "Rende"
+  - family-names: Huang
+    given-names: Rende
+    alias: RenDeHuang
 repository-code: "https://github.com/RenDeHuang/ai-medical-data-hub"
 url: "https://github.com/RenDeHuang/ai-medical-data-hub"
-license: MIT
+abstract: >-
+  An AI-first, auditable single-source-of-truth (SSOT) data and research-routing hub
+  dedicated to Traditional Chinese Medicine in Colorectal Cancer (CRC). Unifies
+  clinical EHR cases, PubMed TCM-CRC classified literature, IF>=10 scientific questions,
+  open TCM/medical LLM backbones, classical Chinese medical corpora, clinical practice
+  guideline metadata anchors, licensing exam benchmarks, and anti-CRC herbal pharmacology
+  and gut microbiome bridges behind machine-readable contracts, SQLite FTS5, CLI, and
+  an 11-tool zero-dependency MCP server.
 keywords:
-  - "Traditional Chinese Medicine"
-  - "Medical AI"
-  - "Large Language Models"
-  - "Colorectal Cancer"
-  - "Clinical EHR"
-  - "Syndrome Differentiation"
-date-released: "2026-12-23"
-version: "2.2.0"
+  - traditional-chinese-medicine
+  - colorectal-cancer
+  - medical-ai
+  - single-source-of-truth
+  - mcp-server
+  - clinical-nlp
+  - network-pharmacology
+  - gut-microbiome
+license: MIT
+version: "3.0.0"
+date-released: "2026-12-24"

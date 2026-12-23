@@ -1,12 +1,15 @@
-name: Monthly TCM Dataset Harvest & Database Integrity Audit
+name: TCM-CRC AI Hub Audit & Monthly Dataset Harvest
 
 on:
+  push:
+    branches: ["main"]
+  pull_request:
   schedule:
     - cron: "0 2 1 * *"
   workflow_dispatch:
 
 jobs:
-  audit-and-harvest:
+  deterministic-audit:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -17,15 +20,24 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Compile & verify SQLite database, JSON schemas, and pack checksums
-        run: |
-          python3 etl/compile_db.py
-          python3 interfaces/cli.py verify
-          python3 interfaces/cli.py stats
+      - name: Run zero-token deterministic verification gate
+        run: bash scripts/verify.sh
 
-      - name: Harvest newly released TCM AI datasets (HF, GitHub, Zenodo, Europe PMC)
-        run: |
-          python3 etl/harvest_radar.py --limit 20
+  monthly-harvest:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: deterministic-audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Harvest newly released TCM & CRC AI datasets (HF, GitHub, Zenodo, Europe PMC)
+        run: python3 etl/harvest_radar.py --limit 20
 
       - name: Upload candidate inbox artifact
         uses: actions/upload-artifact@v4

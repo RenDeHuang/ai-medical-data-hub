@@ -1,0 +1,49 @@
+# 中医结直肠癌专属 AI 数据库实时资产总览 (Generated Summary)
+
+> AUTO-GENERATED VIEW — DO NOT EDIT MANUALLY. Compiled deterministically by `python3 etl/compile_db.py` from SSOT (`contracts/` + `registry/`).
+
+- **SSOT 总收录核验资源**：**191** 项（零重复，全部通过 `contracts/dataset_contract.schema.json` 四段式契约校验）
+- **仓内已物化 L0 数据字典**：**9** 份（SHA-256 绑定）
+- **结直肠癌科研课题 Playbooks**：**7** 套
+- **已记录避坑与排雷条款**：**10** 条
+
+## 一、按结直肠癌专病相关性三环分布 (`crc_tier`)
+
+| 专病层级 (`crc_tier`) | 收录数量 | AI 使用边界 |
+| :--- | ---: | :--- |
+| `L0-CRC-Core`（结直肠癌专病核心） | **26** | 直接作为结直肠癌研究样本、专病循证、抗肠癌药理菌群与权威指南锚点 |
+| `L1-CRC-Adjacent`（肿瘤/四诊/药理关联） | **58** | 跨瘤种肿瘤医案、四诊多模态、通用抗癌药理/毒理与临床 AI 报告规范 |
+| `L2-TCM-Foundation`（泛中医通用底座） | **107** | 仅用于基座模型训练、古籍检索、通用医考基线与术语对齐，禁止误作肠癌临床样本 |
+
+## 二、按六大资源支柱分布 (`resource_pillar`)
+
+| 资源支柱 (`resource_pillar`) | 中文含义 | 收录数量 |
+| :--- | :--- | ---: |
+| `clinical-datasets` | 临床与专病数据集 | **49** |
+| `training-and-models` | 模型训练语料与开源中医模型 | **20** |
+| `classics-and-knowledge` | 中医古籍与方药知识图谱 | **44** |
+| `guidelines-and-standards` | 诊疗指南、编码与报告标准 | **19** |
+| `exams-and-benchmarks` | 考试题库与 AI 评测基准 | **21** |
+| `pharmacology-and-omics` | 药理靶点、转录组与肠道菌群 | **38** |
+
+## 三、按托管与获取门槛分布 (`hosting_tier`)
+
+| 托管层级 | 收录数量 | 说明 |
+| :--- | ---: | :--- |
+| `Tier-A-InRepo` | **3** | 仓内直读（克隆即查，含 SHA-256 校验与精确数据字典） |
+| `Tier-B-OpenDownload` | **113** | 开放可下载（附可执行命令、镜像与肠癌抽取规则） |
+| `Tier-C-WebOrDUA` | **66** | 网页检索 / API / DUA 申请 / 版权指南官方元数据入口 |
+| `Tier-D-BrokenOrDemo` | **9** | 已核验失效或仅含 Demo 的黑名单条目（防 AI 踩坑） |
+
+## 四、仓内 SQLite (`db/tcm_ai_hub.sqlite`) 零网络直查核心表
+
+| SQLite 表名 | 记录数 | 说明 |
+| :--- | ---: | :--- |
+| `crc_clinical_cases` | **292** | 真实脱敏结直肠癌中医住院病历（290 唯一患者，含病理/免疫组化/四诊/标准证候） |
+| `crc_literature` | **3642** | PubMed 中医药治疗结直肠癌分类循证文献题录 |
+| `crc_if10_questions` | **727** | IF≥10 结直肠癌中医药精细机制与临床科学问题集 |
+| `syndromes` | **1027** | 标准中医证候定义与典型四诊表现知识库 |
+| `symptom_mappings` | **68** | 结直肠癌患者口语主诉 -> GB/T 16751 标准四诊术语映射 |
+| `ctcae_grades` | **24** | NCI CTCAE v5.0 结直肠癌核心化疗毒副反应 1–5 级客观标准 |
+| `tcm_oncology_endpoints` | **22** | PRISMA 12,799 篇中医肿瘤文献归类核心结局指标（COS） |
+| `crc_pharmacology_bridges` | **6** | CancerHSP/TCMIO/ITCM/HERB/SymMap/GMrepo 肠癌跨库检索桥接表 |

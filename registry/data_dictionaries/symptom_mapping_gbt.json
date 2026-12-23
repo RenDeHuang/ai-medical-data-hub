@@ -1,0 +1,36 @@
+{
+  "dictionary_id": "symptom_mapping_gbt",
+  "dataset_id": "guide-gbt-16751",
+  "title": "患者口语表达 -> GB/T 16751 标准中医四诊症状映射字典",
+  "file_path": "db/ontology/symptom_mapping_gbt.tsv",
+  "json_mirror_path": "db/ontology/symptom_mapping_gbt.json",
+  "sqlite_table": "symptom_mappings",
+  "format": "tsv",
+  "encoding": "utf-8",
+  "license": "CC BY 4.0",
+  "row_count": 68,
+  "sha256": "f14741f414acea7d11f5808d24af18d980e8fa9175f9d3abeba4f83ff720071d",
+  "primary_key": "colloquial_expression",
+  "join_keys": {
+    "standard_tcm_symptom": "GB/T 16751.2-2021 / syndromes.typical_manifestations"
+  },
+  "fields": [
+    {
+      "name": "colloquial_expression",
+      "type": "string",
+      "nullable": false,
+      "desc": "结直肠癌患者日常口语主诉（如 拉肚子、水样便、扣不上纽扣）"
+    },
+    {
+      "name": "standard_tcm_symptom",
+      "type": "string",
+      "nullable": false,
+      "desc": "映射后的 GB/T 16751 标准中医四诊术语（如 便溏、水样泄泻、肢体麻木）"
+    }
+  ],
+  "known_trap_ids": [],
+  "sample_record": {
+    "colloquial_expression": "拉肚子",
+    "standard_tcm_symptom": "便溏"
+  }
+}

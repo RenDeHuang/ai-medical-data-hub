@@ -1,0 +1,79 @@
+{
+  "dictionary_id": "ctcae_v5_oncology",
+  "dataset_id": "guide-ctcae-v5-crc",
+  "title": "NCI CTCAE v5.0 结直肠癌核心化疗毒副反应分级字典",
+  "file_path": "db/ontology/ctcae_v5_oncology.tsv",
+  "json_mirror_path": "db/ontology/ctcae_v5_oncology.json",
+  "sqlite_table": "ctcae_grades",
+  "format": "tsv",
+  "encoding": "utf-8",
+  "license": "Public Domain (US NCI)",
+  "row_count": 24,
+  "sha256": "54c0b8203c32d06720cc8a6a4170d391c143f4db04f303a22611320262289345",
+  "primary_key": "(toxicity_key, grade)",
+  "join_keys": {
+    "ncit_code": "NCI Thesaurus (NCIt)",
+    "meddra_code": "MedDRA LLTs"
+  },
+  "fields": [
+    {
+      "name": "toxicity_key",
+      "type": "enum(oipn|cid|hfs|wbc|plt|alt)",
+      "nullable": false,
+      "desc": "肠癌核心化疗毒性简码"
+    },
+    {
+      "name": "ctcae_term",
+      "type": "string",
+      "nullable": false,
+      "desc": "NCI CTCAE v5.0 官方英文术语"
+    },
+    {
+      "name": "zh_name",
+      "type": "string",
+      "nullable": false,
+      "desc": "临床中文名"
+    },
+    {
+      "name": "ncit_code",
+      "type": "string",
+      "nullable": false,
+      "desc": "NCI Thesaurus 概念码"
+    },
+    {
+      "name": "meddra_code",
+      "type": "string",
+      "nullable": false,
+      "desc": "MedDRA 国际不良事件编码"
+    },
+    {
+      "name": "grade",
+      "type": "integer(1-5)",
+      "nullable": false,
+      "desc": "不良事件分级"
+    },
+    {
+      "name": "grade_ncit_code",
+      "type": "string",
+      "nullable": false,
+      "desc": "分级对应 NCIt 编码"
+    },
+    {
+      "name": "criteria",
+      "type": "string",
+      "nullable": false,
+      "desc": "CTCAE v5.0 官方判定标准原文"
+    }
+  ],
+  "known_trap_ids": [],
+  "sample_record": {
+    "toxicity_key": "oipn",
+    "ctcae_term": "Peripheral sensory neuropathy",
+    "zh_name": "奥沙利铂周围神经毒性 (OIPN)",
+    "ncit_code": "C143752",
+    "meddra_code": "10034620",
+    "grade": "1",
+    "grade_ncit_code": "C144328",
+    "criteria": "Asymptomatic"
+  }
+}

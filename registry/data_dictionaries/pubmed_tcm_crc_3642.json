@@ -1,0 +1,111 @@
+{
+  "dictionary_id": "pubmed_tcm_crc_3642",
+  "dataset_id": "tcm-crc-ai",
+  "title": "PubMed 中医药治疗结直肠癌 3,642 篇分类文献全景数据字典",
+  "file_path": "db/packs/crc-tcm/literature_corpus/pubmed_tcm_crc_3642.tsv",
+  "sqlite_table": "crc_literature",
+  "format": "tsv",
+  "encoding": "utf-8",
+  "license": "CC BY 4.0",
+  "row_count": 3642,
+  "sha256": "dd6c91dc9ba571acb18b8d475da95e7a37e5ab577ff87228248bba3a42fc5a8b",
+  "primary_key": "pmid",
+  "join_keys": {
+    "pmid": "db/packs/crc-tcm/literature_corpus/tcm_crc_if10_questions_727.jsonl#pmid",
+    "mesh": "MeSH D015179 / D003110 / D012004"
+  },
+  "fields": [
+    {
+      "name": "pmid",
+      "type": "string",
+      "nullable": false,
+      "desc": "PubMed 唯一文献标识符"
+    },
+    {
+      "name": "doi",
+      "type": "string",
+      "nullable": true,
+      "desc": "文献 DOI"
+    },
+    {
+      "name": "year",
+      "type": "string(YYYY)",
+      "nullable": true,
+      "desc": "发表年份"
+    },
+    {
+      "name": "journal",
+      "type": "string",
+      "nullable": true,
+      "desc": "期刊名称"
+    },
+    {
+      "name": "lang",
+      "type": "string",
+      "nullable": true,
+      "desc": "语种代码（如 eng, chi）"
+    },
+    {
+      "name": "study_type",
+      "type": "string",
+      "nullable": true,
+      "desc": "自动+人工归类研究类型",
+      "top_values": [
+        "动物实验",
+        "细胞/体外实验",
+        "综述/叙述性综述",
+        "其他",
+        "临床试验/临床研究(非随机)",
+        "随机对照试验(RCT)",
+        "系统评价/Meta分析",
+        "观察性/队列研究",
+        "研究方案(protocol)",
+        "问卷调查/横断面"
+      ]
+    },
+    {
+      "name": "modalities",
+      "type": "string",
+      "nullable": true,
+      "desc": "中医药干预模态（如中药单体、复方、针灸、中西医结合等）"
+    },
+    {
+      "name": "question",
+      "type": "string",
+      "nullable": true,
+      "desc": "对应的临床或机制研究问题归类"
+    },
+    {
+      "name": "is_human_clinical",
+      "type": "enum(True|False)",
+      "nullable": false,
+      "desc": "是否为人体临床研究"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "nullable": false,
+      "desc": "英文/公开文献标题（已剥离版权摘要与作者邮箱）"
+    },
+    {
+      "name": "mesh",
+      "type": "string(pipe-delimited)",
+      "nullable": true,
+      "desc": "PubMed MeSH 主题词列表（'|' 分隔）"
+    }
+  ],
+  "known_trap_ids": [],
+  "sample_record": {
+    "pmid": "10223193",
+    "doi": "10.1093/carcin/20.4.641",
+    "year": "1999",
+    "journal": "Carcinogenesis",
+    "lang": "eng",
+    "study_type": "动物实验",
+    "modalities": "中药单体/有效成分",
+    "question": "预防/癌前病变/腺瘤/化学预防",
+    "is_human_clinical": "False",
+    "title": "Chemoprevention of colonic aberrant crypt foci by an inducible nitric oxide synthase-selective inhibitor.",
+    "mesh": "D000818:Animals|D016588:Anticarcinogenic Agents|D001397:Azoxymethane|D002273:Carcinogens|D003108:Colonic Diseases|D003110:Colonic Neoplasms|D003474:Curcumin|D051546:Cyclooxygenase 2|D004791:Enzyme Inhibitors|D007413:Intestinal Mucosa|D007527:Isoenzymes|D008297:Male|D019001:Nitric Oxide Synthase|D052247:Nitric Oxide Synthase Type II|D011230:Precancerous Conditions|D011451:Prostaglandin-Endoperoxide Synthases|D011453:Prostaglandins|D051381:Rats|D011916:Rats, Inbred F344|D013890:Thiourea"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "dictionary_id": "tcm_crc_if10_questions_727",
+  "dataset_id": "tcm-crc-ai",
+  "title": "高影响因子（IF>=10）结直肠癌中医药科学问题集数据字典",
+  "file_path": "db/packs/crc-tcm/literature_corpus/tcm_crc_if10_questions_727.jsonl",
+  "sqlite_table": "crc_if10_questions",
+  "format": "jsonl",
+  "encoding": "utf-8",
+  "license": "CC BY 4.0",
+  "row_count": 727,
+  "sha256": "1baba6d4d15f1f0d4fd3296eeb10a9c9e5916476443bd2f59a592622b1eae173",
+  "primary_key": "question_id (SQLite autoincrement)",
+  "join_keys": {
+    "pmid": "db/packs/crc-tcm/literature_corpus/pubmed_tcm_crc_3642.tsv#pmid"
+  },
+  "fields": [
+    {
+      "name": "pmid",
+      "type": "string",
+      "nullable": false,
+      "desc": "来源高影响因子文献 PMID"
+    },
+    {
+      "name": "topics",
+      "type": "array<string>",
+      "nullable": false,
+      "desc": "机制/临床主题标签编码列表（如 M03, P04）"
+    },
+    {
+      "name": "question",
+      "type": "string",
+      "nullable": false,
+      "desc": "从文献凝练出的精细中文科学问题"
+    },
+    {
+      "name": "confidence",
+      "type": "float(0-1)",
+      "nullable": true,
+      "desc": "抽取置信度评分（部分记录为 null，入库 SQLite 默认补 0.0）"
+    }
+  ],
+  "known_trap_ids": [],
+  "sample_record": {
+    "pmid": "10741720",
+    "topics": [
+      "M03",
+      "P04"
+    ],
+    "question": "NSAID与植物多酚是否通过调控整合素/FAK信号抑制结肠癌细胞侵袭？",
+    "confidence": 0.72
+  }
+}

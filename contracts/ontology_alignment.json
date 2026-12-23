@@ -1,0 +1,96 @@
+{
+  "contract_id": "tcm-crc.ontology_alignment.v1",
+  "purpose": "Standardized cross-modal and TCM-Western join anchors enabling deterministic linking across clinical EHR, PubMed literature, pharmacology/transcriptomics, gut microbiome, classical TCM texts, guidelines, and toxicity grading.",
+  "disease_anchors": {
+    "disease_zh": ["结直肠癌", "结肠癌", "直肠癌", "大肠癌", "乙状结肠癌", "肛管癌", "结直肠腺瘤癌变"],
+    "disease_en": ["Colorectal Neoplasms", "Colorectal Cancer", "Colon Cancer", "Rectal Cancer", "CRC"],
+    "classical_tcm_terms": ["肠蕈", "肠覃", "锁肛痔", "脏毒", "盘肛痈", "下利脓血", "积聚"],
+    "icd10": ["C18", "C19", "C20"],
+    "icd11_western": ["2B90", "2B91", "2B92"],
+    "icd11_tm1_reference": "WHO ICD-11 Chapter 26 Traditional Medicine Conditions - Module I (TM1)",
+    "mesh_ids": ["D015179", "D003110", "D012004"],
+    "umls_cui": ["C0009402", "C0009375", "C0034885"]
+  },
+  "cell_line_anchors": [
+    "HCT116", "HT-29", "SW480", "SW620", "LoVo", "Caco-2",
+    "DLD-1", "RKO", "HCT-8", "LS174T", "CT26", "MC38"
+  ],
+  "immuno_oncology_target_anchors": [
+    "PDCD1", "CD274", "CTLA4", "VEGFA", "EGFR", "KRAS", "BRAF", "STAT3", "TP53", "APC", "CTNNB1", "PTGS2"
+  ],
+  "local_ontology_tables": [
+    {
+      "id": "syndrome_kb_1027",
+      "file": "db/ontology/syndromes_1027.jsonl",
+      "sqlite_table": "syndromes",
+      "standard": "GB/T 16751.2 / TCM-SD",
+      "join_key": "name (标准证候名)"
+    },
+    {
+      "id": "syndrome_vocab_148",
+      "file": "db/ontology/syndrome_vocab_148.txt",
+      "sqlite_table": null,
+      "standard": "TCM-SD 148 Core Syndrome Vocabulary",
+      "join_key": "norm_syndrome"
+    },
+    {
+      "id": "symptom_mapping_gbt",
+      "file": "db/ontology/symptom_mapping_gbt.tsv",
+      "sqlite_table": "symptom_mappings",
+      "standard": "GB/T 16751.2-2021 / GB/T 16751.3-2023 / ISO/TS 19465",
+      "join_key": "colloquial_term -> standard_tcm_symptom"
+    },
+    {
+      "id": "ctcae_v5_crc_core",
+      "file": "db/ontology/ctcae_v5_oncology.tsv",
+      "sqlite_table": "ctcae_grades",
+      "standard": "NCI CTCAE v5.0 (NCIt / MedDRA)",
+      "join_key": "toxicity_key (oipn|cid|hfs|wbc|plt|alt) + grade"
+    },
+    {
+      "id": "tcm_oncology_endpoints_22",
+      "file": "db/ontology/tcm_oncology_endpoints_22.json",
+      "sqlite_table": "tcm_oncology_endpoints",
+      "standard": "PRISMA TCM Oncology Normalized Clinical Endpoints",
+      "join_key": "endpoint_zh"
+    }
+  ],
+  "cross_database_bridges": [
+    {
+      "bridge_id": "ehr_to_syndrome_kb",
+      "left": "crc_clinical_cases.norm_syndrome",
+      "right": "syndromes.name",
+      "purpose": "将结直肠癌真实住院病历证型连接到标准病机定义与典型四诊表现"
+    },
+    {
+      "bridge_id": "colloquial_to_four_exam",
+      "left": "patient_free_text",
+      "right": "symptom_mappings.colloquial_term -> standard_tcm_symptom",
+      "purpose": "将患者口语主诉（如拉水、手脚麻、扣不上纽扣）归一化为标准四诊症状词"
+    },
+    {
+      "bridge_id": "crc_chemo_to_ctcae",
+      "left": "chemo_adverse_event (OIPN/CID/HFS/WBC/PLT/ALT)",
+      "right": "ctcae_grades.toxicity_key + grade (NCIt / MedDRA)",
+      "purpose": "将中医减毒增效临床症状对齐到国际肿瘤试验 CTCAE v5.0 分级标准"
+    },
+    {
+      "bridge_id": "crc_disease_to_pharmacology",
+      "left": "MeSH:D015179 / UMLS:C0009402 / CellLines(HCT116,HT-29,SW480...)",
+      "right": "CancerHSP v1.3 / TCMIO / ITCM / HERB 2.0 / SymMap 2.0",
+      "purpose": "桥接结直肠癌表型、抗癌中药成分、靶基因、免疫微环境与转录组扰动谱"
+    },
+    {
+      "bridge_id": "crc_disease_to_microbiome",
+      "left": "MeSH:D015179",
+      "right": "GMrepo v3 -> gutMGene v2.0 / MicrobeTCM / MASI",
+      "purpose": "桥接结直肠癌肠道菌群标志物、微生物代谢物靶基因与中药干预轴"
+    },
+    {
+      "bridge_id": "pubmed_to_if10_questions",
+      "left": "crc_literature.pmid",
+      "right": "crc_if10_questions.pmid",
+      "purpose": "将 3,642 篇 PubMed 中医肠癌分类题录与 727 条 IF>=10 精细机制/临床问题关联"
+    }
+  ]
+}
