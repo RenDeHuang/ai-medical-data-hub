@@ -8,5 +8,6 @@
 | **针灸症状–穴位 QA 数据集** | https://github.com/zxy3129966326-oss/acupuncture-qa-dataset | 2000 条针灸症状–穴位问答对 | 文本 | 开放 | 未标注 | ✅ |
 | **CME-AQA 针灸推拿动作质量评估数据集** | https://researchdata.durham.ac.uk/collections/r1jm214p229 | 针灸/推拿各 61 名受试者第一+第三人称同步视频 | 视频 | 开放 | 见仓库 | ✅ Durham 大学 |
 | 中国针灸学会 | https://www.caam.cn/ | 学会资源 | Web | 开放 | 未标注 | ⚠️ 301 跳转后不可达 |
+| **Acu361 三维精准人体腧穴空间数据集** | https://github.com/Elwyn921/Acu361 | **361 个**专家共识标注的三维人体经穴精确空间坐标数据集 | 3D 坐标 + 代码 | 开放 | 见仓库 | ✅ 针灸具身智能 / 3D 视觉定位核心开源集 |
 
 ---

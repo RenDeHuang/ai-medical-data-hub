@@ -1,0 +1,287 @@
+{
+  "meta": {
+    "name": "Colorectal Cancer TCM Colloquial-to-Standard Symptom Mapping",
+    "standard_references": [
+      "GB/T 16751.2-2021 中医临床诊疗术语 第2部分：证候",
+      "GB/T 16751.3-2023 中医临床诊疗术语 第3部分：治法",
+      "ISO/TS 19465 Traditional Chinese Medicine Language System (TCMLS)",
+      "NCI CTCAE v5.0 Supportive Care Symptom Anchors"
+    ],
+    "mapping_count": 68,
+    "license": "CC BY 4.0"
+  },
+  "mappings": [
+    {
+      "raw": "拉肚子",
+      "standard": "便溏"
+    },
+    {
+      "raw": "拉稀",
+      "standard": "便溏"
+    },
+    {
+      "raw": "稀便",
+      "standard": "便溏"
+    },
+    {
+      "raw": "大便稀",
+      "standard": "便溏"
+    },
+    {
+      "raw": "大便偏软",
+      "standard": "便溏"
+    },
+    {
+      "raw": "大便不成形",
+      "standard": "便溏"
+    },
+    {
+      "raw": "水样便",
+      "standard": "水样泄泻"
+    },
+    {
+      "raw": "拉水",
+      "standard": "水样泄泻"
+    },
+    {
+      "raw": "天没亮就拉肚子",
+      "standard": "五更泄泻"
+    },
+    {
+      "raw": "早起腹泻",
+      "standard": "五更泄泻"
+    },
+    {
+      "raw": "吃啥拉啥",
+      "standard": "完谷不化"
+    },
+    {
+      "raw": "拉不干净",
+      "standard": "里急后重"
+    },
+    {
+      "raw": "老想上厕所拉不出",
+      "standard": "里急后重"
+    },
+    {
+      "raw": "大便黏马桶",
+      "standard": "大便黏腻"
+    },
+    {
+      "raw": "黏马桶",
+      "standard": "大便黏腻"
+    },
+    {
+      "raw": "肛门火辣辣",
+      "standard": "肛门灼热"
+    },
+    {
+      "raw": "大便带血",
+      "standard": "便血"
+    },
+    {
+      "raw": "拉黑便",
+      "standard": "便血"
+    },
+    {
+      "raw": "黑便",
+      "standard": "便血"
+    },
+    {
+      "raw": "大便干",
+      "standard": "大便干结"
+    },
+    {
+      "raw": "便秘",
+      "standard": "大便干结"
+    },
+    {
+      "raw": "没劲",
+      "standard": "神疲乏力"
+    },
+    {
+      "raw": "没力气",
+      "standard": "神疲乏力"
+    },
+    {
+      "raw": "乏力",
+      "standard": "神疲乏力"
+    },
+    {
+      "raw": "浑身无力",
+      "standard": "神疲乏力"
+    },
+    {
+      "raw": "气短懒言",
+      "standard": "神疲乏力"
+    },
+    {
+      "raw": "累",
+      "standard": "神疲乏力"
+    },
+    {
+      "raw": "不想吃饭",
+      "standard": "纳呆食少"
+    },
+    {
+      "raw": "胃口差",
+      "standard": "纳呆食少"
+    },
+    {
+      "raw": "胃口很差",
+      "standard": "纳呆食少"
+    },
+    {
+      "raw": "吃不下",
+      "standard": "纳呆食少"
+    },
+    {
+      "raw": "吃完胃堵",
+      "standard": "食后脘闷"
+    },
+    {
+      "raw": "肚子胀",
+      "standard": "腹胀"
+    },
+    {
+      "raw": "食后腹胀",
+      "standard": "腹胀"
+    },
+    {
+      "raw": "肚子咕噜响",
+      "standard": "肠鸣"
+    },
+    {
+      "raw": "肚子痛按着更痛",
+      "standard": "腹痛拒按"
+    },
+    {
+      "raw": "绞痛",
+      "standard": "腹痛"
+    },
+    {
+      "raw": "怕冷",
+      "standard": "畏寒肢冷"
+    },
+    {
+      "raw": "手脚冰凉",
+      "standard": "畏寒肢冷"
+    },
+    {
+      "raw": "腰酸腿软",
+      "standard": "腰膝酸软"
+    },
+    {
+      "raw": "腰酸",
+      "standard": "腰膝酸软"
+    },
+    {
+      "raw": "嘴苦",
+      "standard": "口苦口黏"
+    },
+    {
+      "raw": "嘴巴发苦",
+      "standard": "口苦口黏"
+    },
+    {
+      "raw": "发苦发黏",
+      "standard": "口苦口黏"
+    },
+    {
+      "raw": "口干口苦",
+      "standard": "口苦口黏"
+    },
+    {
+      "raw": "口干舌燥",
+      "standard": "口干咽燥"
+    },
+    {
+      "raw": "嘴唇发干",
+      "standard": "口干咽燥"
+    },
+    {
+      "raw": "手心脚心发热",
+      "standard": "五心烦热"
+    },
+    {
+      "raw": "晚上睡觉出虚汗",
+      "standard": "盗汗"
+    },
+    {
+      "raw": "睡不着",
+      "standard": "失眠多梦"
+    },
+    {
+      "raw": "睡不好",
+      "standard": "失眠多梦"
+    },
+    {
+      "raw": "睡眠也一般",
+      "standard": "失眠多梦"
+    },
+    {
+      "raw": "手麻",
+      "standard": "手足麻木"
+    },
+    {
+      "raw": "脚麻",
+      "standard": "手足麻木"
+    },
+    {
+      "raw": "手脚发麻",
+      "standard": "手足麻木"
+    },
+    {
+      "raw": "指尖麻",
+      "standard": "手足麻木"
+    },
+    {
+      "raw": "碰冷水",
+      "standard": "遇冷加重"
+    },
+    {
+      "raw": "碰凉水",
+      "standard": "遇冷加重"
+    },
+    {
+      "raw": "手脚遇冷刺痛",
+      "standard": "遇冷加重"
+    },
+    {
+      "raw": "像针扎",
+      "standard": "遇冷加重"
+    },
+    {
+      "raw": "扣不上扣子",
+      "standard": "扣纽扣困难"
+    },
+    {
+      "raw": "扣不上衬衫扣子",
+      "standard": "扣纽扣困难"
+    },
+    {
+      "raw": "扣不上衬衫纽扣",
+      "standard": "扣纽扣困难"
+    },
+    {
+      "raw": "扣不上纽扣",
+      "standard": "扣纽扣困难"
+    },
+    {
+      "raw": "系扣子费劲",
+      "standard": "扣纽扣困难"
+    },
+    {
+      "raw": "拿筷子费劲",
+      "standard": "扣纽扣困难"
+    },
+    {
+      "raw": "手脚脱皮",
+      "standard": "手足红斑脱屑"
+    },
+    {
+      "raw": "手心发红起泡",
+      "standard": "手足红斑脱屑"
+    }
+  ]
+}

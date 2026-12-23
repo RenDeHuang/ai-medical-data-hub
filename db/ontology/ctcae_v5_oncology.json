@@ -1,0 +1,189 @@
+{
+  "meta": {
+    "source": "NCI Enterprise Vocabulary Services — NCIt_CTCAE_5.0.xls (Official CTCAE v5.0)",
+    "version": "ctcae-v5.0-crc-core",
+    "term_count": 6
+  },
+  "toxicities": {
+    "oipn": {
+      "key": "oipn",
+      "ctcae_term": "Peripheral sensory neuropathy",
+      "zh_name": "奥沙利铂周围神经毒性 (OIPN)",
+      "ncit_code": "C143752",
+      "meddra_code": "10034620",
+      "definition": "A disorder characterized by damage or dysfunction of the peripheral sensory nerves.",
+      "grades": {
+        "grade_1": {
+          "grade": 1,
+          "ncit_code": "C144328",
+          "criteria": "Asymptomatic"
+        },
+        "grade_2": {
+          "grade": 2,
+          "ncit_code": "C144912",
+          "criteria": "Moderate symptoms; limiting instrumental ADL"
+        },
+        "grade_3": {
+          "grade": 3,
+          "ncit_code": "C145535",
+          "criteria": "Severe symptoms; limiting self care ADL"
+        },
+        "grade_4": {
+          "grade": 4,
+          "ncit_code": "C146043",
+          "criteria": "Life-threatening consequences; urgent intervention indicated"
+        }
+      }
+    },
+    "cid": {
+      "key": "cid",
+      "ctcae_term": "Diarrhea",
+      "zh_name": "化疗相关性腹泻 (CID)",
+      "ncit_code": "C57788",
+      "meddra_code": "10012727",
+      "definition": "A disorder characterized by an increase in frequency and/or loose or watery bowel movements.",
+      "grades": {
+        "grade_1": {
+          "grade": 1,
+          "ncit_code": "C57170",
+          "criteria": "Increase of <4 stools per day over baseline; mild increase in ostomy output compared to baseline"
+        },
+        "grade_2": {
+          "grade": 2,
+          "ncit_code": "C57293",
+          "criteria": "Increase of 4-6 stools per day over baseline; moderate increase in ostomy output compared to baseline; limiting instrumental ADL"
+        },
+        "grade_3": {
+          "grade": 3,
+          "ncit_code": "C57418",
+          "criteria": "Increase of >=7 stools per day over baseline; hospitalization indicated; severe increase in ostomy output compared to baseline; limiting self care ADL"
+        },
+        "grade_4": {
+          "grade": 4,
+          "ncit_code": "C57553",
+          "criteria": "Life-threatening consequences; urgent intervention indicated"
+        },
+        "grade_5": {
+          "grade": 5,
+          "ncit_code": "C57684",
+          "criteria": "Death"
+        }
+      }
+    },
+    "hfs": {
+      "key": "hfs",
+      "ctcae_term": "Palmar-plantar erythrodysesthesia syndrome",
+      "zh_name": "手足综合征 (HFS)",
+      "ncit_code": "C143726",
+      "meddra_code": "10054524",
+      "definition": "A disorder characterized by redness, marked discomfort, swelling, and tingling in the palms of the hands or the soles of the feet. Also known as Hand-Foot Syndrome.",
+      "grades": {
+        "grade_1": {
+          "grade": 1,
+          "ncit_code": "C144310",
+          "criteria": "Minimal skin changes or dermatitis (e.g., erythema, edema, or hyperkeratosis) without pain"
+        },
+        "grade_2": {
+          "grade": 2,
+          "ncit_code": "C144889",
+          "criteria": "Skin changes (e.g., peeling, blisters, bleeding, fissures, edema, or hyperkeratosis) with pain; limiting instrumental ADL"
+        },
+        "grade_3": {
+          "grade": 3,
+          "ncit_code": "C145509",
+          "criteria": "Severe skin changes (e.g., peeling, blisters, bleeding, fissures, edema, or hyperkeratosis) with pain; limiting self care ADL"
+        }
+      }
+    },
+    "wbc": {
+      "key": "wbc",
+      "ctcae_term": "White blood cell decreased",
+      "zh_name": "白细胞减少 (WBC)",
+      "ncit_code": "C143948",
+      "meddra_code": "10049182",
+      "definition": "A finding based on laboratory test results that indicate an decrease in number of white blood cells in a blood specimen.",
+      "grades": {
+        "grade_1": {
+          "grade": 1,
+          "ncit_code": "C144489",
+          "criteria": "<LLN-3000/mm3; <LLN-3.0 x 10e9/L"
+        },
+        "grade_2": {
+          "grade": 2,
+          "ncit_code": "C145105",
+          "criteria": "<3000-2000/mm3; <3.0-2.0 x 10e9/L"
+        },
+        "grade_3": {
+          "grade": 3,
+          "ncit_code": "C145725",
+          "criteria": "<2000-1000/mm3; <2.0-1.0 x 10e9/L"
+        },
+        "grade_4": {
+          "grade": 4,
+          "ncit_code": "C146198",
+          "criteria": "<1000/mm3; <1.0 x 10e9/L"
+        }
+      }
+    },
+    "plt": {
+      "key": "plt",
+      "ctcae_term": "Platelet count decreased",
+      "zh_name": "血小板减少 (PLT)",
+      "ncit_code": "C143764",
+      "meddra_code": "10035528",
+      "definition": "A finding based on laboratory test results that indicate a decrease in number of platelets in a blood specimen.",
+      "grades": {
+        "grade_1": {
+          "grade": 1,
+          "ncit_code": "C144338",
+          "criteria": "<LLN-75,000/mm3; <LLN-75.0 x 10e9/L"
+        },
+        "grade_2": {
+          "grade": 2,
+          "ncit_code": "C144924",
+          "criteria": "<75,000-50,000/mm3; <75.0-50.0 x 10e9/L"
+        },
+        "grade_3": {
+          "grade": 3,
+          "ncit_code": "C145549",
+          "criteria": "<50,000-25,000/mm3; <50.0-25.0 x 10e9/L"
+        },
+        "grade_4": {
+          "grade": 4,
+          "ncit_code": "C146055",
+          "criteria": "<25,000/mm3; <25.0 x 10e9/L"
+        }
+      }
+    },
+    "alt": {
+      "key": "alt",
+      "ctcae_term": "Alanine aminotransferase increased",
+      "zh_name": "谷丙转氨酶升高 (ALT)",
+      "ncit_code": "C143267",
+      "meddra_code": "10001551",
+      "definition": "A finding based on laboratory test results that indicate an increase in the level of alanine aminotransferase (ALT or SGPT) in the blood specimen.",
+      "grades": {
+        "grade_1": {
+          "grade": 1,
+          "ncit_code": "C143966",
+          "criteria": ">ULN-3.0 x ULN if baseline was normal; 1.5-3.0 x baseline if baseline was abnormal"
+        },
+        "grade_2": {
+          "grade": 2,
+          "ncit_code": "C144503",
+          "criteria": ">3.0-5.0 x ULN if baseline was normal; >3.0-5.0 x baseline if baseline was abnormal"
+        },
+        "grade_3": {
+          "grade": 3,
+          "ncit_code": "C145121",
+          "criteria": ">5.0-20.0 x ULN if baseline was normal; >5.0-20.0 x baseline if baseline was abnormal"
+        },
+        "grade_4": {
+          "grade": 4,
+          "ncit_code": "C145734",
+          "criteria": ">20.0 x ULN if baseline was normal; >20.0 x baseline if baseline was abnormal"
+        }
+      }
+    }
+  }
+}

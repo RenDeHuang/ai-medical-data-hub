@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "name": "TCM Oncology Normalized Clinical Endpoints",
+    "source_corpus": "PRISMA-screened PubMed TCM Oncology Corpus (12,799 studies)",
+    "category_count": 22,
+    "license": "CC BY 4.0"
+  },
+  "endpoints": [
+    {
+      "endpoint_zh": "安全性/不良反应",
+      "pubmed_corpus_mentions": 2254
+    },
+    {
+      "endpoint_zh": "生活质量",
+      "pubmed_corpus_mentions": 1326
+    },
+    {
+      "endpoint_zh": "疼痛/癌痛",
+      "pubmed_corpus_mentions": 1087
+    },
+    {
+      "endpoint_zh": "生存/预后",
+      "pubmed_corpus_mentions": 786
+    },
+    {
+      "endpoint_zh": "复发/转移",
+      "pubmed_corpus_mentions": 694
+    },
+    {
+      "endpoint_zh": "术后恢复/胃肠功能",
+      "pubmed_corpus_mentions": 596
+    },
+    {
+      "endpoint_zh": "免疫功能",
+      "pubmed_corpus_mentions": 572
+    },
+    {
+      "endpoint_zh": "恶心呕吐(CINV/PONV)",
+      "pubmed_corpus_mentions": 502
+    },
+    {
+      "endpoint_zh": "癌因性疲乏",
+      "pubmed_corpus_mentions": 433
+    },
+    {
+      "endpoint_zh": "焦虑/抑郁",
+      "pubmed_corpus_mentions": 406
+    },
+    {
+      "endpoint_zh": "骨髓抑制/白细胞减少",
+      "pubmed_corpus_mentions": 403
+    },
+    {
+      "endpoint_zh": "证型/辨证",
+      "pubmed_corpus_mentions": 290
+    },
+    {
+      "endpoint_zh": "食欲/恶病质/体重",
+      "pubmed_corpus_mentions": 274
+    },
+    {
+      "endpoint_zh": "睡眠障碍",
+      "pubmed_corpus_mentions": 253
+    },
+    {
+      "endpoint_zh": "靶向联合",
+      "pubmed_corpus_mentions": 237
+    },
+    {
+      "endpoint_zh": "腹泻/便秘",
+      "pubmed_corpus_mentions": 235
+    },
+    {
+      "endpoint_zh": "周围神经毒性(CIPN)",
+      "pubmed_corpus_mentions": 208
+    },
+    {
+      "endpoint_zh": "肿瘤标志物",
+      "pubmed_corpus_mentions": 137
+    },
+    {
+      "endpoint_zh": "免疫治疗联合(PD-1)",
+      "pubmed_corpus_mentions": 135
+    },
+    {
+      "endpoint_zh": "口干症",
+      "pubmed_corpus_mentions": 108
+    },
+    {
+      "endpoint_zh": "口腔黏膜炎",
+      "pubmed_corpus_mentions": 62
+    },
+    {
+      "endpoint_zh": "手足综合征",
+      "pubmed_corpus_mentions": 20
+    }
+  ]
+}

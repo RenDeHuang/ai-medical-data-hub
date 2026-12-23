@@ -1,0 +1,34 @@
+{
+  "$id": "urn:ai-medical-data-hub:schema:pretrain-corpus:v1",
+  "title": "Continual Pretraining Corpus Chunk (pretrain_corpus.v1)",
+  "type": "object",
+  "required": [
+    "schema",
+    "doc_id",
+    "source",
+    "text"
+  ],
+  "properties": {
+    "schema": {
+      "const": "pretrain_corpus.v1"
+    },
+    "doc_id": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    }
+  }
+}

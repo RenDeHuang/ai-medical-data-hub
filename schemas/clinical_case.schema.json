@@ -1,0 +1,60 @@
+{
+  "$id": "urn:ai-medical-data-hub:schema:clinical-case:v1",
+  "title": "Structured TCM / Integrative Clinical Case (clinical_case.v1)",
+  "type": "object",
+  "required": [
+    "schema",
+    "dataset",
+    "case_id"
+  ],
+  "properties": {
+    "schema": {
+      "const": "clinical_case.v1"
+    },
+    "dataset": {
+      "type": "string"
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "disease_tcm": {
+      "type": "string"
+    },
+    "disease_western": {
+      "type": "string"
+    },
+    "chief_complaint": {
+      "type": "string"
+    },
+    "present_illness": {
+      "type": "string"
+    },
+    "four_exams": {
+      "type": "object"
+    },
+    "syndromes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "treatment_rule": {
+      "type": "string"
+    },
+    "prescription_herbs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "quality_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "license": {
+      "type": "string"
+    }
+  }
+}

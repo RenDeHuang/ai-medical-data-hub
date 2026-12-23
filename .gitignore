@@ -1,5 +1,5 @@
 .DS_Store
-*.log
-tmp/
 __pycache__/
-.venv/
+*.pyc
+tmp/
+db/candidates_inbox.json

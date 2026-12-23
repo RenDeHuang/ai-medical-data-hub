@@ -20,5 +20,11 @@
 | **Chinese-medical-dialogue-data** | https://github.com/Toyhom/Chinese-medical-dialogue-data | 中文医疗对话（多科室） | 文本 | 开放 | 未标注 | ✅ |
 | **IMCS-21** | https://github.com/lemuria-wchen/imcs21 | 约 4116 场儿科问诊+标注 | 文本 | 开放 | 未标注 | ✅ |
 | **CMeKG** | https://github.com/king-yyf/CMeKG_tools | 中文医学知识图谱 | KG | 开放 | 未标注 | ⚠️ 原门户不稳，走工具仓 |
+| **TCM-SD-CRC-292 结直肠癌中医住院病历集（本仓托管）** | [`db/packs/crc-tcm/`](../../db/packs/crc-tcm/) | **292 例**真实脱敏结直肠癌住院病历（主诉/手术病理/四诊舌脉/标准证型）+ 148 证候词表 + 1,027 证候定义 | JSONL / TSV | 开放（仓内直读） | CC BY-NC-SA 4.0 | ✅ 已统一清洗为 UTF-8 标准表，克隆即用 |
+| **TCM4NSCLC 非小细胞肺癌长程门诊真实世界数据集** | https://doi.org/10.5281/zenodo.18870277 | **3,790 例**名医纵向复诊门诊病案（汤剂+中成药任务 + 10 类 NER 标注） | JSONL | 开放 | 见 Zenodo | ✅ *Scientific Data* 2026-09，肿瘤随访标杆 |
+| **TCM-TBOSD / QLU-NLP 中医辨证辨病与处方生成病历集** | https://github.com/QLU-NLP/TCM-Syndrome-and-Disease-Differentiation-and-Prescription-Recommendation ；天池 https://tianchi.aliyun.com/competition/entrance/532301 | **1,500 条**医院脱敏住院病历（四诊/病史/体查/10 证型/4 病种/381 味中药处方） | JSONL | 签承诺书申请（天池） | CC BY 4.0（CCL 2025 评测论文） | ✅ 字段极全，含真实中药处方药味集合 |
+| **TCM-Symptom-NER 中医医案结构化摘要集** | https://github.com/alexislintw | **2,107 份**医案全文与人工字段级摘要（`TCM-Symptom-NER` 仓，含 `main`/`second`/`tongue`/`pulse`/`chinese`/`western`） | CSV | 开放 | 未标注 | ⚠️ **质检必看**：原生 `summary` 用 `#` 作分隔符直解 JSON 会挂，且第 102 条舌脉反置、第 194 条混入二诊舌象；请用本仓 `etl/pull_and_clean.py` 一键清洗 |
+| **DongYuan 东垣中西医结合脾胃病诊疗集** | https://github.com/DYJG-research/DongYuan | 脾胃/消化系统疾病中西医双模型知识推理数据与框架 | JSONL + 代码 | 开放 | 未标注 | ✅ 2026 开源 |
+| **ChiMed 中文医疗多阶段语料（Qilin-Med）** | https://huggingface.co/datasets/williamliu/ChiMed | 约 3 GB 中文医疗 CPT / SFT / DPO 多阶段训练数据 | 文本/指令 | 开放 | 未标注 | ✅ 常作中西医大模型对照基座语料 |
 
 ---

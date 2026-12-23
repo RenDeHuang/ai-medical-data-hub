@@ -1,0 +1,78 @@
+{
+  "disease_identifiers": {
+    "disease_en": "Colorectal Neoplasms / Colorectal Cancer (CRC)",
+    "disease_zh": "结直肠癌 / 大肠癌 / 肠蕈 / 锁肛痔",
+    "mesh_ids": [
+      "D015179",
+      "D003110",
+      "D012004"
+    ],
+    "umls_cui": [
+      "C0009402",
+      "C0009375",
+      "C0034885"
+    ],
+    "icd10": [
+      "C18",
+      "C19",
+      "C20"
+    ],
+    "icd11_western": [
+      "2B90",
+      "2B91",
+      "2B92"
+    ],
+    "common_crc_cell_lines": [
+      "HCT116",
+      "HT-29",
+      "SW480",
+      "SW620",
+      "LoVo",
+      "Caco-2",
+      "DLD-1",
+      "RKO",
+      "HCT-8",
+      "LS174T",
+      "CT26",
+      "MC38"
+    ]
+  },
+  "external_database_bridges": [
+    {
+      "slug": "cancerhsp",
+      "name": "CancerHSP v1.3",
+      "url": "https://old.tcmsp-e.com/CancerHSP.php",
+      "filter_strategy": "Filter 3,575 anticancer herbal ingredients across colon/rectal cell lines (HCT116, HT-29, SW480, LoVo, Caco-2) and 832 predicted targets."
+    },
+    {
+      "slug": "tcmio",
+      "name": "TCMIO (TCM Immuno-Oncology)",
+      "url": "http://tcmio.xielab.net/",
+      "filter_strategy": "Query CRC tumor microenvironment & immunotherapy targets (PDCD1, CD274, VEGFA, STAT3, EGFR, CTLA4) via Web UI or REST endpoints."
+    },
+    {
+      "slug": "itcm",
+      "name": "ITCM Pharmacotranscriptomics",
+      "url": "http://itcm.biotcm.net/download.html",
+      "filter_strategy": "Match CRC differential expression signatures against 1,488 uniform RNA-seq profiles of 496 active TCM ingredients via CMap/GSEA."
+    },
+    {
+      "slug": "herb-2-0",
+      "name": "HERB 2.0",
+      "url": "http://herb.ac.cn/v2",
+      "filter_strategy": "Filter disease entity Colorectal Neoplasms (DisGeNET/MeSH D015179) across 6,892 herbs, 44,595 ingredients, and 8,558 clinical trials."
+    },
+    {
+      "slug": "symmap-2-0",
+      "name": "SymMap 2.0",
+      "url": "http://www.symmap.org/download/",
+      "filter_strategy": "Join SMDE disease table (UMLS C0009402) -> SMIT/SMTT targets -> SMHB herbs & SMTS TCM symptoms."
+    },
+    {
+      "slug": "gmrepo-v3-crc",
+      "name": "GMrepo v3 (Colorectal Neoplasms D015179)",
+      "url": "https://gmrepo.humangut.info/phenotypes/D015179/909656",
+      "filter_strategy": "Retrieve curated CRC gut microbiome marker taxa and cross-link with MicrobeTCM (https://www.microbetcm.com) and gutMGene v2.0 (http://bio-computing.hrbmu.edu.cn/gutmgene)."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this dataset registry, converters, or the TCM-CRC open data pack in your research, please cite this repository and the corresponding upstream primary datasets."
+title: "AI Medical Data Hub: AI-Ready Traditional Chinese & Integrative Medicine Open Dataset Registry and Disease Packs"
+type: dataset
+authors:
+  - family-names: "Huang"
+    given-names: "Rende"
+repository-code: "https://github.com/RenDeHuang/ai-medical-data-hub"
+url: "https://github.com/RenDeHuang/ai-medical-data-hub"
+license: MIT
+keywords:
+  - "Traditional Chinese Medicine"
+  - "Medical AI"
+  - "Large Language Models"
+  - "Colorectal Cancer"
+  - "Syndrome Differentiation"
+  - "Clinical Agents"
+date-released: "2026-12-23"
+version: "2.0.0"

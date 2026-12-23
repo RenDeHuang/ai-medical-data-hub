@@ -1,0 +1,112 @@
+{
+  "$id": "urn:ai-medical-data-hub:schema:catalog-entry:v2.1",
+  "title": "AI Medical Data Hub Catalog Entry",
+  "type": "object",
+  "required": [
+    "id",
+    "medical_system",
+    "name",
+    "primary_url",
+    "domain",
+    "data_type",
+    "ai_tasks",
+    "hosting_tier",
+    "quality_badge",
+    "scale",
+    "modality",
+    "access",
+    "license"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "medical_system": {
+      "type": "string",
+      "enum": [
+        "tcm",
+        "western"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "primary_url": {
+      "type": "string",
+      "minLength": 1
+    },
+    "all_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "domain": {
+      "type": "string"
+    },
+    "data_type": {
+      "type": "string",
+      "enum": [
+        "Structured-Clinical-EHR-Cohort",
+        "Unstructured-Text-Corpus",
+        "Instruction-Dialogue-SFT",
+        "Knowledge-Graph-Triples",
+        "Pharmacology-Omics-Relational",
+        "Multimodal-Vision-Signal",
+        "Evaluation-Benchmark-QA",
+        "Ontology-Terminology-Standard",
+        "Portal-Index-Meta"
+      ]
+    },
+    "ai_tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "CPT",
+          "SFT",
+          "RAG-KG",
+          "Agent-EHR",
+          "VLM",
+          "Eval"
+        ]
+      }
+    },
+    "hosting_tier": {
+      "type": "string",
+      "enum": [
+        "Tier-A-InRepo",
+        "Tier-B-OpenDownload",
+        "Tier-C-WebOrDUA",
+        "Tier-D-BrokenOrDemo"
+      ]
+    },
+    "quality_badge": {
+      "type": "string"
+    },
+    "scale": {
+      "type": "string"
+    },
+    "modality": {
+      "type": "string"
+    },
+    "access": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "doc_views": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

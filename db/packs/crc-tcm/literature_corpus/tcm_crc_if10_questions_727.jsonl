@@ -1,0 +1,727 @@
+{"pmid": "10741720", "topics": ["M03", "P04"], "question": "NSAID与植物多酚是否通过调控整合素/FAK信号抑制结肠癌细胞侵袭？", "confidence": 0.72}
+{"pmid": "10503899", "topics": ["P05", "P04"], "question": "酚类化合物能否通过抑制代谢活化阻断杂环胺诱导大鼠癌变及DNA加合物形成？", "confidence": 0.88}
+{"pmid": "12385575", "topics": ["P04", "M19", "I03"], "question": "蜂蜜和黑种草籽能否预防MNU诱导的氧化应激、炎症和癌变？", "confidence": 0.86}
+{"pmid": "12591733", "topics": ["P04", "X01"], "question": "膳食多酚通过抑制端粒酶限制人癌细胞生长。", "confidence": 0.86}
+{"pmid": "14612489", "topics": ["P04", "P05", "P07"], "question": "酶诱导和膳食成分如何用于高风险人群的癌症化学预防？", "confidence": 0.86}
+{"pmid": "16399234", "topics": ["M01", "I03"], "question": "异甘草素诱导结肠癌细胞凋亡是否受COX-2负调控？", "confidence": 0.9}
+{"pmid": "17062697", "topics": ["M02", "M01", "P04"], "question": "葡萄籽提取物是否通过诱导细胞周期阻滞和凋亡抑制结直肠癌生长并具化学预防作用？", "confidence": 0.9}
+{"pmid": "17964072", "topics": ["M01", "M02"], "question": "小檗碱是否通过诱导NAG-1和ATF3促进结直肠癌细胞凋亡？", "confidence": 0.9}
+{"pmid": "18596194", "topics": ["M04", "M13"], "question": "姜黄素是否通过抑制COX-2和MAPK抑制VEGF介导的肠道微血管生成？", "confidence": 0.92}
+{"pmid": "19070422", "topics": ["M01", "M19"], "question": "黄荆果实黄酮类通过HO-1相关氧化应激通路诱导结肠癌细胞凋亡", "confidence": 0.9}
+{"pmid": "19348044", "topics": ["M03", "I03"], "question": "抑制11βHSD2经糖皮质激素抑制COX-2信号，减少结肠癌生长和转移。", "confidence": 0.85}
+{"pmid": "19682879", "topics": ["I06"], "question": "萜类化合物对经典与非典型多药耐药肿瘤细胞的抗肿瘤活性", "confidence": 0.92}
+{"pmid": "19716228", "topics": ["M01", "M19", "M14"], "question": "西洋参经ROS/NF-κB通路诱导结直肠癌细胞凋亡及抗氧化剂增敏", "confidence": 0.95}
+{"pmid": "20739167", "topics": ["M02", "Q05", "Q01"], "question": "纯化Cordymin并评估其抗真菌、抗HIV及抗肿瘤增殖活性", "confidence": 0.7}
+{"pmid": "20823143", "topics": ["M11", "M12", "P02"], "question": "水飞蓟宾是否通过β-catenin和IGF-1Rβ通路预防AOM诱导结肠癌？", "confidence": 0.85}
+{"pmid": "22921748", "topics": ["Q01", "X01"], "question": "三种Parmelia地衣化学成分及代谢物体外抗氧化、抗菌和抗癌活性", "confidence": 0.75}
+{"pmid": "22972073", "topics": ["X01"], "question": "该综述因质量不足被撤回，未提供中药治疗晚期结直肠癌的临床结论。", "confidence": 0.95}
+{"pmid": "10737709", "topics": ["X01"], "question": "Licania michauxii根提取物诱导肝癌和结肠癌细胞坏死并上调hsp70", "confidence": 0.82}
+{"pmid": "10205210", "topics": ["M02", "P04"], "question": "豆类凝集素VFA是否经epCAM促未分化结肠癌细胞分化并抑制增殖？", "confidence": 0.62}
+{"pmid": "10940502", "topics": ["M01", "M02"], "question": "四种儿茶素对LoVo结肠癌细胞的凋亡诱导与细胞周期阻滞差异", "confidence": 0.95}
+{"pmid": "10940513", "topics": ["M02"], "question": "白藜芦醇是否通过抑制ODC及多胺代谢阻滞结肠癌细胞周期并抑制增殖？", "confidence": 0.9}
+{"pmid": "11103814", "topics": ["P04", "M02", "I03"], "question": "红茶多酚TF-2是否通过抑制增殖、诱导凋亡及抑制Cox-2表达发挥防癌作用？", "confidence": 0.9}
+{"pmid": "11090976", "topics": ["P07", "M11", "P04"], "question": "HMR是否通过Apc-β-catenin通路预防Apc(Min)小鼠肠腺瘤？", "confidence": 0.9}
+{"pmid": "11350914", "topics": ["I06", "M02"], "question": "BMS-247550是否通过微管稳定对紫杉醇耐药肿瘤有效？", "confidence": 0.72}
+{"pmid": "24143864", "topics": ["M02", "Q01", "X01"], "question": "合成重塑chartreusin通路以调节抗结直肠癌增殖与抗菌活性", "confidence": 0.62}
+{"pmid": "24373545", "topics": ["M02", "P03"], "question": "大麻二酚提取物是否经CB1/CB2抑制结直肠癌增殖并干预癌前病变？", "confidence": 0.86}
+{"pmid": "24315348", "topics": ["I01", "I03"], "question": "金线莲阿拉伯半乳聚糖如何通过固有免疫调节抑制CT26结肠癌？", "confidence": 0.9}
+{"pmid": "2436013", "topics": ["S01"], "question": "晚期癌症患者阿片减量后出现罕见戒断综合征的病例报告", "confidence": 0.82}
+{"pmid": "24089405", "topics": ["Q03", "M06"], "question": "白藜芦醇硫酸盐代谢物能否在细胞内释放母体并诱导自噬与衰老？", "confidence": 0.92}
+{"pmid": "25412311", "topics": ["M19", "M01", "M02"], "question": "白藜芦醇经ROS诱导DNA损伤反应并导致结肠癌耐药", "confidence": 0.86}
+{"pmid": "25636878", "topics": ["M04"], "question": "Raddeanin A是否通过抑制VEGFR2信号抑制血管生成和结直肠肿瘤生长？", "confidence": 0.95}
+{"pmid": "26256381", "topics": ["M02", "Q01"], "question": "RGI通过下调ICAM1抑制结肠癌细胞增殖，且同型半乳糖醛酸为活性必需。", "confidence": 0.9}
+{"pmid": "29403999", "topics": ["P03", "Q01"], "question": "Isocoreopsin等黄酮是否抑制ACF形成并用于结肠癌化学预防？", "confidence": 0.92}
+{"pmid": "30988303", "topics": ["M01", "M18"], "question": "木犀草素通过DNA去甲基化上调Nrf2并与p53互作诱导结肠癌细胞凋亡", "confidence": 0.9}
+{"pmid": "24419144", "topics": ["M06", "Q03", "P04"], "question": "白藜芦醇硫酸盐作为胞内储库释放母体白藜芦醇并诱导结直肠癌细胞自噬", "confidence": 0.88}
+{"pmid": "31806563", "topics": ["M09", "M02"], "question": "薯蓣皂苷经Cdh1介导Skp2降解重编程糖酵解抑制结直肠癌。", "confidence": 0.92}
+{"pmid": "31887935", "topics": ["Q04", "I03"], "question": "壳聚糖修饰脂质纳米粒靶向递送地塞米松治疗溃疡性结肠炎及其抗炎作用", "confidence": 0.9}
+{"pmid": "31892852", "topics": ["M01", "M06", "M13"], "question": "紫草素是否通过靶向galectin-1/JNK轴诱导结直肠癌细胞凋亡和自噬？", "confidence": 0.95}
+{"pmid": "3180095", "topics": ["P05", "P04"], "question": "DAS能否通过阻断NMBA代谢活化预防大鼠食管癌？", "confidence": 0.88}
+{"pmid": "31901505", "topics": ["Q04"], "question": "基于结构设计电荷转换自递送系统共递送姜黄素与伊立替康靶向治疗结直肠癌", "confidence": 0.95}
+{"pmid": "31888816", "topics": ["Q04", "M01"], "question": "叶酸修饰壳聚糖脂质纳米粒共载白藜芦醇阿魏酸靶向结肠癌并诱导凋亡", "confidence": 0.94}
+{"pmid": "31695780", "topics": ["Q04", "I07", "I03"], "question": "口服壳聚糖纳米递送姜黄素与SN38协同治疗结肠炎相关结直肠癌", "confidence": 0.9}
+{"pmid": "31703744", "topics": ["M19", "M13", "M02"], "question": "WZ35是否通过ROS-YAP-JNK通路抑制乳腺癌细胞生长？", "confidence": 0.85}
+{"pmid": "33785035", "topics": ["M12", "M01", "M02"], "question": "木香烃内酯靶向AKT抑制结直肠癌生长并诱导凋亡", "confidence": 0.95}
+{"pmid": "34175590", "topics": ["M18", "M01", "M02"], "question": "芹菜素经miRNA-215-5p下调E2F1/3抑制结直肠癌生长", "confidence": 0.95}
+{"pmid": "34942456", "topics": ["M17", "M01", "M02"], "question": "左金胶囊经多靶点网络抑制结直肠癌增殖周期、迁移并诱导凋亡", "confidence": 0.95}
+{"pmid": "35151214", "topics": ["M16", "P01", "M14"], "question": "灯盏花乙素是否通过抑制Hedgehog信号通路改善结肠炎相关结直肠癌？", "confidence": 0.9}
+{"pmid": "35637953", "topics": ["M01", "M06", "M19"], "question": "大黄素抗多种癌症的凋亡、自噬与ROS机制综述", "confidence": 0.85}
+{"pmid": "35724733", "topics": ["B03", "I04"], "question": "肠道真菌群改变及Aspergillus rambellii与结直肠癌诊断和进展的关系", "confidence": 0.9}
+{"pmid": "36029932", "topics": ["M01", "M12", "M02"], "question": "沃卡明通过EGFR/PI3K/Akt通路抑制结直肠癌增殖、迁移并诱导凋亡和周期阻滞", "confidence": 0.9}
+{"pmid": "36939195", "topics": ["I04", "S01"], "question": "肠道菌群是否通过CGRP产生调节内脏敏感性且存在性别差异？", "confidence": 0.82}
+{"pmid": "37766901", "topics": ["O03", "X01"], "question": "双层黏合剂预防吻合口漏并减少术后粘连的效果", "confidence": 0.95}
+{"pmid": "37842660", "topics": ["I04", "Q03", "I05"], "question": "肠道菌群介导特女贞苷代谢及其抗结直肠癌药代-药效机制", "confidence": 0.9}
+{"pmid": "37773145", "topics": ["Q04"], "question": "多功能纳米粒子共载姜黄素和QTX125抑制结直肠癌。", "confidence": 0.9}
+{"pmid": "37844377", "topics": ["E01", "M01", "M02"], "question": "系统总结银杏叶提取物及成分抗肿瘤的分子机制、药理毒理与临床证据", "confidence": 0.86}
+{"pmid": "37749237", "topics": ["M03", "I02", "I03"], "question": "迷迭香酸联合Rg1是否经抑制COX-2与PD-1/PD-L1抗结肠癌转移？", "confidence": 0.95}
+{"pmid": "37749082", "topics": ["I06", "M12", "M01"], "question": "丹参酮IIA经Akt/survivin通路抑制结直肠癌并逆转5-Fu耐药", "confidence": 0.86}
+{"pmid": "38547619", "topics": ["M03", "M21", "M11"], "question": "鸡血藤提取物经阻断肿瘤-血小板黏附及β-catenin通路抗结肠癌转移", "confidence": 0.88}
+{"pmid": "39956015", "topics": ["I06", "M18", "B07"], "question": "miR-224-5p/S100A4如何介导结直肠癌5-FU耐药并作为预测标志？", "confidence": 0.9}
+{"pmid": "40339551", "topics": ["I03", "M06"], "question": "Polyphyllin VI如何经自噬-NLRP3调控巨噬细胞极化缓解IBD？", "confidence": 0.9}
+{"pmid": "40977283", "topics": ["X01", "M19", "I06"], "question": "海洋天然产物Chagosendine C靶向FDX1诱导结直肠癌铜死亡并克服奥沙利铂耐药", "confidence": 0.82}
+{"pmid": "41056855", "topics": ["M10", "I05", "I04"], "question": "SBJDD经菌群-胆汁酸-FXR轴抑制结直肠癌干细胞恶性", "confidence": 0.95}
+{"pmid": "41322144", "topics": ["Q04", "I04"], "question": "制备黄芪多糖脂质纳米粒靶向递送SN38治疗结肠癌并调节肠道菌群", "confidence": 0.9}
+{"pmid": "41275211", "topics": ["Q04", "I07", "M03"], "question": "AI设计CXCR4靶向纳米载体共递送小檗碱/紫杉醇协同治疗结直肠癌", "confidence": 0.92}
+{"pmid": "41411888", "topics": ["M07", "P01"], "question": "知力宁方通过抑制ALOX15/15(S)-HPETE抑制结肠上皮细胞铁死亡，阻遏结直肠肿瘤发生与进展。", "confidence": 0.92}
+{"pmid": "41722697", "topics": ["M07", "M19", "I03"], "question": "类花生酸与ROS互作如何驱动铁死亡、炎症及肿瘤微环境免疫抑制？", "confidence": 0.82}
+{"pmid": "42034025", "topics": ["M01", "T02", "M17"], "question": "DAP靶向HSP90AA1稳定P53诱导结直肠癌凋亡并联合5-FU", "confidence": 0.92}
+{"pmid": "37776619", "topics": ["P01", "M19"], "question": "黄芪甲苷激活PPARγ减轻氧化应激与DNA损伤，预防AOM/DSS诱导的结肠炎相关癌变。", "confidence": 0.95}
+{"pmid": "10228605", "topics": ["M02", "P04"], "question": "大蒜制剂及其成分是否抑制人肿瘤细胞增殖？", "confidence": 0.86}
+{"pmid": "11221827", "topics": ["M02"], "question": "合成halichondrin B类似物是否通过G2-M期阻滞抑制肿瘤生长？", "confidence": 0.8}
+{"pmid": "11221833", "topics": ["P04", "Q03", "I03"], "question": "姜黄素代谢物特征及其抑制COX-2用于结直肠癌化学预防？", "confidence": 0.88}
+{"pmid": "11078914", "topics": ["M02", "I07"], "question": "ERβ配体联合他莫昔芬是否通过抑制TS、survivin和端粒酶抑制结肠癌生长并增敏5-FU？", "confidence": 0.88}
+{"pmid": "10893436", "topics": ["P03", "I03"], "question": "黄连解毒汤是否通过抑制COX-2活性抑制AOM诱导大鼠异常隐窝灶形成？", "confidence": 0.9}
+{"pmid": "10814883", "topics": ["P03", "P04"], "question": "牛蒡子苷对PhIP诱导乳腺/结肠/胰腺及MeIQx诱导肝癌的化学预防作用", "confidence": 0.8}
+{"pmid": "11212275", "topics": ["M02", "M01", "P04"], "question": "SAMC单独或联合sulindac sulfide是否通过阻滞细胞周期和诱导凋亡抑制结肠癌细胞？", "confidence": 0.9}
+{"pmid": "11073017", "topics": ["P06", "P02", "P04"], "question": "钙与纤维补充对结直肠腺瘤复发的影响", "confidence": 0.92}
+{"pmid": "11824527", "topics": ["M02"], "question": "Nagilactone C 是否具有抗肿瘤细胞增殖活性？", "confidence": 0.95}
+{"pmid": "11905620", "topics": ["P04"], "question": "人参能否作为非器官特异性天然产物用于癌症预防？", "confidence": 0.72}
+{"pmid": "11905754", "topics": ["P04", "P02"], "question": "饮食成分用于结直肠癌化学预防的机制与开发路径？", "confidence": 0.92}
+{"pmid": "11248415", "topics": ["P03", "P04"], "question": "杏仁及杏仁组分能否减少大鼠结肠异常隐窝灶？", "confidence": 0.95}
+{"pmid": "10850441", "topics": ["X01"], "question": "KNK437是否抑制人结肠癌细胞热耐受及热休克蛋白诱导？", "confidence": 0.9}
+{"pmid": "10893437", "topics": ["P03", "P05"], "question": "阿魏酸对AOM诱导大鼠结肠癌变的化学预防及解毒酶调节作用", "confidence": 0.9}
+{"pmid": "10969808", "topics": ["P04", "M02", "M18"], "question": "短链脂肪酸及膳食成分如何经基因重编程、细胞周期阻滞和表观遗传调控预防结肠癌？", "confidence": 0.82}
+{"pmid": "11448533", "topics": ["M02"], "question": "绿茶儿茶素对结直肠癌和肝癌细胞生长的抑制作用", "confidence": 0.9}
+{"pmid": "11566484", "topics": ["I03", "P04", "M02"], "question": "姜黄素是否通过抑制COX-2表达抑制HT-29结肠癌细胞生长并用于化学预防？", "confidence": 0.9}
+{"pmid": "12403167", "topics": ["X01"], "question": "原薯蓣皂苷对多种人癌细胞的体外细胞毒性及新型机制", "confidence": 0.7}
+{"pmid": "11245456", "topics": ["M02", "M01", "M09"], "question": "FAS抑制经p53及malonyl-CoA调控结肠癌细胞周期与凋亡。", "confidence": 0.82}
+{"pmid": "11689289", "topics": ["P04", "M02"], "question": "柑橘汁富含β-隐黄质和橙皮苷抑制NNK诱导小鼠肺肿瘤发生并降低PCNA增殖指数。", "confidence": 0.82}
+{"pmid": "11350917", "topics": ["P05", "P04", "Q03"], "question": "膳食姜黄素如何影响大鼠肝/结肠GST与MDA-DNA加合物及药物水平？", "confidence": 0.92}
+{"pmid": "11809530", "topics": ["P03", "M01", "M02"], "question": "EGCG联合舒林酸是否协同抑制AOM诱导大鼠结肠ACF并增强凋亡、抑制增殖？", "confidence": 0.9}
+{"pmid": "11448902", "topics": ["Q03", "Q14", "T13"], "question": "口服姜黄提取物在晚期结直肠癌患者的药代动力学、安全性与初步疗效", "confidence": 0.9}
+{"pmid": "11370830", "topics": ["P08", "P04", "I04"], "question": "肠道菌群代谢是否影响AP/MB对DMH诱导结直肠肿瘤的预防？", "confidence": 0.82}
+{"pmid": "11555609", "topics": ["M02", "B07"], "question": "ET-743对软组织肉瘤细胞系的细胞毒性及S/G2期阻滞作用", "confidence": 0.82}
+{"pmid": "11741742", "topics": ["M02"], "question": "可可多酚是否通过抑制多胺合成和细胞周期阻滞来抑制结肠癌细胞生长？", "confidence": 0.9}
+{"pmid": "12406558", "topics": ["M02", "M01"], "question": "TSA/丁酸经GADD45介导结肠癌细胞生长阻滞与凋亡的机制", "confidence": 0.78}
+{"pmid": "11507062", "topics": ["P04", "M01", "P05"], "question": "十字花科蔬菜吲哚和异硫氰酸酯能否诱导结肠癌细胞凋亡并防护DNA损伤？", "confidence": 0.9}
+{"pmid": "11368873", "topics": ["P04"], "question": "绿茶儿茶素对化学诱导大鼠结肠、肺和甲状腺癌变的作用？", "confidence": 0.82}
+{"pmid": "12208119", "topics": ["P05", "M19"], "question": "姜黄素类似物是否通过调节肝脏抗氧化与解毒酶预防DMH诱导结肠癌？", "confidence": 0.86}
+{"pmid": "12499265", "topics": ["Q03"], "question": "EGCG在HT-29结肠癌细胞中的稳定性、摄取、生物转化与外排", "confidence": 0.92}
+{"pmid": "12460899", "topics": ["M14", "M13", "P04"], "question": "黑树莓提取物如何抑制BPDE诱导的AP-1和NF-κB活化？", "confidence": 0.94}
+{"pmid": "12234985", "topics": ["M02", "M01", "P07"], "question": "PC-SPES是否经细胞周期阻滞和凋亡抑制结肠癌体内外生长？", "confidence": 0.86}
+{"pmid": "12649185", "topics": ["M01", "M02", "P04"], "question": "叶绿酸经caspase-8/AIF非细胞色素c通路诱导结肠癌细胞凋亡", "confidence": 0.95}
+{"pmid": "15172120", "topics": ["M04"], "question": "EGCG是否通过抑制MT1-MMP抑制肿瘤血管生成与肿瘤生长？", "confidence": 0.96}
+{"pmid": "15036645", "topics": ["P03", "M02", "M11"], "question": "该草药是否抑制AOM诱导大鼠结肠ACF、β-catenin聚集及细胞增殖？", "confidence": 0.9}
+{"pmid": "15172114", "topics": ["I03", "M14", "M02"], "question": "大豆皂苷是否通过抑制NF-κB炎症通路抑制结肠癌细胞增殖？", "confidence": 0.9}
+{"pmid": "15053301", "topics": ["P03", "P05", "I03"], "question": "米醋Kurosu提取物能否抑制AOM诱导的大鼠结肠异常隐窝灶形成及其机制？", "confidence": 0.9}
+{"pmid": "15183531", "topics": ["P03", "P05", "M02"], "question": "银杏叶提取物及白果内酯能否预防AOM诱导的大鼠结肠ACF？", "confidence": 0.96}
+{"pmid": "12706854", "topics": ["P04", "M02", "P07"], "question": "樱桃花青素能否抑制Apc(Min)小鼠肠肿瘤并抑制结肠癌细胞增殖？", "confidence": 0.86}
+{"pmid": "1540939", "topics": ["P05"], "question": "中药对苯并[a]芘代谢物致突变、DNA结合及代谢的影响", "confidence": 0.92}
+{"pmid": "12668282", "topics": ["I01"], "question": "D-fraction如何通过树突状细胞诱导Th1优势抗肿瘤免疫？", "confidence": 0.9}
+{"pmid": "14550951", "topics": ["M02", "Q14"], "question": "槲皮素在人体生理相关浓度下对结肠癌细胞增殖呈双向调节", "confidence": 0.9}
+{"pmid": "15674951", "topics": ["A02", "A01", "S06"], "question": "黄芪类中药能否减轻结直肠癌化疗恶心呕吐、白细胞减少并改善免疫？", "confidence": 0.95}
+{"pmid": "15488634", "topics": ["M01", "M02"], "question": "染料木黄酮抑制HT-29增殖并诱导G2/M阻滞和凋亡", "confidence": 0.95}
+{"pmid": "14633667", "topics": ["M18", "P04"], "question": "EGCG是否通过抑制DNMT重新激活甲基化沉默基因以预防癌变？", "confidence": 0.92}
+{"pmid": "15693717", "topics": ["M02"], "question": "筛选六种巴西金丝桃属植物提取物的抗增殖活性。", "confidence": 0.9}
+{"pmid": "15501961", "topics": ["Q03", "Q14"], "question": "口服姜黄素在晚期结直肠癌患者的药代动力学与剂量安全窗研究。", "confidence": 0.85}
+{"pmid": "15705912", "topics": ["P07", "M11"], "question": "Carnosol是否通过抑制β-catenin酪氨酸磷酸化预防Min/+小鼠腺瘤？", "confidence": 0.9}
+{"pmid": "15898708", "topics": ["Q01"], "question": "Myrica gale叶精油的化学成分及其对肺癌和结肠癌细胞的抗癌活性如何？", "confidence": 0.9}
+{"pmid": "16008128", "topics": ["P03", "P02"], "question": "番泻叶提取物对AOM诱导大鼠结肠异常隐窝灶和肿瘤形成有何影响？", "confidence": 0.95}
+{"pmid": "15967383", "topics": ["T02", "B03", "I07"], "question": "蛋白激酶抑制剂联合5-FU如何协同增加结肠癌CEA表达并用于诊疗？", "confidence": 0.35}
+{"pmid": "16166455", "topics": ["M01", "M02"], "question": "姜黄素与塞来昔布协同抑制结直肠癌细胞生长并诱导凋亡增殖抑制", "confidence": 0.8}
+{"pmid": "16004929", "topics": ["M02", "T13", "Q01"], "question": "月见草酚类组分的抗肿瘤活性、作用机制及化学成分是什么？", "confidence": 0.72}
+{"pmid": "15814656", "topics": ["M01", "M02", "M12"], "question": "EGCG和Polyphenon E抑制结肠癌细胞生长及EGFR/HER2信号机制", "confidence": 0.9}
+{"pmid": "16217561", "topics": ["P04", "M19"], "question": "木犀草素对DMH诱导大鼠结肠癌的脂质过氧化、抗氧化及化学预防作用", "confidence": 0.92}
+{"pmid": "16061885", "topics": ["P04", "I05"], "question": "白藜芦醇是否经cAMP诱导肠道氯分泌并可被丁酸抑制？", "confidence": 0.65}
+{"pmid": "16253514", "topics": ["Q04", "M02"], "question": "脂质体包裹香紫苏醇对结肠癌的体外细胞毒及体内抗肿瘤效果如何？", "confidence": 0.88}
+{"pmid": "16157446", "topics": ["M02", "M05", "P04"], "question": "EGCG抑制Ras转化肠上皮细胞增殖、阻滞G1期并上调E-cadherin", "confidence": 0.88}
+{"pmid": "15301745", "topics": ["M01", "M02"], "question": "Astilbic acid 是否通过调控 Bcl-2/Bax、caspase-3 及线粒体膜电位诱导 COLO 205 结直肠癌细胞凋亡并抑制增殖？", "confidence": 0.95}
+{"pmid": "15149153", "topics": ["M02", "M01"], "question": "米醋提取物是否通过诱导p21致G0/G1阻滞并促进Caco-2结直肠癌细胞凋亡？", "confidence": 0.9}
+{"pmid": "1653178", "topics": ["I05", "P04", "P08"], "question": "膳食纤维结肠发酵产丁酸比例降低是否增加结直肠腺瘤/癌风险？", "confidence": 0.86}
+{"pmid": "16129554", "topics": ["P04", "Q03"], "question": "槲皮素对Caco-2结肠癌细胞增殖与分化的调控及代谢物关联", "confidence": 0.65}
+{"pmid": "16288056", "topics": ["M11", "M12", "M13"], "question": "EGCG是否经抑制β-catenin、AKT和ERK通路抑制Apcmin/+小鼠肠肿瘤发生？", "confidence": 0.92}
+{"pmid": "15665295", "topics": ["M15", "M03"], "question": "TFF3和VEGF是否通过STAT3信号促进结直肠癌侵袭与肿瘤生长？", "confidence": 0.9}
+{"pmid": "16413114", "topics": ["M01", "M02"], "question": "平菇水溶性多糖是否通过诱导凋亡抑制HT-29结肠癌细胞增殖？", "confidence": 0.95}
+{"pmid": "16448743", "topics": ["M02"], "question": "从Laetia thamnia分离的二萜类化合物体外抑制人前列腺、结肠和乳腺癌细胞生长。", "confidence": 0.78}
+{"pmid": "16635745", "topics": ["I01", "T13"], "question": "台湾金线莲水提物是否通过免疫刺激抑制CT-26结肠癌生长？", "confidence": 0.82}
+{"pmid": "17229769", "topics": ["A02", "A01"], "question": "中药辅助化疗能否减少恶心及血液学毒性？", "confidence": 0.95}
+{"pmid": "16713222", "topics": ["M01", "M02"], "question": "乳香黄连木提取物抑制HCT116结肠癌细胞增殖并诱导caspase依赖性凋亡。", "confidence": 0.95}
+{"pmid": "16797120", "topics": ["M01", "I03", "I07"], "question": "EGCG是否通过AMPK调控COX-2诱导结肠癌细胞凋亡并增敏化疗？", "confidence": 0.9}
+{"pmid": "16707620", "topics": ["Q04", "M04", "Q03"], "question": "脂质体槲皮素能否改善溶解度和生物利用度并抑制实体瘤生长？", "confidence": 0.9}
+{"pmid": "16675592", "topics": ["Q03", "P04", "M19"], "question": "口服水飞蓟宾在结直肠癌患者中的组织水平、代谢物及化学预防药效学初探", "confidence": 0.86}
+{"pmid": "16849586", "topics": ["M02", "M13"], "question": "白藜芦醇是否经p38 MAPK/PPARγ抑制结肠癌细胞增殖并调节多胺代谢？", "confidence": 0.9}
+{"pmid": "17000667", "topics": ["M03", "I03", "M14"], "question": "姜黄素是否通过抑制神经降压素介导的IL-8产生及NF-κB通路阻断结肠癌细胞迁移？", "confidence": 0.92}
+{"pmid": "17200374", "topics": ["P03", "P04", "M02"], "question": "紫檀芪能否抑制AOM诱导的大鼠结肠异常隐窝灶形成？", "confidence": 0.95}
+{"pmid": "16918129", "topics": ["M02"], "question": "白藜芦醇是否抑制人结肠癌细胞增殖并下调端粒酶活性？", "confidence": 0.9}
+{"pmid": "17169485", "topics": ["M02"], "question": "白桦脂酸对多种常见人癌细胞系的体外抗增殖活性", "confidence": 0.78}
+{"pmid": "17317839", "topics": ["M01", "M02", "Q03"], "question": "二甲氧基姜黄素抑制结直肠癌细胞增殖、诱导凋亡及其代谢稳定性与药代动力学", "confidence": 0.9}
+{"pmid": "17673978", "topics": ["M01", "M13", "M19"], "question": "小檗碱是否通过ROS生成及JNK/p38 MAPK激活诱导SW620结肠癌细胞凋亡？", "confidence": 0.95}
+{"pmid": "17657586", "topics": ["P01", "I03", "M14"], "question": "植物糖蛋白能否通过抑制炎症与NF-κB通路预防结肠炎相关结直肠癌？", "confidence": 0.9}
+{"pmid": "17336049", "topics": ["Q09", "Q03"], "question": "非洲马铃薯提取物及成分是否抑制CYP酶并诱导P-gp，提示药物相互作用？", "confidence": 0.78}
+{"pmid": "17184586", "topics": ["M14", "I03"], "question": "雷公藤甲素是否经NF-κB抑制IL-1β诱导的结肠肌成纤维细胞趋化因子和MMP-3？", "confidence": 0.92}
+{"pmid": "17188481", "topics": ["P03", "P09", "P04"], "question": "芥末黏液对散发性和肥胖相关结肠癌前病变ACF的抑制作用", "confidence": 0.95}
+{"pmid": "17459574", "topics": ["M14", "I03", "M19"], "question": "UDN糖蛋白是否通过抗氧化及抑制NF-κB/AP-1通路发挥抗炎作用？", "confidence": 0.9}
+{"pmid": "17616711", "topics": ["X01"], "question": "EGCG是否通过改变HT29细胞膜脂质有序性抑制EGFR结合、二聚化与激活？", "confidence": 0.85}
+{"pmid": "17448598", "topics": ["P04", "E06"], "question": "姜黄素用于结肠癌化学预防的临床前与临床证据如何？", "confidence": 0.85}
+{"pmid": "18381954", "topics": ["I09", "M14", "M04"], "question": "姜黄素是否通过抑制NF-κB增强结直肠癌放疗敏感性并抑制增殖和血管生成？", "confidence": 0.92}
+{"pmid": "17897817", "topics": ["M01"], "question": "橙皮苷是否通过激活caspase3诱导人结肠癌细胞SNU-C4凋亡？", "confidence": 0.95}
+{"pmid": "12543061", "topics": ["P04", "T13"], "question": "姜黄素类似物BDMC-A能否预防DMH诱导结肠癌并调节胆汁酸/脂代谢？", "confidence": 0.75}
+{"pmid": "18187256", "topics": ["M21"], "question": "新招募巨噬细胞对腹膜结直肠癌转移发展的作用", "confidence": 0.85}
+{"pmid": "18304791", "topics": ["M02", "Q01"], "question": "筛选该植物提取物及生物碱的体外抗增殖/细胞毒活性", "confidence": 0.75}
+{"pmid": "18339527", "topics": ["M02", "M04"], "question": "比较白花蛇舌草与伞房花耳草的抗增殖和抗血管生成活性", "confidence": 0.9}
+{"pmid": "18339878", "topics": ["M01", "M02", "M04"], "question": "EF24是否通过诱导凋亡、G2-M阻滞及抗血管生成抑制胃肠癌生长？", "confidence": 0.9}
+{"pmid": "18339887", "topics": ["M02", "M04", "M01"], "question": "水飞蓟宾抑制结直肠癌增殖、凋亡及血管生成的体内机制", "confidence": 0.9}
+{"pmid": "18549879", "topics": ["M04", "M03"], "question": "EGCG如何通过泛素-蛋白酶体降解bFGF抑制结直肠癌血管生成与转移？", "confidence": 0.86}
+{"pmid": "18593931", "topics": ["M02", "M01", "I06"], "question": "Sagopilone如何通过微管稳定、凋亡及抗耐药发挥抗癌作用？", "confidence": 0.82}
+{"pmid": "18713410", "topics": ["Q01"], "question": "半枝莲中新二萜的分离鉴定及体外细胞毒活性", "confidence": 0.92}
+{"pmid": "18790561", "topics": ["M01", "M02"], "question": "橄榄来源山楂酸是否通过线粒体凋亡通路诱导HT29结肠癌细胞凋亡？", "confidence": 0.95}
+{"pmid": "18794115", "topics": ["M01", "M02"], "question": "姜黄素是否通过抑制蛋白酶体活性诱导结直肠癌细胞凋亡并抑制肿瘤生长？", "confidence": 0.86}
+{"pmid": "18952370", "topics": ["M01", "M02", "T02"], "question": "Digalloylresveratrol在HT-29结肠癌细胞中是否诱导凋亡、阻滞细胞周期并与5-FU协同？", "confidence": 0.95}
+{"pmid": "18974136", "topics": ["I08", "M01", "M19"], "question": "黄芩素经CHOP与ROS通路上调DR5，克服TRAIL耐药并诱导癌细胞凋亡。", "confidence": 0.92}
+{"pmid": "19140688", "topics": ["X01"], "question": "全合成silvestrol类天然产物并评价其抗癌细胞活性。", "confidence": 0.95}
+{"pmid": "19150236", "topics": ["A08", "A07", "M19"], "question": "RVS是否通过抗氧化防护顺铂肝肾毒性且不影响疗效？", "confidence": 0.95}
+{"pmid": "19208367", "topics": ["M01"], "question": "HSP70如何通过降低胞质钙和稳定溶酶体抑制癌细胞凋亡？", "confidence": 0.62}
+{"pmid": "19293639", "topics": ["M01", "M02"], "question": "槲皮素是否通过AMPK/COX-2通路抑制癌细胞增殖并诱导凋亡？", "confidence": 0.9}
+{"pmid": "1933903", "topics": ["P03", "B07"], "question": "异常隐窝灶能否可靠预测饮食或化学预防对结肠癌发生的效果？", "confidence": 0.9}
+{"pmid": "19344998", "topics": ["M01", "M02", "M12"], "question": "木犀草素等抑制KRAS/BRAF突变结直肠癌增殖并诱导凋亡的机制？", "confidence": 0.9}
+{"pmid": "19381455", "topics": ["M01", "M19"], "question": "辣椒素是否通过ROS和线粒体膜电位破坏诱导结肠癌细胞凋亡？", "confidence": 0.95}
+{"pmid": "19423313", "topics": ["M04"], "question": "Julibroside J8是否具有抗肿瘤血管生成活性并降低移植结肠癌血管密度？", "confidence": 0.95}
+{"pmid": "19561401", "topics": ["P01", "M15", "M02"], "question": "雷公藤甲素是否通过抑制JAK/STAT3通路预防结肠炎相关结肠癌？", "confidence": 0.95}
+{"pmid": "19616374", "topics": ["M01", "I07"], "question": "白藜芦醇诱导结肠癌细胞凋亡及5-FU中心体扩增增敏机制", "confidence": 0.9}
+{"pmid": "19674880", "topics": ["M02", "M01", "M13"], "question": "西洋参及其成分如何经p21抑制HCT116结肠癌细胞增殖、阻滞周期并促凋亡？", "confidence": 0.9}
+{"pmid": "19820721", "topics": ["M03", "M14"], "question": "丹参酮II-A如何抑制结直肠癌细胞侵袭转移及NF-κB机制？", "confidence": 0.95}
+{"pmid": "19747544", "topics": ["X01"], "question": "姜黄素对心肌梗死大鼠心脏保护作用的基因表达谱机制", "confidence": 0.95}
+{"pmid": "19828235", "topics": ["M02"], "question": "Widdrol是否通过下调MCM并诱导G1期阻滞抑制结肠腺癌细胞增殖？", "confidence": 0.95}
+{"pmid": "19879119", "topics": ["M01", "M02", "P05"], "question": "Polyalthia cerasoides种子分离物的抗CACO-2增殖、促凋亡及抗突变作用", "confidence": 0.9}
+{"pmid": "19909554", "topics": ["M01", "M06", "M12"], "question": "I3C与染料木素联用是否通过抑制Akt磷酸化及自噬进程协同诱导结肠癌HT-29细胞凋亡？", "confidence": 0.95}
+{"pmid": "19903580", "topics": ["I07", "M19", "M14"], "question": "雷公藤甲素诱导ROS、抑制NF-κB并增敏5-FU抗结直肠癌", "confidence": 0.95}
+{"pmid": "19801998", "topics": ["M02"], "question": "Aristolactam AIIIa 靶向 Plk1 抑制癌细胞增殖并诱导 G2/M 期阻滞", "confidence": 0.9}
+{"pmid": "20092990", "topics": ["T02", "Q14"], "question": "确定PHY906联合卡培他滨治疗晚期胃肠肿瘤的最大耐受剂量", "confidence": 0.9}
+{"pmid": "20103630", "topics": ["X01"], "question": "多价DR5肽能否激活TRAIL凋亡通路并抑制结肠癌生长？", "confidence": 0.95}
+{"pmid": "20472336", "topics": ["M01", "M19"], "question": "姜黄素是否通过超氧阴离子/氧化应激诱导p53非依赖性结肠癌细胞凋亡？", "confidence": 0.95}
+{"pmid": "20196838", "topics": ["I07", "B07", "Q09"], "question": "PXR通过增强SN-38葡萄糖醛酸化限制伊立替康化疗敏感性并预测反应。", "confidence": 0.88}
+{"pmid": "20576410", "topics": ["M02", "Q01"], "question": "不同氧化吲哚生物碱组成的猫爪藤提取物体内外抗肿瘤增殖与细胞周期作用", "confidence": 0.9}
+{"pmid": "20215518", "topics": ["P07", "M11", "M02"], "question": "水飞蓟宾对APCmin/+小鼠肠道肿瘤的化学预防作用及机制", "confidence": 0.9}
+{"pmid": "20712901", "topics": ["M15", "M02", "M01"], "question": "FLLL32通过抑制STAT3磷酸化及DNA结合活性抑制肿瘤细胞增殖并诱导凋亡。", "confidence": 0.92}
+{"pmid": "20720215", "topics": ["T04", "I07", "A03"], "question": "PHY906联合伊立替康是否协同减瘤并保护肠黏膜？", "confidence": 0.9}
+{"pmid": "20605676", "topics": ["M01", "I08"], "question": "雷公藤红素上调DR4/DR5增强TRAIL诱导凋亡且不依赖p38 MAPK", "confidence": 0.82}
+{"pmid": "20841478", "topics": ["Q03", "P04", "M02"], "question": "口服白藜芦醇在结直肠癌患者中的组织浓度、代谢物及对肿瘤增殖的影响", "confidence": 0.9}
+{"pmid": "20927750", "topics": ["E01", "E03"], "question": "中药止痔疮出血的疗效与安全性如何？", "confidence": 0.95}
+{"pmid": "20737283", "topics": ["I03", "M03", "M04"], "question": "膳食植物化学物如何通过调控炎症通路影响肿瘤生存、增殖、侵袭、血管生成和转移？", "confidence": 0.9}
+{"pmid": "20974518", "topics": ["M01"], "question": "Securin缺失如何增敏非瑟酮诱导的结肠癌细胞凋亡？", "confidence": 0.92}
+{"pmid": "20971552", "topics": ["M11"], "question": "HBx竞争结合APC激活Wnt/β-catenin信号并促进恶性转化", "confidence": 0.92}
+{"pmid": "21156346", "topics": ["M11"], "question": "猫爪藤提取物是否通过抑制Wnt信号通路发挥抗癌作用？", "confidence": 0.95}
+{"pmid": "21194832", "topics": ["M01", "M19", "M14"], "question": "人参皂苷Rh2经p53、ROS和NF-κB通路诱导结直肠癌细胞凋亡及类副凋亡。", "confidence": 0.9}
+{"pmid": "21353507", "topics": ["M03", "M14"], "question": "p53在灵芝酸T抑制人结肠癌细胞侵袭迁移中的作用及NF-κB机制", "confidence": 0.95}
+{"pmid": "21267546", "topics": ["I05", "P04", "P08"], "question": "脱氧胆酸是否介导高脂饮食的结肠致癌性及抗氧化剂干预？", "confidence": 0.82}
+{"pmid": "21355557", "topics": ["X01"], "question": "如何通过化学改造天然产物混合物构建生物活性化合物库？", "confidence": 0.9}
+{"pmid": "21315571", "topics": ["M01", "M04"], "question": "DATS是否诱导CT26细胞凋亡并抑制小鼠结肠肿瘤生长？", "confidence": 0.8}
+{"pmid": "21624470", "topics": ["Q03", "P04"], "question": "绿茶儿茶素在人体内的药代动力学及癌症化学预防研究", "confidence": 0.9}
+{"pmid": "21894197", "topics": ["P04", "P08"], "question": "膳食植物化学物能否通过多靶点协同及菌群调控预防结直肠癌？", "confidence": 0.9}
+{"pmid": "21382660", "topics": ["M14", "M12", "P04"], "question": "Carnosol通过NF-κB、PI3K/Akt等通路发挥抗癌抗炎及化学预防作用？", "confidence": 0.8}
+{"pmid": "21496306", "topics": ["I07", "T02", "T03"], "question": "发酵小麦胚芽提取物单用及与5-FU/奥沙利铂/伊立替康联用对肿瘤细胞的细胞毒与协同作用", "confidence": 0.9}
+{"pmid": "22020111", "topics": ["M19", "I03", "M17"], "question": "Nrf2激活如何调控氧化应激相关基因并影响炎症与癌症等疾病？", "confidence": 0.82}
+{"pmid": "22353711", "topics": ["M11"], "question": "鼠尾草酸经H1螺旋靶向降解致癌β-catenin抑制结直肠癌Wnt信号。", "confidence": 0.95}
+{"pmid": "22464014", "topics": ["M02", "M12", "M13"], "question": "雷公藤甲素是否通过上调p21诱导G1期阻滞抑制结直肠癌细胞增殖？", "confidence": 0.95}
+{"pmid": "22397993", "topics": ["I06"], "question": "大蒜硫化物对结肠癌Colo 205细胞多药耐药基因表达的影响", "confidence": 0.78}
+{"pmid": "22465196", "topics": ["P04", "M01", "M02"], "question": "反式白藜芦醇能否通过抑制增殖和诱导凋亡预防结直肠癌？", "confidence": 0.9}
+{"pmid": "22101170", "topics": ["M02", "M03", "M13"], "question": "EGCG是否经抑制ERK1/2和NF-κB通路抑制结肠癌SW620细胞增殖与迁移？", "confidence": 0.85}
+{"pmid": "22592697", "topics": ["E01", "S02"], "question": "评价中药联合化疗治疗晚期结直肠癌的疗效、生存与生活质量。", "confidence": 0.9}
+{"pmid": "22940401", "topics": ["P04", "Q04", "Q03"], "question": "多酚纳米制剂对结直肠癌的化学预防与靶向递送", "confidence": 0.9}
+{"pmid": "23142625", "topics": ["W01", "O01"], "question": "电针能否缩短结直肠癌腹腔镜术后肠麻痹持续时间及住院时间？", "confidence": 0.98}
+{"pmid": "22992310", "topics": ["M18", "M02", "M16"], "question": "miR-34在结肠癌中因启动子高甲基化缺失，CDF可重新表达并抑制生长", "confidence": 0.9}
+{"pmid": "23194772", "topics": ["X01"], "question": "墨西哥药用植物粗提物的抗菌与细胞毒活性筛选", "confidence": 0.9}
+{"pmid": "22832932", "topics": ["T02", "M03", "M02"], "question": "熊果酸是否抑制结直肠癌生长转移并增敏卡培他滨？", "confidence": 0.9}
+{"pmid": "23195945", "topics": ["M02", "I07", "T02"], "question": "槲皮素与5-FU联用是否协同抑制结直肠癌细胞增殖？", "confidence": 0.9}
+{"pmid": "23222270", "topics": ["M02", "M19"], "question": "瑞香狼毒双黄酮体外抑制多种实体瘤增殖并诱导周期阻滞、凋亡和DNA损伤。", "confidence": 0.9}
+{"pmid": "23219897", "topics": ["M13", "P05"], "question": "GKB是否通过ERK/PKC差异激活调控Nrf2并诱导结肠癌II相解毒酶？", "confidence": 0.9}
+{"pmid": "23268334", "topics": ["M01", "M19"], "question": "葡萄籽提取物如何通过死亡受体和线粒体通路诱导结直肠癌细胞凋亡？", "confidence": 0.9}
+{"pmid": "23348740", "topics": ["M01"], "question": "EGCG经67LR-cGMP-PKCδ/ASM通路诱导结直肠癌选择性凋亡", "confidence": 0.9}
+{"pmid": "23453831", "topics": ["M02", "M19", "Q01"], "question": "龙胆根提取物抗氧化、抗增殖及诱导胰腺癌凋亡与成分分析", "confidence": 0.75}
+{"pmid": "23357361", "topics": ["M02", "T13"], "question": "β-asarone是否通过诱导细胞衰老（lamin B1）抑制结直肠癌？", "confidence": 0.72}
+{"pmid": "23535188", "topics": ["M01", "M02", "M14"], "question": "STW 5对结肠腺癌HT29细胞的抗增殖、促凋亡及抗炎机制", "confidence": 0.9}
+{"pmid": "23507522", "topics": ["I06", "M01", "M19"], "question": "四种天然二苯甲酮对敏感及耐药癌细胞的细胞毒性与凋亡、ROS机制", "confidence": 0.75}
+{"pmid": "23557932", "topics": ["I07", "I06", "T02"], "question": "迷迭香提取物能否增强5-FU对敏感及耐药结肠癌细胞的抗肿瘤作用并逆转耐药？", "confidence": 0.9}
+{"pmid": "23643093", "topics": ["M01"], "question": "特定苯并菲啶生物碱和2-芳基苯并呋喃新木脂素是否诱导HCT116结肠癌细胞凋亡？", "confidence": 0.95}
+{"pmid": "23746754", "topics": ["M01", "M02", "Q01"], "question": "Oplopanax horridus中falcarindiol通过诱导凋亡和细胞周期阻滞抑制结直肠癌", "confidence": 0.9}
+{"pmid": "23746953", "topics": ["S05", "I03", "M14"], "question": "小白菊内酯能否减轻CT26结直肠癌恶病质和肿瘤负荷？", "confidence": 0.9}
+{"pmid": "23445752", "topics": ["M01", "M06", "M12"], "question": "水飞蓟宾经PI3K/AKT/mTOR和MAPK调控结直肠癌凋亡与自噬的机制？", "confidence": 0.92}
+{"pmid": "23758884", "topics": ["M04", "M14", "M02"], "question": "雷公藤甲素与尿激酶氨基末端片段联合是否协同抗肿瘤及其机制？", "confidence": 0.86}
+{"pmid": "23907464", "topics": ["M06", "M01", "M19"], "question": "人参代谢物化合物K是否通过ROS生成和JNK激活诱导结肠癌细胞自噬与凋亡？", "confidence": 0.95}
+{"pmid": "23882425", "topics": ["X01"], "question": "术前肠道支架减压联合腹腔镜治疗左半结直肠癌梗阻的安全性与疗效", "confidence": 0.9}
+{"pmid": "23824743", "topics": ["P01", "M11", "I03"], "question": "异鼠李素经抑制Src/β-catenin和抗炎化学预防结直肠癌", "confidence": 0.86}
+{"pmid": "23932293", "topics": ["B04", "Q04"], "question": "齐墩果酸偶联纳米颗粒用于结肠癌PET/MRI双模态成像", "confidence": 0.9}
+{"pmid": "23928695", "topics": ["M19", "M02", "M18"], "question": "bDMC通过抑制TOP2A活性与NF-Y转录诱导癌细胞DNA损伤和凋亡", "confidence": 0.82}
+{"pmid": "23999162", "topics": ["I06"], "question": "评估digitonin与酚/萜/生物碱组合抑制P-gp并逆转肿瘤多药耐药", "confidence": 0.95}
+{"pmid": "23987352", "topics": ["Q04"], "question": "果胶包覆壳聚糖微凝胶封装5-FU并控制释放的制剂研究", "confidence": 0.92}
+{"pmid": "24504162", "topics": ["Q09", "M01", "M02"], "question": "金雀异黄素如何影响顺铂对乳腺癌和结肠癌细胞的抗肿瘤活性？", "confidence": 0.92}
+{"pmid": "24464048", "topics": ["M09", "M20", "M01"], "question": "OSU-CG5通过能量限制诱导内质网应激和凋亡抑制结直肠癌", "confidence": 0.92}
+{"pmid": "24507270", "topics": ["Q05", "Q01", "P04"], "question": "优化苹果渣果胶多糖热压缩水提取并表征其性质及抗结肠癌细胞活性", "confidence": 0.8}
+{"pmid": "24581747", "topics": ["M19"], "question": "hirsutanone是否通过ROS和拓扑异构酶II介导DNA损伤杀伤结肠癌细胞？", "confidence": 0.92}
+{"pmid": "24643130", "topics": ["M01", "M02"], "question": "辣椒素是否通过稳定激活p53诱导结肠癌细胞周期阻滞和凋亡？", "confidence": 0.95}
+{"pmid": "24626093", "topics": ["M10", "M06", "M01"], "question": "姜黄素促DCLK1阳性结肠癌干细胞自噬存活，沉默DCLK1可消除该效应。", "confidence": 0.9}
+{"pmid": "24763055", "topics": ["M02", "M19"], "question": "葫芦素E是否通过ROS/GADD45γ诱导结直肠癌细胞G2/M周期阻滞并抑制增殖？", "confidence": 0.95}
+{"pmid": "24731404", "topics": ["E06"], "question": "中国、印度和俄罗斯有效癌症控制面临的主要挑战", "confidence": 0.6}
+{"pmid": "24854570", "topics": ["M01", "M18", "M13"], "question": "蜂胶肉桂酸衍生物是否经凋亡通路及miRNA调控抑制结肠癌细胞？", "confidence": 0.95}
+{"pmid": "24901054", "topics": ["P01", "I03", "M14"], "question": "汉黄芩素是否通过调控NF-κB/Nrf2抑制炎症相关结直肠癌发生？", "confidence": 0.95}
+{"pmid": "25037331", "topics": ["M03", "I01", "I03"], "question": "柑橘果皮果胶多糖经激活巨噬细胞和NK细胞抑制结肠癌肺转移", "confidence": 0.92}
+{"pmid": "24220240", "topics": ["P02", "M02", "I03"], "question": "6CEPN抑制COX-1能否预防结直肠癌并抑制肿瘤生长？", "confidence": 0.78}
+{"pmid": "25172788", "topics": ["I06", "I07"], "question": "丹参酮类是否通过抑制P-gp逆转结肠癌多药耐药并增敏化疗？", "confidence": 0.95}
+{"pmid": "2504484", "topics": ["I09", "A11"], "question": "DAS是否经鸟氨酸脱羧酶/多胺通路防护小鼠结肠辐射损伤？", "confidence": 0.86}
+{"pmid": "25439878", "topics": ["M02", "Q05"], "question": "合成表征改性果胶并评估其对Caco-2结肠癌细胞的生长抑制作用", "confidence": 0.78}
+{"pmid": "25765831", "topics": ["M01", "M02", "M19"], "question": "柠檬香蜂草提取物是否通过ROS诱导结肠癌细胞凋亡并抑制增殖？", "confidence": 0.95}
+{"pmid": "25846868", "topics": ["M02", "M03", "I03"], "question": "水飞蓟宾恢复维生素D抵抗结肠癌细胞对1,25D的抗增殖和抗迁移反应", "confidence": 0.85}
+{"pmid": "2548717", "topics": ["M02", "Q01"], "question": "Dercitin 抑制肿瘤细胞增殖并嵌入核酸", "confidence": 0.7}
+{"pmid": "25886453", "topics": ["M12", "I08"], "question": "苦豆碱通过caspase-8/cFLIP和caspase-9/p-PTEN/p-AKT双凋亡通路抗多发性骨髓瘤。", "confidence": 0.82}
+{"pmid": "25965143", "topics": ["M19", "M02", "M01"], "question": "芹菜素经氧化应激诱导结直肠癌细胞衰老、抑制增殖并促凋亡", "confidence": 0.9}
+{"pmid": "25979230", "topics": ["M10", "T01", "I07"], "question": "姜黄素抑制结直肠癌肝转移肿瘤干细胞并与FOLFOX联用安全耐受", "confidence": 0.9}
+{"pmid": "25981919", "topics": ["M06", "I06"], "question": "丹参酮是否通过自噬性细胞死亡和p53非依赖性细胞毒作用抑制凋亡耐药结肠癌细胞？", "confidence": 0.95}
+{"pmid": "26021766", "topics": ["M09", "T02", "I07"], "question": "抑制单羧酸转运蛋白能否增强5-FU对结直肠癌细胞的毒性？", "confidence": 0.92}
+{"pmid": "26076595", "topics": ["Q04", "Q03"], "question": "脂多糖纳米载体提高姜黄素口服生物利用度及抗结直肠癌疗效", "confidence": 0.95}
+{"pmid": "26137537", "topics": ["M01", "M02", "T13"], "question": "口服青蒿琥酯对结直肠癌的凋亡、抗增殖作用及耐受性", "confidence": 0.95}
+{"pmid": "26223300", "topics": ["P04", "M06", "M12"], "question": "白藜芦醇低剂量经AMPK/mTOR调控自噬衰老预防结直肠腺瘤", "confidence": 0.9}
+{"pmid": "26140363", "topics": ["Q04", "M02", "T13"], "question": "姜黄素PLGA纳米胶囊能否改善递送并抑制结肠癌生长？", "confidence": 0.9}
+{"pmid": "26238175", "topics": ["Q03"], "question": "黄酮醇类似物如何差异激活PXR并影响肠道药物代谢酶表达？", "confidence": 0.65}
+{"pmid": "26245151", "topics": ["Q04", "B04", "Q03"], "question": "配位聚合物纳米点用于肾清除型肿瘤成像与光热治疗", "confidence": 0.85}
+{"pmid": "26547530", "topics": ["M01", "M06", "M19"], "question": "二氢丹参酮I经caspase依赖通路诱导结肠癌凋亡与自噬", "confidence": 0.95}
+{"pmid": "26321744", "topics": ["I06", "M19"], "question": "天然生物碱对多重耐药癌细胞的细胞毒性及ROS介导凋亡机制", "confidence": 0.9}
+{"pmid": "26542539", "topics": ["M19", "Q09"], "question": "甲基丁香酚及其氧化代谢物是否通过DNA损伤和拓扑异构酶I相互作用产生遗传毒性？", "confidence": 0.9}
+{"pmid": "26572430", "topics": ["M01", "P04"], "question": "改性甜菜果胶经中性糖侧链诱导结肠癌细胞凋亡", "confidence": 0.9}
+{"pmid": "26547532", "topics": ["I06"], "question": "三种天然黄酮类化合物对多重耐药癌细胞的细胞毒性与凋亡机制", "confidence": 0.9}
+{"pmid": "26579381", "topics": ["P04", "E06"], "question": "营养保健品/膳食成分能否降低结肠癌风险并延缓进展？", "confidence": 0.82}
+{"pmid": "26626193", "topics": ["M03"], "question": "苦白屈菜提取物体内外抗肿瘤活性及抑制转移作用", "confidence": 0.9}
+{"pmid": "26776960", "topics": ["M01", "M02"], "question": "白芷提取物是否通过诱导凋亡和细胞周期阻滞抑制结肠癌细胞？", "confidence": 0.9}
+{"pmid": "26850372", "topics": ["M14", "M02"], "question": "姜黄素类似物抑制NF-κB核转位，诱导结直肠癌G0/G1阻滞并下调TS", "confidence": 0.95}
+{"pmid": "26785145", "topics": ["Q04", "M01"], "question": "HA-EGCG纳米凝胶靶向递送颗粒酶B诱导结肠癌细胞凋亡", "confidence": 0.86}
+{"pmid": "26856715", "topics": ["M19", "P04"], "question": "ICZ通过激活AhR保护结肠细胞免受氧化DNA损伤", "confidence": 0.9}
+{"pmid": "26926171", "topics": ["M02"], "question": "桑根皮提取物通过GSK3β介导cyclin D1降解抑制结直肠癌增殖。", "confidence": 0.92}
+{"pmid": "27002410", "topics": ["M04", "M01", "M03"], "question": "Conferone对HT-29结直肠癌细胞的抗血管生成、凋亡与抗迁移作用", "confidence": 0.9}
+{"pmid": "27064015", "topics": ["M01", "M02", "M19"], "question": "白茅地上部分乙酸乙酯提取物是否通过诱导凋亡、G2/M阻滞和ROS发挥抗结直肠癌作用？", "confidence": 0.95}
+{"pmid": "27025153", "topics": ["Q01", "Q05"], "question": "候选precolibactin的汇聚合成及precolibactin A结构修订", "confidence": 0.7}
+{"pmid": "27180984", "topics": ["M17", "M12", "I03"], "question": "基于网络药理学识别荷叶碱抗肿瘤活性及其PI3K-AKT与IL-1机制", "confidence": 0.95}
+{"pmid": "2713823", "topics": ["X01"], "question": "评估直肠上皮增殖测量的可重复性及肠道准备影响。", "confidence": 0.82}
+{"pmid": "27194951", "topics": ["P04", "M01", "M05"], "question": "低分子柑橘果胶是否通过促凋亡和抑制EMT预防胃肠癌？", "confidence": 0.85}
+{"pmid": "27241019", "topics": ["T06", "Q03"], "question": "姜黄提取物联合贝伐珠单抗是否增强结肠癌小鼠抗肿瘤疗效并改善姜黄素生物利用度？", "confidence": 0.92}
+{"pmid": "27288921", "topics": ["I06", "M01", "M19"], "question": "天然酚类化合物对多重耐药癌细胞的细胞毒性及凋亡与ROS机制", "confidence": 0.95}
+{"pmid": "27262172", "topics": ["M19", "M01"], "question": "黄芩素选择性杀伤DNA错配修复缺陷肿瘤并诱导DNA损伤与凋亡", "confidence": 0.9}
+{"pmid": "27318094", "topics": ["P01", "I03", "Q04"], "question": "姜来源纳米颗粒口服靶向结肠，减轻结肠炎并预防结肠炎相关癌。", "confidence": 0.9}
+{"pmid": "27431370", "topics": ["P04"], "question": "膳食生物活性分子预防结直肠癌的分子机制与化学预防策略", "confidence": 0.92}
+{"pmid": "27472952", "topics": ["T03", "I07", "M01"], "question": "熊果酸是否通过诱导凋亡和调控信号通路增强奥沙利铂抗结直肠癌疗效？", "confidence": 0.95}
+{"pmid": "27488894", "topics": ["Q14", "P04", "P02"], "question": "白藜芦醇对结直肠腺瘤的化学预防是否存在非线性剂量效应？", "confidence": 0.9}
+{"pmid": "27488895", "topics": ["P02", "P04", "Q14"], "question": "白藜芦醇剂量与饮食对肠道腺瘤化学预防的交互效应", "confidence": 0.88}
+{"pmid": "26676750", "topics": ["P07", "T13", "M02"], "question": "Herbacetin 作为 ODC 变构抑制剂抗结肠癌并预防息肉", "confidence": 0.78}
+{"pmid": "27713084", "topics": ["M02", "M01", "I06"], "question": "假土荆皮酸B是否通过诱导有丝分裂阻滞和凋亡克服结直肠癌5-FU耐药？", "confidence": 0.95}
+{"pmid": "27512955", "topics": ["M01", "M06", "I08"], "question": "人参皂苷CK通过自噬依赖与非依赖DR5上调增敏结肠癌TRAIL凋亡", "confidence": 0.92}
+{"pmid": "27823633", "topics": ["M03", "M01", "M05"], "question": "槲皮素是否通过诱导凋亡、抑制EMT和侵袭迁移抑制结直肠肺转移？", "confidence": 0.95}
+{"pmid": "27840412", "topics": ["M01", "M06", "M19"], "question": "OC与GUTK协同诱导HCT116结直肠癌细胞凋亡并涉及ROS和自噬。", "confidence": 0.9}
+{"pmid": "27867186", "topics": ["I07", "Q09", "Q03"], "question": "参麦注射液通过改善阿霉素/紫杉醇亚细胞分布增强结直肠癌化疗敏感性", "confidence": 0.92}
+{"pmid": "28160848", "topics": ["M02", "Q01", "P04"], "question": "传统卡瓦制剂是否抑制人结肠癌细胞生长及其成分？", "confidence": 0.75}
+{"pmid": "28160857", "topics": ["I03", "M19"], "question": "Eulophia macrobulbon根提取物是否具抗炎、抗氧化及癌细胞毒作用？", "confidence": 0.88}
+{"pmid": "28189238", "topics": ["Q04"], "question": "制备黄芪多糖-两亲性壳聚糖纳米复合物以提高小肠吸收。", "confidence": 0.95}
+{"pmid": "28230866", "topics": ["M09", "M06"], "question": "冬凌草甲素是否通过抑制葡萄糖代谢诱导结直肠癌细胞自噬？", "confidence": 0.95}
+{"pmid": "28241877", "topics": ["M21", "M10", "T02"], "question": "Ovatodiolide经YAP通路抑制结肠肿瘤发生并阻止M2巨噬细胞极化", "confidence": 0.9}
+{"pmid": "28249594", "topics": ["Q04", "Q03"], "question": "维生素B12修饰壳聚糖纳米载体增强灯盏花乙素口服递送及疗效", "confidence": 0.92}
+{"pmid": "28288941", "topics": ["Q03"], "question": "迷迭香成分是否激活PXR并调控药物代谢与转运基因？", "confidence": 0.72}
+{"pmid": "28433181", "topics": ["M01", "M05", "M12"], "question": "半边莲多糖SPS2p是否经PI3K/AKT通路抑制HT29增殖和EMT并促凋亡？", "confidence": 0.95}
+{"pmid": "27831561", "topics": ["P04", "M10", "M01"], "question": "n-3 PUFA联合姜黄素经p53凋亡清除DNA损伤Lgr5+干细胞以预防结肠癌", "confidence": 0.86}
+{"pmid": "28479604", "topics": ["I06", "Q04", "M01"], "question": "双氢青蒿素与阿霉素甘露糖化脂质体共递送逆转结肠癌多药耐药的研究", "confidence": 0.95}
+{"pmid": "28314481", "topics": ["I06", "M13", "M19"], "question": "这些化合物是否通过氧化应激-MAPK上调P-gp诱导结直肠癌多药耐药？", "confidence": 0.7}
+{"pmid": "2849504", "topics": ["P04", "I05"], "question": "车前子纤维及其短链有机酸对高危人群结肠上皮细胞有何保护作用？", "confidence": 0.9}
+{"pmid": "2865614", "topics": ["X01"], "question": "比较鬼臼树脂与手术切除对肛周尖锐湿疣的清除及复发", "confidence": 0.95}
+{"pmid": "28602978", "topics": ["M04", "M11", "M21"], "question": "丹参酮IIA靶向TGF-β1/HIF-1α抑制β-catenin/VEGF介导的结直肠癌血管生成", "confidence": 0.95}
+{"pmid": "28899495", "topics": ["M11", "M02"], "question": "研究TDB提取物及其成分通过抑制Wnt/β-catenin通路抗结肠癌细胞增殖。", "confidence": 0.95}
+{"pmid": "28776016", "topics": ["M17", "M09", "I07"], "question": "青蒿素多靶点抗结直肠癌及联合ALA增敏机制", "confidence": 0.86}
+{"pmid": "28821097", "topics": ["Q04"], "question": "硫醇化果胶-阿霉素偶联物的合成、表征及体外抗结肠癌靶向递送潜力", "confidence": 0.92}
+{"pmid": "28949546", "topics": ["I04", "M19"], "question": "肠道菌群代谢物colibactin如何损伤DNA并促进结直肠癌？", "confidence": 0.72}
+{"pmid": "29119969", "topics": ["Q04", "Q03", "Q14"], "question": "FAPα靶向BF211前药能否在肿瘤中选择性水解并提高安全性？", "confidence": 0.86}
+{"pmid": "28981110", "topics": ["M06", "M01", "M12"], "question": "白桦脂酸经AKT-mTOR诱导自噬并影响p53介导的结直肠癌凋亡", "confidence": 0.92}
+{"pmid": "29273065", "topics": ["M06", "I07", "T02"], "question": "姜黄素是否通过抑制AMPK/ULK1自噬和AKT活性增敏5-FU抗结肠癌？", "confidence": 0.95}
+{"pmid": "29440765", "topics": ["M13", "M02", "M19"], "question": "黄芩苷通过上调DEPP激活Ras/Raf/MEK/ERK诱导结肠癌细胞衰老并抑制增殖。", "confidence": 0.9}
+{"pmid": "29199082", "topics": ["M18", "M11", "P01"], "question": "DACT2表观遗传恢复能否经Wnt/β-catenin抑制结直肠癌发生发展？", "confidence": 0.9}
+{"pmid": "29274436", "topics": ["Q04", "Q03", "T13"], "question": "芽孢口服载体递送姜黄素靶向治疗结肠癌并提高生物利用度", "confidence": 0.92}
+{"pmid": "29458395", "topics": ["T02", "I07", "I06"], "question": "黄芩葛根汤通过抑制TS增强5-FU对结直肠癌的抗肿瘤活性", "confidence": 0.92}
+{"pmid": "29496163", "topics": ["M01", "I07", "M03"], "question": "地衣内生真菌EL002332提取物诱导凋亡、抑制迁移并与多西他赛协同抗胃癌。", "confidence": 0.75}
+{"pmid": "29525163", "topics": ["Q04"], "question": "基于木聚糖-姜黄素pH响应前药纳米粒递送姜黄素治疗结肠癌", "confidence": 0.92}
+{"pmid": "29744415", "topics": ["M01", "Q04"], "question": "纳米共递送姜黄素、槲皮素和阿司匹林是否协同诱导结肠癌细胞凋亡？", "confidence": 0.95}
+{"pmid": "29802852", "topics": ["P07", "T13"], "question": "姜黄素能否减少家族性腺瘤性息肉病患者肠腺瘤数量或大小且安全？", "confidence": 0.92}
+{"pmid": "29723613", "topics": ["Q04", "M01", "Q03"], "question": "构建CD44靶向HA-Zein纳米凝胶递送姜黄素治疗结直肠癌", "confidence": 0.88}
+{"pmid": "3004703", "topics": ["P04"], "question": "高纤维饮食对DMH大鼠结肠pH、细胞增殖及癌发生的影响", "confidence": 0.9}
+{"pmid": "29921883", "topics": ["M01"], "question": "AA005通过下调Mcl-1诱导AIF依赖的结肠癌细胞死亡并抑制体内肿瘤生长。", "confidence": 0.9}
+{"pmid": "30097113", "topics": ["M03", "M05", "I01"], "question": "姜黄提取物是否通过调控EMT和免疫微环境抑制结直肠癌转移？", "confidence": 0.95}
+{"pmid": "30098400", "topics": ["M11", "M02"], "question": "非洲植物Syzygium guineense单宁通过直接失稳Wnt蛋白抑制Wnt依赖性肿瘤增殖。", "confidence": 0.9}
+{"pmid": "29807115", "topics": ["M18", "M02"], "question": "姜黄素共价修饰SIRT1 Cys67促其降解抑制结肠癌。", "confidence": 0.65}
+{"pmid": "3019527", "topics": ["P04", "P05", "P08"], "question": "不同膳食纤维如何影响DMH大鼠结肠癌发生中的粪便菌群酶？", "confidence": 0.9}
+{"pmid": "30142410", "topics": ["Q04", "I03", "P01"], "question": "开发靶向结肠的姜黄素聚合物复合物，经TLR-4抗炎预防IBD及CAC。", "confidence": 0.85}
+{"pmid": "30195869", "topics": ["I06", "M07", "M19"], "question": "五种植物化学物对多重耐药癌细胞的细胞毒性及epunctanone诱导凋亡与铁死亡机制", "confidence": 0.9}
+{"pmid": "30195873", "topics": ["M01", "M12", "M19"], "question": "黄连碱是否通过PI3K/Akt与线粒体凋亡通路诱导结直肠癌细胞凋亡？", "confidence": 0.95}
+{"pmid": "30466620", "topics": ["M01", "M02"], "question": "苦参碱是否通过调控Bcl-2/Bax/caspase-3诱导结直肠癌细胞凋亡并抑制增殖？", "confidence": 0.95}
+{"pmid": "30466981", "topics": ["I06", "I07"], "question": "EGCG、鞣酸和姜黄素通过抑制P-gp逆转肿瘤多药耐药并增敏阿霉素。", "confidence": 0.95}
+{"pmid": "30595946", "topics": ["M01", "M02"], "question": "罗莎犬蔷薇提取物是否通过抑制端粒酶表达诱导结肠癌细胞凋亡和S期阻滞？", "confidence": 0.9}
+{"pmid": "30476540", "topics": ["P04", "M17", "M18"], "question": "膳食植物化学物通过多靶点信号通路和表观遗传预防治疗结直肠癌", "confidence": 0.86}
+{"pmid": "30668333", "topics": ["M05", "M16", "M03"], "question": "人参皂苷Rb2是否通过抑制TGF-β/Smad通路抑制结直肠癌EMT？", "confidence": 0.95}
+{"pmid": "30668330", "topics": ["M03", "M05", "M11"], "question": "Physciosporin如何抑制结直肠癌细胞侵袭迁移、EMT及β-catenin通路？", "confidence": 0.85}
+{"pmid": "30668439", "topics": ["I06", "I07", "M01"], "question": "白藜芦醇抑制ABC转运体与代谢酶，逆转结直肠癌多药耐药并增敏阿霉素。", "confidence": 0.92}
+{"pmid": "30700914", "topics": ["M19", "P04", "I01"], "question": "IL-22经DNA损伤反应保护肠干细胞免受膳食基因毒性应激并防癌。", "confidence": 0.82}
+{"pmid": "30745832", "topics": ["I09", "M10", "M01"], "question": "虎杖苷是否通过诱导结直肠癌干细胞凋亡增强放疗敏感性？", "confidence": 0.95}
+{"pmid": "30741437", "topics": ["Q03", "Q04", "Q14"], "question": "白藜芦醇临床证据、药代动力学、生物利用度及新制剂研究", "confidence": 0.9}
+{"pmid": "30797985", "topics": ["M02", "M01", "M03"], "question": "苍耳子黄酮类成分是否通过诱导有丝分裂阻滞和凋亡抑制结肠癌生长与转移？", "confidence": 0.95}
+{"pmid": "30959159", "topics": ["I03", "I04", "P01"], "question": "皂苷如何通过抗炎、修复肠屏障和调节菌群防治肠道炎症相关结肠癌？", "confidence": 0.9}
+{"pmid": "30468567", "topics": ["Q04", "M02", "M01"], "question": "载姜黄素/5-FU丝素纳米纤维支架通过S期阻滞和凋亡抑制结直肠癌", "confidence": 0.9}
+{"pmid": "31100679", "topics": ["P01", "I03", "M18"], "question": "Ilex rotunda水提物经抗炎及miR-31-5p/YAP抑制预防结肠炎相关癌。", "confidence": 0.95}
+{"pmid": "30981815", "topics": ["Q04", "M03", "M02"], "question": "姜黄素超载纳米制剂的理化表征及3D肿瘤模型中抗肿瘤与抗转移作用", "confidence": 0.9}
+{"pmid": "31028247", "topics": ["M02", "M03"], "question": "白藜芦醇诱导Rbfox2从应激颗粒解离，抑制结直肠癌增殖与转移。", "confidence": 0.86}
+{"pmid": "31138779", "topics": ["I08", "I04", "I01"], "question": "GQD联合PD-1阻断通过重塑肠道菌群和肿瘤微环境增强MSS结直肠癌疗效", "confidence": 0.95}
+{"pmid": "31186406", "topics": ["M06", "M01", "M13"], "question": "灵芝多糖通过MAPK/ERK阻断自噬流诱导结直肠癌细胞凋亡", "confidence": 0.96}
+{"pmid": "31182925", "topics": ["M01", "M12", "M11"], "question": "钌-黄芩素复合物是否通过p53凋亡及AKT/mTOR、Wnt/β-catenin通路抗结肠癌？", "confidence": 0.9}
+{"pmid": "31341256", "topics": ["S05", "D01", "T13"], "question": "建立脾虚证癌性恶病质小鼠模型并评价白术内酯I疗效", "confidence": 0.92}
+{"pmid": "31283981", "topics": ["M01", "M12", "M14"], "question": "氧化苦参碱通过哪些分子机制发挥抗肿瘤作用？", "confidence": 0.9}
+{"pmid": "31122284", "topics": ["M02", "T13"], "question": "雷公藤甲素抑制Pol III转录并抑制结直肠癌增殖和肿瘤生长", "confidence": 0.78}
+{"pmid": "31391454", "topics": ["M01", "M19"], "question": "燕麦蒽酰胺A靶向DDX3经ROS诱导结直肠癌细胞凋亡", "confidence": 0.92}
+{"pmid": "31412953", "topics": ["M06", "I07", "M19"], "question": "TBM是否通过ROS介导的自噬溶酶体蓄积障碍增强结直肠癌化疗敏感性？", "confidence": 0.95}
+{"pmid": "31360110", "topics": ["M01", "T03", "M19"], "question": "阿兰内酯通过ROS和JNK/p38 MAPK增强奥沙利铂诱导结肠癌凋亡", "confidence": 0.9}
+{"pmid": "31664821", "topics": ["Q04", "I01", "I08"], "question": "纳米共递送槲皮素与土木香内酯通过协同免疫原性细胞死亡增强MSS结直肠癌抗肿瘤免疫。", "confidence": 0.9}
+{"pmid": "31888848", "topics": ["Q04", "M02"], "question": "研究氧白藜芦醇环糊精纳米海绵复合物及其抗结肠癌细胞增殖活性", "confidence": 0.9}
+{"pmid": "31499195", "topics": ["P07", "I04", "I05"], "question": "灵芝多糖与绞股蓝皂苷经调节肠道菌群和微环境预防ApcMin/+小鼠结直肠癌。", "confidence": 0.88}
+{"pmid": "31560944", "topics": ["I04", "P07", "M04"], "question": "新橙皮苷是否通过改变肠道菌群预防结直肠肿瘤发生？", "confidence": 0.92}
+{"pmid": "32113874", "topics": ["I02", "M02", "M15"], "question": "人参二醇是否通过HIF-1α和STAT3抑制结肠癌PD-L1表达及肿瘤增殖？", "confidence": 0.9}
+{"pmid": "32135457", "topics": ["M12", "M09", "M10"], "question": "ATL-1是否经AKT/mTOR调控糖代谢与干性抑制结直肠癌增殖？", "confidence": 0.95}
+{"pmid": "32145506", "topics": ["Q04", "M21", "M03"], "question": "Ru@CeO2纳米酶载药系统通过供氧增强化疗光热协同并抑制结直肠癌转移复发。", "confidence": 0.92}
+{"pmid": "32088363", "topics": ["M17", "I04", "M06"], "question": "姜黄素在结直肠癌中的多靶点机制、预防及辅助治疗证据如何？", "confidence": 0.75}
+{"pmid": "32206110", "topics": ["Q04", "M18"], "question": "开发共载miR-31抑制剂和姜黄素的黏膜黏附-穿透纳米微球靶向递送系统治疗结直肠癌", "confidence": 0.9}
+{"pmid": "32241434", "topics": ["M01", "M06", "M12"], "question": "冬虫夏草多糖经mTOR通路诱导凋亡并阻断自噬流抑制结肠癌。", "confidence": 0.95}
+{"pmid": "32308771", "topics": ["M07", "M05", "T07"], "question": "β-榄香烯联合西妥昔单抗通过诱导铁死亡和抑制EMT增敏KRAS突变结直肠癌", "confidence": 0.95}
+{"pmid": "32388040", "topics": ["I06", "M06", "M19"], "question": "DHCF2对敏感及耐药癌细胞的细胞毒性及凋亡、自噬和ROS机制", "confidence": 0.86}
+{"pmid": "32483416", "topics": ["P01", "M19", "M18"], "question": "恢复炎症结肠组织Dicer表达能否减轻结肠炎并预防相关肿瘤？", "confidence": 0.9}
+{"pmid": "32521487", "topics": ["Q01", "Q03"], "question": "整合肠道吸收与网络药理学筛选吴济白凤丸生物可利用质量标志物", "confidence": 0.95}
+{"pmid": "32502642", "topics": ["I05", "I04", "P02"], "question": "适应原花蕾通过增加产短链脂肪酸菌、强化肠屏障和免疫反应预防肠息肉。", "confidence": 0.85}
+{"pmid": "32535482", "topics": ["M11"], "question": "植物化学物靶向经典Wnt信号通路治疗癌症等疾病", "confidence": 0.95}
+{"pmid": "32564826", "topics": ["Q04"], "question": "构建壳聚糖/羧甲基纤维素稳定的PLGA颗粒递送姜黄素并评价结直肠癌细胞毒性。", "confidence": 0.9}
+{"pmid": "32663105", "topics": ["P01", "I04", "I05"], "question": "合生元FCT对结肠炎相关结直肠癌的化学预防作用及菌群与肠屏障机制", "confidence": 0.9}
+{"pmid": "32028184", "topics": ["M03", "M05", "M13"], "question": "Gomisin A 是否通过抑制 ERK/JNK 与 EMT 抑制黑色素瘤增殖和转移？", "confidence": 0.85}
+{"pmid": "32677955", "topics": ["I04", "I01"], "question": "YYFZBJS是否通过重塑肠道菌群、抑制Treg生成改善结直肠癌进展？", "confidence": 0.9}
+{"pmid": "32665357", "topics": ["M11", "P01"], "question": "FL3通过PHB1依赖激活Axin1抑制Wnt/β-catenin对抗肠肿瘤", "confidence": 0.9}
+{"pmid": "32829783", "topics": ["Q04", "P04"], "question": "阿魏酸接枝低聚果糖自组装微粒用于结肠靶向递送及体外抗癌抗氧化研究", "confidence": 0.9}
+{"pmid": "32758647", "topics": ["E06"], "question": "青蒿的传统应用与现代药理研究综述", "confidence": 0.7}
+{"pmid": "32829852", "topics": ["Q04", "M01", "Q03"], "question": "构建纳米胶束递送白藜芦醇以增强抗结直肠癌及药代性能", "confidence": 0.9}
+{"pmid": "32829861", "topics": ["I03", "M14", "M02"], "question": "改性柑橘果胶结构及其抗炎、抑制Caco-2增殖活性", "confidence": 0.9}
+{"pmid": "32835867", "topics": ["M01", "M06", "M19"], "question": "沉默CTSC增强姜黄素经自噬失调和ROS诱导结直肠癌凋亡", "confidence": 0.9}
+{"pmid": "32958873", "topics": ["M16", "M21"], "question": "小檗碱是否通过抑制SHH分泌阻断Hedgehog旁分泌信号抑制结直肠癌生长？", "confidence": 0.9}
+{"pmid": "32942023", "topics": ["Q03", "Q04", "I07"], "question": "姜黄素联合结直肠癌现有疗法及提高生物利用度新制剂研究", "confidence": 0.82}
+{"pmid": "33027716", "topics": ["A03", "I04"], "question": "隐丹参酮是否通过调节粪便菌群相关脂质代谢缓解结肠癌小鼠化疗性结肠炎？", "confidence": 0.92}
+{"pmid": "33088689", "topics": ["M04", "Q03", "T02"], "question": "参麦注射液中Rd靶向肿瘤内皮细胞抗血管生成并增强5-FU疗效", "confidence": 0.95}
+{"pmid": "33049905", "topics": ["Q04", "Q03"], "question": "灵芝提取物与益生菌固化姜黄素自纳米乳递送系统", "confidence": 0.92}
+{"pmid": "33183627", "topics": ["Q04", "M02", "Q03"], "question": "可溶性姜黄素双层固体脂质纳米粒能否靶向结直肠癌并改善口服生物利用度？", "confidence": 0.9}
+{"pmid": "33166734", "topics": ["I07", "I06"], "question": "柚皮苷/柚皮素抗癌及联合治疗增敏与逆转多药耐药机制", "confidence": 0.86}
+{"pmid": "33204325", "topics": ["M04", "I01", "Q04"], "question": "缺氧触发纳米反应器调控促血管生成免疫耐受协同抗结直肠癌免疫", "confidence": 0.9}
+{"pmid": "33412666", "topics": ["P04", "I04"], "question": "香蕉功能成分及采后利用对结肠癌预防和肠道菌群的作用", "confidence": 0.6}
+{"pmid": "33228450", "topics": ["I04", "P07"], "question": "绞股蓝皂苷通过动物双歧杆菌调节肠道菌群预防结直肠癌", "confidence": 0.92}
+{"pmid": "33422062", "topics": ["Q04", "I07", "M01"], "question": "双响应纳米凝胶共递送阿霉素与姜黄素协同诱导HT-29结肠癌细胞凋亡", "confidence": 0.92}
+{"pmid": "33461143", "topics": ["I06", "I07", "M14"], "question": "二氢杨梅素是否通过抑制NF-κB-Nrf2信号逆转结直肠癌MRP2介导的多药耐药并增敏化疗？", "confidence": 0.95}
+{"pmid": "33434712", "topics": ["I01", "Q04", "M02"], "question": "纳米黄芪甲苷联合光动力协同免疫治疗结肠癌", "confidence": 0.92}
+{"pmid": "33626429", "topics": ["M10", "M21", "I03"], "question": "PEITC是否通过抑制结直肠癌干细胞及炎症趋化因子调控肿瘤微环境来预防肿瘤？", "confidence": 0.9}
+{"pmid": "33476976", "topics": ["M17", "M09", "M02"], "question": "基于组学解析紫草素抗结肠癌的代谢重编程与细胞周期阻滞机制", "confidence": 0.88}
+{"pmid": "33667839", "topics": ["M11", "M02", "M01"], "question": "PIP联合CXB是否通过Wnt/β-catenin通路协同抑制结肠癌增殖并诱导凋亡？", "confidence": 0.9}
+{"pmid": "33754054", "topics": ["I02", "I04", "I05"], "question": "果胶经肠道菌群-丁酸轴增强抗PD-1免疫治疗疗效", "confidence": 0.95}
+{"pmid": "33812170", "topics": ["I07", "T02", "M13"], "question": "姜黄素通过下调L1抑制pERK增强5-FU对结直肠癌的化疗敏感性", "confidence": 0.95}
+{"pmid": "33493657", "topics": ["I05", "I04", "I03"], "question": "黄芩苷经肠道菌群、胆汁酸及炎症通路改善肝肠疾病。", "confidence": 0.8}
+{"pmid": "33893396", "topics": ["M05", "M03", "M11"], "question": "雷公藤甲素是否通过抑制β-catenin介导的EMT抑制非小细胞肺癌生长与转移？", "confidence": 0.95}
+{"pmid": "33830945", "topics": ["I02", "I08", "I01"], "question": "白术内酯I通过激活肿瘤抗原呈递增强免疫检查点阻断疗效。", "confidence": 0.95}
+{"pmid": "33867820", "topics": ["M07", "B01"], "question": "铁死亡相关基因预测结直肠癌总生存及没食子酸调控铁死亡", "confidence": 0.92}
+{"pmid": "33927358", "topics": ["S03", "I03", "M14"], "question": "灵芝酸是否缓解5-FU化疗所致癌因性疲乏及其炎症机制？", "confidence": 0.92}
+{"pmid": "33997184", "topics": ["M12", "M01", "M02"], "question": "汉防己甲素是否经BMP9/PTEN/PI3K/AKT通路抑制结肠癌细胞增殖并诱导凋亡？", "confidence": 0.95}
+{"pmid": "34006215", "topics": ["M09", "M02"], "question": "Worenine通过负调控HIF-1α逆转Warburg效应并抑制结肠癌细胞生长", "confidence": 0.95}
+{"pmid": "33995655", "topics": ["P01", "I03", "M02"], "question": "双氢青蒿素多阶段干预结肠炎相关结直肠癌的抗炎与抗肿瘤作用", "confidence": 0.88}
+{"pmid": "34111616", "topics": ["I04", "M14", "I03"], "question": "小柴胡汤是否经肠道菌群调控TLR4/MyD88/NF-κB通路抑制伴抑郁肿瘤生长？", "confidence": 0.92}
+{"pmid": "34127217", "topics": ["X01"], "question": "制备金属三联吡啶-果胶衍生物并评价其抗菌、乳化及细胞毒性。", "confidence": 0.9}
+{"pmid": "34119183", "topics": ["P01", "I04", "I05"], "question": "灵芝多糖调节肠道菌群与屏障抑制结肠炎相关肿瘤发生", "confidence": 0.9}
+{"pmid": "34330600", "topics": ["P01", "I04", "M11"], "question": "比较冬虫夏草与蛹虫草经肠道菌群和Wnt通路抑制结肠炎相关肿瘤", "confidence": 0.95}
+{"pmid": "34253428", "topics": ["I03", "I05", "M14"], "question": "二氢小檗碱是否通过抑制TLR4/NF-κB炎症并保护肠屏障缓解溃疡性结肠炎？", "confidence": 0.92}
+{"pmid": "34345202", "topics": ["M07", "M20", "I07"], "question": "Tagitinin C是否通过PERK-Nrf2-HO-1通路诱导结直肠癌细胞铁死亡并协同增敏？", "confidence": 0.95}
+{"pmid": "34298110", "topics": ["M17", "M01", "M02"], "question": "苦参及其成分在结直肠癌中的多靶点抗肿瘤作用与机制", "confidence": 0.85}
+{"pmid": "34333327", "topics": ["M09", "M02", "M01"], "question": "Physciosporin 抑制乳腺癌能量代谢、增殖并诱导凋亡。", "confidence": 0.9}
+{"pmid": "34380471", "topics": ["Q04", "M18", "M01"], "question": "自组装纳米粒共递送姜黄素与siCCAT1协同诊疗结直肠癌", "confidence": 0.9}
+{"pmid": "34586760", "topics": ["I04", "I03", "I01"], "question": "肿瘤相关细菌在结直肠癌发生发展中的机制及抗菌治疗", "confidence": 0.9}
+{"pmid": "34562873", "topics": ["M01", "T02", "I06"], "question": "芹菜素经调控TS增强5-FU诱导结直肠癌凋亡并改善耐药", "confidence": 0.92}
+{"pmid": "34702456", "topics": ["X01"], "question": "开发温敏壳聚糖/果胶水凝胶用于长期结直肠癌球体培养", "confidence": 0.9}
+{"pmid": "34785413", "topics": ["M11", "M03", "M05"], "question": "地榆通过抑制Wnt/β-catenin通路抑制5-FU敏感及耐药结直肠癌生长与转移", "confidence": 0.92}
+{"pmid": "34789268", "topics": ["Q04", "M01", "M03"], "question": "MCP介导主动靶向磷酸钙纳米粒递送PSVII治疗耐药结肠癌并促凋亡抑转移", "confidence": 0.92}
+{"pmid": "34741022", "topics": ["M09", "M01", "M02"], "question": "双氢青蒿素靶向c-Myc调控代谢重编程并诱导晚期结直肠癌凋亡", "confidence": 0.9}
+{"pmid": "34803513", "topics": ["M07", "B01", "B02"], "question": "铁死亡相关基因预测结直肠癌总生存并可被没食子酸抑制", "confidence": 0.85}
+{"pmid": "34896542", "topics": ["P09", "M17", "I03"], "question": "肥胖相关结直肠癌的分子机制、靶点预测及中药天然产物治疗潜力", "confidence": 0.9}
+{"pmid": "34893238", "topics": ["I04", "I05", "Q04"], "question": "天然植物多糖如何通过调节菌群、修复肠屏障和改善免疫缓解IBD？", "confidence": 0.9}
+{"pmid": "34920370", "topics": ["M07", "I02", "Q04"], "question": "DHA与Pyro-Fe纳米共递送诱导铁死亡并增敏抗PD-L1免疫治疗", "confidence": 0.92}
+{"pmid": "34973729", "topics": ["M01"], "question": "鱼肠细菌荚膜多糖是否通过激活Caspase通路诱导结直肠癌细胞凋亡？", "confidence": 0.9}
+{"pmid": "35026508", "topics": ["M16", "M01", "M02"], "question": "Inoscavin A经Hedgehog通路抑制结肠癌增殖并诱导凋亡", "confidence": 0.95}
+{"pmid": "34980350", "topics": ["Q04", "P04"], "question": "制备阿魏酰化燕麦β-葡聚糖并评价其抗氧化与结肠靶向抗结直肠癌活性", "confidence": 0.86}
+{"pmid": "35026619", "topics": ["M01", "M02", "M19"], "question": "石榴皮多酚经ROS介导凋亡和S期阻滞抗结直肠癌并缓解黏膜炎", "confidence": 0.9}
+{"pmid": "34818040", "topics": ["Q04", "T05", "I09"], "question": "螺旋藻负载姜黄素口服递送系统能否联合放化疗并防护辐射治疗肠道疾病？", "confidence": 0.9}
+{"pmid": "35028187", "topics": ["M03"], "question": "开发荧光报告筛选抑制O-GlcNAc修饰及肿瘤细胞迁移的天然产物", "confidence": 0.7}
+{"pmid": "35032662", "topics": ["P08", "I05", "I01"], "question": "广藿香精油及其衍生物是否通过调节肠道菌群和免疫微环境预防ApcMin/+小鼠肠癌？", "confidence": 0.9}
+{"pmid": "35032663", "topics": ["Q04", "I07"], "question": "构建口服纳米金刚石平台用于原位结肠癌化疗-光热联合治疗", "confidence": 0.9}
+{"pmid": "35104762", "topics": ["I07", "T03", "M19"], "question": "双氢青蒿素是否通过PRDX2-ROS通路增强奥沙利铂抗结直肠癌活性？", "confidence": 0.95}
+{"pmid": "35093671", "topics": ["P01", "M21", "I01"], "question": "YYFZBJS是否通过HIF-1α介导缺氧调控Tregs免疫微环境预防结肠炎相关结直肠癌？", "confidence": 0.9}
+{"pmid": "35158238", "topics": ["I04", "I05", "P01"], "question": "三物黄芩汤经调控肠道菌群保护黏膜屏障并抑制AOM/DSS结直肠癌发生", "confidence": 0.92}
+{"pmid": "35127393", "topics": ["Q04", "I08", "I01"], "question": "环糊精纳米共递送Rg3和槲皮素增强结直肠癌化学免疫治疗", "confidence": 0.9}
+{"pmid": "35127176", "topics": ["M17", "B01", "M03"], "question": "PLA2G16通过抑制Hippo通路促进结直肠癌恶性进展，人参皂苷CK靶向抑制PLA2G16抗肿瘤。", "confidence": 0.82}
+{"pmid": "35260565", "topics": ["M14", "M02"], "question": "Shikonin靶向NEMO/IKKβ抑制NF-κB通路并抑制结直肠癌增殖", "confidence": 0.95}
+{"pmid": "35259610", "topics": ["M06", "M01", "M03"], "question": "黄芩黄酮是否经ATF4/sestrin2抑制自噬、促凋亡并抑制迁移抗结直肠癌？", "confidence": 0.95}
+{"pmid": "35280698", "topics": ["M07", "B02", "B01"], "question": "铁死亡相关基因预测结直肠癌总生存并可被没食子酸抑制", "confidence": 0.6}
+{"pmid": "35381565", "topics": ["M03", "M21", "M14"], "question": "健脾解毒方如何通过调控ITGBL1-rich EVs介导的CAF激活抑制结直肠癌肝转移？", "confidence": 0.95}
+{"pmid": "35378414", "topics": ["P01", "I02", "I01"], "question": "两种羟基黄烷酮通过抑制PD-1/IL-10/TOX预防结肠炎相关结肠癌", "confidence": 0.95}
+{"pmid": "35452923", "topics": ["M17", "M19", "M09"], "question": "定量化学蛋白质组学鉴定Celastrol在HCT116结肠癌细胞中的抗肿瘤靶点及机制", "confidence": 0.9}
+{"pmid": "35523114", "topics": ["M05", "P01", "M16"], "question": "Asperuloside是否通过VDR/Smad3抑制EMT预防结肠炎相关癌？", "confidence": 0.95}
+{"pmid": "35530162", "topics": ["I01", "I08", "Q04"], "question": "天然产物如何通过重塑肿瘤免疫抑制微环境增强癌症免疫治疗？", "confidence": 0.9}
+{"pmid": "35660350", "topics": ["I04", "I05", "P01"], "question": "小檗碱是否通过重塑肠道菌群和短链脂肪酸代谢抑制结肠炎相关结直肠癌发生？", "confidence": 0.95}
+{"pmid": "35567995", "topics": ["M04", "M03", "M02"], "question": "大黄素靶向ACSL4抑制VEGF/VEGFR，抑制结直肠癌增殖侵袭", "confidence": 0.9}
+{"pmid": "35305671", "topics": ["Q10", "M12", "I08"], "question": "青蒿琥酯联合WNT974诱导KRAS降解并抑制PI3K/Akt/mTOR。", "confidence": 0.85}
+{"pmid": "35689903", "topics": ["M10", "M16", "M05"], "question": "改良参苓白术散是否通过抑制TGF-β介导EMT抑制结直肠癌干细胞多能性？", "confidence": 0.95}
+{"pmid": "35691079", "topics": ["M01", "M17", "M02"], "question": "从艾迪注射液筛选复方最优配方，研究其协同抗肝癌/结直肠癌机制。", "confidence": 0.9}
+{"pmid": "35747183", "topics": ["O01", "W01"], "question": "电针ST36对结直肠术后肠功能恢复是否优于常规护理？", "confidence": 0.96}
+{"pmid": "35679795", "topics": ["M16", "I04", "M02"], "question": "小檗碱是否通过下调Hedgehog通路和调节肠道菌群抑制结直肠癌？", "confidence": 0.88}
+{"pmid": "35752079", "topics": ["M06", "M01", "M02"], "question": "雷公藤红素靶向Nur77上调ATG7诱导结直肠癌自噬与凋亡。", "confidence": 0.92}
+{"pmid": "35777331", "topics": ["M06", "I08", "I01"], "question": "自噬抑制能否恢复ICD免疫治疗并增强结肠癌抗肿瘤免疫？", "confidence": 0.92}
+{"pmid": "35817479", "topics": ["I02", "I08", "T08"], "question": "没食子酸诱导Th1样Treg并增强抗PD-1治疗结直肠癌疗效", "confidence": 0.95}
+{"pmid": "35802997", "topics": ["M03", "M11", "B01"], "question": "小檗碱经HEY2抑制结直肠癌肺肝转移及β-catenin等蛋白的机制研究", "confidence": 0.9}
+{"pmid": "35836256", "topics": ["M11"], "question": "Wnt信号通路在结直肠癌中的致病作用及治疗靶点", "confidence": 0.95}
+{"pmid": "35868778", "topics": ["Q04"], "question": "开发氧化还原响应壳聚糖/硬脂酸纳米粒用于结直肠癌双药递送", "confidence": 0.95}
+{"pmid": "36088006", "topics": ["Q04"], "question": "构建BSG增强WPI电纺纳米纤维共包封ZnO与姜黄素并评价其结肠癌细胞抑制潜力", "confidence": 0.9}
+{"pmid": "35963192", "topics": ["M11", "I04", "M02"], "question": "马齿苋提取物是否通过抑制Wnt/β-catenin通路和调节肠道菌群抑制结直肠癌进展？", "confidence": 0.93}
+{"pmid": "35947900", "topics": ["I03", "M14", "M16"], "question": "吴茱萸丸是否经抑制肠道炎症、修复黏膜治疗溃疡性结肠炎？", "confidence": 0.86}
+{"pmid": "36108373", "topics": ["I03", "I04", "M19"], "question": "女贞子如何通过抗炎和调节肠道菌群改善小鼠结肠炎？", "confidence": 0.95}
+{"pmid": "36166374", "topics": ["X01"], "question": "天然产物rameswaralide的全合成及其对HCT-116的细胞毒构效关系", "confidence": 0.9}
+{"pmid": "36168633", "topics": ["I01", "Q04", "I08"], "question": "自组装中药纳米药LNT-UA如何重塑结直肠癌免疫抑制微环境并增强免疫治疗？", "confidence": 0.9}
+{"pmid": "36184178", "topics": ["Q04"], "question": "开发姜黄素琥珀酰化衍生物甘露糖化壳聚糖纳米粒并表征其理化与释放性能。", "confidence": 0.92}
+{"pmid": "36322060", "topics": ["O02", "W01", "O01"], "question": "电针能否缩短结直肠癌腹腔镜术后肠梗阻并促进胃肠功能恢复？", "confidence": 0.95}
+{"pmid": "36253549", "topics": ["P05", "P08", "I04"], "question": "小分子ClbP抑制剂阻断肠道菌colibactin基因毒性以预防结直肠癌", "confidence": 0.86}
+{"pmid": "36307151", "topics": ["I01", "I02", "I08"], "question": "环黄芪醇靶向cathepsin B增强CD8 T细胞抗肿瘤免疫并增敏PD-1抗体", "confidence": 0.95}
+{"pmid": "36328745", "topics": ["Q04", "I07", "B04"], "question": "内源性硫化氢响应纳米剂用于结肠癌光声成像引导光热化疗联合治疗", "confidence": 0.86}
+{"pmid": "36323433", "topics": ["P01", "I02", "I01"], "question": "天然产物3,5-二碘酪氨酸能否通过抑制APOBEC3B预防突变积累和癌症进展？", "confidence": 0.9}
+{"pmid": "36375238", "topics": ["M10", "M17", "M11"], "question": "植物化学物靶向结直肠癌干细胞及关键信号通路的机制", "confidence": 0.9}
+{"pmid": "36382309", "topics": ["M07", "Q04"], "question": "白藜芦醇经ROS依赖性铁死亡及仿生纳米递送系统抗结直肠癌", "confidence": 0.95}
+{"pmid": "36670444", "topics": ["Q04", "M06", "M01"], "question": "靶向纳米平台抑制保护性自噬增强结直肠癌凋亡与化光热疗效", "confidence": 0.9}
+{"pmid": "36608502", "topics": ["M12", "M14", "P01"], "question": "枣三萜通过PI3K/Akt/NF-κB通路预防结肠炎相关结直肠癌的机制", "confidence": 0.9}
+{"pmid": "36608780", "topics": ["I04", "I05", "I01"], "question": "辣椒素如何通过肠道菌群和胆汁酸塑造肝转移前生态位促进结肠癌转移？", "confidence": 0.9}
+{"pmid": "36707233", "topics": ["I08", "M07", "I02"], "question": "铁死亡诱导联合MDSC阻断增敏肝肿瘤免疫检查点治疗", "confidence": 0.95}
+{"pmid": "36774343", "topics": ["I04", "I01", "M03"], "question": "荔枝原花青素是否经肠道菌群-肺轴免疫抑制结肠癌增殖转移？", "confidence": 0.92}
+{"pmid": "36825238", "topics": ["D04", "B03", "B04"], "question": "舌象AI模型能否用于胃癌及癌前病变诊断？", "confidence": 0.95}
+{"pmid": "36732502", "topics": ["M19", "M02", "M17"], "question": "Celastrol共价靶向PRDX1抑制结直肠癌增殖并调控ROS/p53。", "confidence": 0.9}
+{"pmid": "36973541", "topics": ["M06", "M11"], "question": "大豆异黄酮如何通过自噬降解APC激活Wnt/β-catenin促进骨质疏松MSC成骨分化？", "confidence": 0.8}
+{"pmid": "36914635", "topics": ["M19"], "question": "白屈菜红碱经ROS激活KEAP1-PGAM5-AIFM1诱导结直肠癌oxeiptosis", "confidence": 0.9}
+{"pmid": "37005411", "topics": ["I04", "I05", "M08"], "question": "P. distasonis是否通过调节胆汁酸代谢和肝细胞焦亡改善肝纤维化？", "confidence": 0.9}
+{"pmid": "37015187", "topics": ["M03", "M17", "I01"], "question": "黄芪-郁金如何通过调控代谢与免疫抑制结直肠癌生长和肝转移？", "confidence": 0.9}
+{"pmid": "37028248", "topics": ["M16", "M01", "M02"], "question": "小檗碱是否通过抑制Hedgehog信号通路抑制结直肠癌恶性表型？", "confidence": 0.95}
+{"pmid": "37081540", "topics": ["I01", "M15", "I03"], "question": "植物半乳糖脂经IL-6/STAT3/IL-21激活B细胞体液免疫抗结直肠癌", "confidence": 0.86}
+{"pmid": "37161591", "topics": ["M09", "M05", "I01"], "question": "紫草素靶向递送调控糖酵解、EMT与免疫微环境治疗结直肠癌肝转移", "confidence": 0.9}
+{"pmid": "37193754", "topics": ["I02", "I01"], "question": "铂化合物结合PD-1阻断PD-1/PD-L1并抑制结直肠癌生长", "confidence": 0.9}
+{"pmid": "37210578", "topics": ["M03", "M18", "M19"], "question": "姜黄素如何通过ROS/KEAP1/NRF2/miR-34轴抑制结直肠癌转移？", "confidence": 0.95}
+{"pmid": "37151876", "topics": ["I04", "P08", "I05"], "question": "小檗碱经肠道菌群-LPC轴抑制高脂饮食相关结直肠癌", "confidence": 0.9}
+{"pmid": "37220079", "topics": ["X01"], "question": "如何准确解析复杂次级代谢产物结构并避免NMR误判？", "confidence": 0.85}
+{"pmid": "37337282", "topics": ["M02", "T02", "I06"], "question": "黄芩及黄芩苷是否通过抑制CDK-RB增殖通路增强5-FU化疗并克服耐药？", "confidence": 0.92}
+{"pmid": "37269754", "topics": ["M05", "M03", "M16"], "question": "白花败酱水提物经TGF-β/Smad与FAK-cofilin通路抗结肠癌转移", "confidence": 0.9}
+{"pmid": "37337284", "topics": ["M20", "M19", "M02"], "question": "冬凌草甲素是否经TP53/TCF4轴诱导结直肠癌内质网应激和ROS升高？", "confidence": 0.9}
+{"pmid": "37400477", "topics": ["M18", "M03", "B01"], "question": "LncRNA miR663AHG如何经miR663a抑制结肠癌发展并影响预后？", "confidence": 0.9}
+{"pmid": "37316830", "topics": ["M08", "M19", "Q04"], "question": "EGCG-Mn纳米抑制剂通过抑制HSP90和氧化应激诱导结肠癌细胞焦亡。", "confidence": 0.9}
+{"pmid": "37471054", "topics": ["M06", "M01"], "question": "Periplocin通过LGALS3介导的溶酶体自噬诱导结直肠癌细胞凋亡并抑制生长。", "confidence": 0.9}
+{"pmid": "37507626", "topics": ["I07", "I06", "M05"], "question": "白藜芦醇如何作为结直肠癌化疗增敏剂逆转耐药与细胞可塑性？", "confidence": 0.9}
+{"pmid": "37406390", "topics": ["T13", "Q03", "E06"], "question": "总结人参皂苷Rh2治疗非恶性与恶性疾病的作用、机制及联合用药。", "confidence": 0.7}
+{"pmid": "37516013", "topics": ["M03", "M19", "M14"], "question": "ECG/EGCG二聚体经NOX1/EGFR/MMPs抑制结直肠癌侵袭的机制", "confidence": 0.95}
+{"pmid": "37576871", "topics": ["M01", "Q04"], "question": "肿瘤靶向PCD2脂质体诱导结直肠癌凋亡的机制研究", "confidence": 0.95}
+{"pmid": "37482657", "topics": ["I04", "B03"], "question": "中国肠道菌群在结直肠癌发生、诊断与防治中的作用", "confidence": 0.9}
+{"pmid": "37562091", "topics": ["M19", "M02", "M03"], "question": "Xanthatin经ROS/RBL1通路抑制胰腺癌增殖、转移并诱导凋亡", "confidence": 0.85}
+{"pmid": "37661373", "topics": ["I04", "M01", "M03"], "question": "中药与肠道菌群互作及其对结直肠癌治疗机制", "confidence": 0.9}
+{"pmid": "37642383", "topics": ["M15", "M02", "I07"], "question": "天然产物lenziamide A抑制STAT3、诱导周期阻滞和凋亡并增敏5-FU。", "confidence": 0.88}
+{"pmid": "37683587", "topics": ["A03", "I04", "Q09"], "question": "小柴胡汤调节肠道菌群并抑制β-GUS缓解伊立替康腹泻的机制", "confidence": 0.92}
+{"pmid": "37704113", "topics": ["I04", "P01", "I05"], "question": "片仔癀通过调节肠道菌群、代谢物和肠屏障抑制结直肠癌发生。", "confidence": 0.95}
+{"pmid": "37749638", "topics": ["I01", "I02", "I08"], "question": "CHSY1经琥珀酸代谢和PI3K/AKT/HIF1A促进CD8+T细胞耗竭及结直肠癌肝转移，青蒿素可增敏anti-PD1。", "confidence": 0.92}
+{"pmid": "38039904", "topics": ["M07", "M12", "M17"], "question": "半夏泻心汤通过PI3K/AKT/mTOR介导铁蛋白自噬诱导结直肠癌铁死亡", "confidence": 0.95}
+{"pmid": "38012650", "topics": ["I01", "M12", "M21"], "question": "人参纳米颗粒经mTOR-T-bet轴重编程巨噬细胞改善T细胞耗竭？", "confidence": 0.9}
+{"pmid": "38097134", "topics": ["I06", "I07", "M20"], "question": "IP6通过抑制PERK/eEF2修饰逆转衰老增强奥沙利铂化疗", "confidence": 0.9}
+{"pmid": "38097550", "topics": ["I07", "M13", "M02"], "question": "NEDD4通过JNK信号调控结直肠癌5-FU化疗耐药与增殖。", "confidence": 0.9}
+{"pmid": "38101610", "topics": ["M11", "T02", "M03"], "question": "双氢青蒿素是否经GSK-3β/TCF7/MMP9通路抑制结直肠癌并协同卡培他滨？", "confidence": 0.92}
+{"pmid": "38190940", "topics": ["M01", "M05", "M10"], "question": "白藜芦醇通过p53通路抑制结直肠癌可塑性并诱导凋亡", "confidence": 0.85}
+{"pmid": "38215574", "topics": ["I06", "I07", "M19"], "question": "天然小分子上调XPC逆转肾癌耐药并增敏化疗的机制", "confidence": 0.9}
+{"pmid": "38266440", "topics": ["I02", "I01", "T01"], "question": "月见草根提取物及oenothein B能否阻断PD-1/PD-L1并激活CD8+T细胞抗结直肠癌？", "confidence": 0.95}
+{"pmid": "38388061", "topics": ["P03", "M02", "P04"], "question": "番木瓜果胶抑制结肠癌球体增殖及大鼠异常隐窝灶形成", "confidence": 0.9}
+{"pmid": "38241481", "topics": ["I01", "Q04", "I02"], "question": "口服纳米药通过声动力诱导原位疫苗并联合免疫检查点阻断治疗结直肠癌。", "confidence": 0.85}
+{"pmid": "38452403", "topics": ["P01", "M17", "M11"], "question": "基于转录组与代谢组解析乌梅丸抑制结肠炎相关结直肠癌的机制", "confidence": 0.9}
+{"pmid": "38464791", "topics": ["I04", "I01", "M15"], "question": "人参皂苷Rk3是否通过调控肠道菌群和ILC3免疫反应抑制JAK-STAT3抗结直肠肿瘤？", "confidence": 0.92}
+{"pmid": "38471368", "topics": ["P06", "T13"], "question": "参白颗粒能否降低结直肠腺瘤切除后复发？", "confidence": 0.95}
+{"pmid": "38493716", "topics": ["M03", "M18", "M11"], "question": "山奈酚经circ_0000345调控JMJD2C/β-catenin抑制结直肠癌转移", "confidence": 0.95}
+{"pmid": "38513378", "topics": ["I01", "M21"], "question": "植物化学物靶向巨噬细胞调控结直肠癌免疫微环境的机制", "confidence": 0.86}
+{"pmid": "38518647", "topics": ["M10", "M02", "M03"], "question": "半枝莲水提物及野黄芩苷如何抑制乳腺癌干细胞增殖、迁移与肿瘤生长？", "confidence": 0.92}
+{"pmid": "38569292", "topics": ["P01", "I04", "I05"], "question": "仙连解毒汤经调节肠道菌群与代谢抑制结肠炎相关结直肠癌", "confidence": 0.9}
+{"pmid": "38577919", "topics": ["Q04", "I03", "I04"], "question": "构建pH响应结肠靶向凝聚层微滴递送大黄素治疗溃疡性结肠炎", "confidence": 0.9}
+{"pmid": "38518649", "topics": ["A03", "T04", "M14"], "question": "DHL是否通过阻断TLR4/MD2复合物减轻伊立替康致肠黏膜炎？", "confidence": 0.9}
+{"pmid": "38608488", "topics": ["A03", "I04", "I07"], "question": "人参皂苷Rh4能否通过调节肠道菌群减轻伊立替康胃肠黏膜炎并增强化疗疗效？", "confidence": 0.92}
+{"pmid": "3863701", "topics": ["I06"], "question": "实体瘤中蒽环类耐药与药物蓄积及膜糖蛋白模式的相关性", "confidence": 0.6}
+{"pmid": "38640855", "topics": ["I02", "I01", "M17"], "question": "Arenobufagin如何通过HSP90β-STAT3-PD-L1轴增强结直肠癌T细胞抗肿瘤免疫？", "confidence": 0.95}
+{"pmid": "38616103", "topics": ["Q05", "M01", "M02"], "question": "高温高压提取百香果果皮多糖及其抗结直肠癌增殖与凋亡机制。", "confidence": 0.88}
+{"pmid": "38684798", "topics": ["M07", "M15"], "question": "黄芩素是否通过阻断JAK2/STAT3/GPX4轴诱导结直肠癌细胞铁死亡？", "confidence": 0.95}
+{"pmid": "38726796", "topics": ["M16", "Q04", "M21"], "question": "Notch1靶向的肿瘤微环境响应水凝胶基因递送治疗结直肠癌", "confidence": 0.9}
+{"pmid": "38665997", "topics": ["I04", "I05", "P08"], "question": "芒硝是否通过乳酸杆菌-胆汁酸-FXR轴抑制结直肠癌发生？", "confidence": 0.9}
+{"pmid": "38734724", "topics": ["X01"], "question": "多组学解析茶枝柑多甲氧基黄酮生物合成途径与调控网络", "confidence": 0.95}
+{"pmid": "38799623", "topics": ["I04", "I05", "P01"], "question": "5S-Heudelotinone是否经肠道菌群/SCFA/屏障减轻结肠炎并干预CAC？", "confidence": 0.9}
+{"pmid": "38794820", "topics": ["I01", "Q04"], "question": "工程化细胞外囊泡靶向清除结肠癌衰老细胞以重编程免疫抑制微环境", "confidence": 0.9}
+{"pmid": "38852601", "topics": ["T08", "T06", "T09"], "question": "新辅助卡瑞利珠单抗联合阿帕替尼治疗局部晚期dMMR/MSI-H结直肠癌的疗效与安全性", "confidence": 0.9}
+{"pmid": "38926359", "topics": ["X01"], "question": "催化环加成合成新化合物并初步抗结肠癌活性", "confidence": 0.95}
+{"pmid": "38941816", "topics": ["M10", "M11", "M21"], "question": "黄芪-莪术药对经HIF-2α/β-catenin降低结直肠癌干细胞干性", "confidence": 0.95}
+{"pmid": "38875812", "topics": ["M01", "I07", "M19"], "question": "柚皮素是否通过AMPK-线粒体通路抑制结直肠癌增殖并诱导凋亡？", "confidence": 0.88}
+{"pmid": "38969093", "topics": ["I05", "I04", "P01"], "question": "人参皂苷Rh4是否通过调节肠道菌群-胆汁酸代谢抑制结直肠癌？", "confidence": 0.92}
+{"pmid": "39014491", "topics": ["M14", "I03", "I01"], "question": "NF-κB在炎症与癌症中的多功能作用及治疗靶点", "confidence": 0.92}
+{"pmid": "39004030", "topics": ["M01", "M03", "I03"], "question": "大黄素与二苯乙烯苷协同抗结直肠癌的凋亡、迁移及细胞因子机制", "confidence": 0.85}
+{"pmid": "39016938", "topics": ["M08", "M20", "Q04"], "question": "纳米粒经Ca过载/ER应激/STING/IRF3诱导结直肠癌焦亡并重塑微环境", "confidence": 0.92}
+{"pmid": "39032278", "topics": ["M15", "I03", "I05"], "question": "乌药水提物是否通过抑制JAK/STAT通路减轻溃疡性结肠炎？", "confidence": 0.9}
+{"pmid": "39059205", "topics": ["I05", "I03", "M19"], "question": "原花青素二聚体如何抑制TNFα诱导的肠上皮炎症、氧化应激和屏障功能障碍？", "confidence": 0.9}
+{"pmid": "39018943", "topics": ["E01"], "question": "系统评价与Meta分析吴茱萸碱在消化系统疾病中的作用、机制及毒性。", "confidence": 0.95}
+{"pmid": "39089089", "topics": ["I06", "M18", "M09"], "question": "葛根芩连汤抑制YTHDF1调控GLS1 m6A逆转结直肠癌奥沙利铂耐药", "confidence": 0.95}
+{"pmid": "39164686", "topics": ["Q04", "I01", "M01"], "question": "EpCAM靶向白桦脂酸类似物纳米疗法增强结直肠癌疗效并诱导抗肿瘤免疫。", "confidence": 0.9}
+{"pmid": "39310106", "topics": ["I08", "T07", "M06"], "question": "和厚朴酚通过破坏SNX3-retromer增强KRASG13D结直肠癌对西妥昔单抗的敏感性", "confidence": 0.95}
+{"pmid": "39164758", "topics": ["M18", "M21", "M03"], "question": "人参皂苷Rb1靶向circ-0034880囊泡抑制巨噬细胞促肝转移前生态位", "confidence": 0.9}
+{"pmid": "39326133", "topics": ["M02", "M19", "M17"], "question": "Aronia浆果提取物经Chk1/p53诱导结直肠癌细胞周期阻滞和DNA损伤。", "confidence": 0.9}
+{"pmid": "39234613", "topics": ["I02", "Q04", "I01"], "question": "内质网靶向递送Celastrol和PD-L1 siRNA增强结直肠癌免疫治疗", "confidence": 0.92}
+{"pmid": "39344216", "topics": ["I02", "I08", "Q04"], "question": "pH/ROS双响应自催化释放系统联合抗PD-L1增强结直肠癌免疫治疗", "confidence": 0.9}
+{"pmid": "39430571", "topics": ["I01", "I02", "T08"], "question": "G-Rh2水凝胶原位疫苗联合PD-1抗体如何重塑肿瘤免疫微环境？", "confidence": 0.9}
+{"pmid": "39368338", "topics": ["I08", "I02", "I01"], "question": "中药EP如何重塑肿瘤微环境并增强外周免疫以增敏结直肠癌PD-1阻断？", "confidence": 0.95}
+{"pmid": "39437684", "topics": ["M11", "M01"], "question": "HT是否通过YAP抑制Wnt/β-catenin信号从而抑制结直肠癌生长并诱导凋亡？", "confidence": 0.92}
+{"pmid": "39442888", "topics": ["Q04", "I08", "M07"], "question": "pH/GSH响应纳米递送DHA与CO增强结直肠癌免疫治疗", "confidence": 0.9}
+{"pmid": "39520953", "topics": ["M03", "M05", "M02"], "question": "齐墩果酸经PPARγ介导Nur77泛素降解抑制结直肠癌增殖、转移和EMT", "confidence": 0.9}
+{"pmid": "39515101", "topics": ["M12", "M13", "M11"], "question": "熊果酸与澳洲茄碱协同通过AKT1/ERK1/2-GSK-3β-β-catenin轴抑制结直肠癌", "confidence": 0.95}
+{"pmid": "39520954", "topics": ["M08", "M01", "I01"], "question": "2',4'-二羟基查尔酮通过调控NLRP3炎症小体及caspase-3/4/11抗结直肠癌", "confidence": 0.9}
+{"pmid": "39586126", "topics": ["M03", "M09", "I08"], "question": "大黄素破坏KITENIN/ErbB4复合物，抑制结直肠癌侵袭和糖酵解，并与KSRP结合物协同。", "confidence": 0.86}
+{"pmid": "39805389", "topics": ["I04", "I08", "P08"], "question": "天然产物调控肠道菌群防治结直肠癌并增强免疫治疗的研究", "confidence": 0.9}
+{"pmid": "39807317", "topics": ["I06", "I07", "T03"], "question": "AKR1C1-STAT3-EAAT3轴介导结直肠癌奥沙利铂耐药及Alantolactone逆转", "confidence": 0.9}
+{"pmid": "39695129", "topics": ["M01", "M12", "M14"], "question": "齐墩果酸联合阿司匹林经Akt/NFκB通路协同抗结直肠癌的机制", "confidence": 0.9}
+{"pmid": "39813847", "topics": ["I04", "I05", "I03"], "question": "口服艾叶外泌体样纳米囊泡通过调节肠道菌群、修复肠屏障和抗炎改善溃疡性结肠炎。", "confidence": 0.9}
+{"pmid": "39826284", "topics": ["T08", "I02", "M06"], "question": "SQYC通过PINK1-Parkin调控DC线粒体自噬增强MSS结直肠癌PD-1疗效。", "confidence": 0.95}
+{"pmid": "39843104", "topics": ["M12", "P01", "I03"], "question": "灵芝多糖GTP-a2对结肠炎相关癌的抗肿瘤作用及PI3K/AKT/mTOR机制", "confidence": 0.9}
+{"pmid": "39823802", "topics": ["M13", "M17", "M02"], "question": "甘草中甘草苷通过抑制p53和p38 MAPK通路抗结直肠癌。", "confidence": 0.9}
+{"pmid": "39938177", "topics": ["M07"], "question": "Erianin通过促进GPX4泛素化降解诱导结直肠癌铁死亡。", "confidence": 0.95}
+{"pmid": "39914966", "topics": ["Q04", "T13"], "question": "构建EUR/AS/Tan IIA@β-CD口服结肠靶向递送系统并评价其抗结肠癌疗效。", "confidence": 0.9}
+{"pmid": "39884077", "topics": ["M18", "M21", "M03"], "question": "补肾解毒方是否通过降低EV lncRPPH1抑制M2巨噬细胞极化而抗结直肠癌转移？", "confidence": 0.92}
+{"pmid": "40023968", "topics": ["M04", "M09", "M03"], "question": "黄芪-莪术经HIF-1α调控糖酵解促血管正常化抗结肠癌转移", "confidence": 0.92}
+{"pmid": "40104652", "topics": ["I01", "M01", "Q04"], "question": "载藤黄酸纳米复合水凝胶通过诱导凋亡并重塑免疫抑制微环境增强抗结直肠癌疗效", "confidence": 0.95}
+{"pmid": "40026824", "topics": ["M21", "M09", "M19"], "question": "开发靶向缺氧肿瘤纳米剂，重编程糖酵解并诱导氧化应激。", "confidence": 0.86}
+{"pmid": "40179015", "topics": ["I04", "I01", "I02"], "question": "肠道菌群代谢物4-HPA招募PMN-MDSC抑制CD8 T细胞并促结直肠癌进展", "confidence": 0.95}
+{"pmid": "40129385", "topics": ["T09", "I01", "Q04"], "question": "可喷涂透明质酸多药水凝胶用于结直肠癌术后免疫化疗协同及腹膜转移预防。", "confidence": 0.82}
+{"pmid": "40263567", "topics": ["M15", "B07", "B01"], "question": "Rh2联合IFNγ是否通过JAK/STAT增强干扰素信号并预测结直肠癌免疫治疗应答？", "confidence": 0.82}
+{"pmid": "40279964", "topics": ["I04", "I01", "M03"], "question": "KAJF是否通过重塑肠道菌群和抑制M2巨噬细胞极化抑制结直肠癌肝转移？", "confidence": 0.95}
+{"pmid": "40279966", "topics": ["M01", "M12", "M11"], "question": "解毒三根汤活性成分经PI3K/AKT和β-catenin抗结直肠癌机制", "confidence": 0.9}
+{"pmid": "40294856", "topics": ["M11", "M02"], "question": "姜黄素靶向USP14调控β-catenin稳定性并抑制肿瘤细胞增殖", "confidence": 0.9}
+{"pmid": "40393246", "topics": ["I04", "M13", "I03"], "question": "苦参碱是否通过调节肠道菌群抑制MAPK介导的炎症反应抗结直肠癌？", "confidence": 0.95}
+{"pmid": "40336187", "topics": ["I04", "P04", "P08"], "question": "膳食纤维如何经肠道菌群交叉喂养促进IPA生成？", "confidence": 0.9}
+{"pmid": "40449449", "topics": ["M09", "I04", "I05"], "question": "左金丸如何通过抑制糖酵解、调节多胺与肠道菌群抑制HCT116肿瘤并保护肠屏障？", "confidence": 0.9}
+{"pmid": "40502641", "topics": ["P01", "I04", "P08"], "question": "黄芩汤通过调控肠道菌群介导的代谢抑制结直肠炎癌转化", "confidence": 0.92}
+{"pmid": "40528179", "topics": ["I04", "I05", "I03"], "question": "肠道菌群策略通过修复肠屏障、增加短链脂肪酸和抑制炎症治疗肠相关疾病的共同机制", "confidence": 0.9}
+{"pmid": "40541119", "topics": ["M05", "M03", "M17"], "question": "RT生物碱是否通过抑制EMT抑制结直肠癌转移？", "confidence": 0.92}
+{"pmid": "40570556", "topics": ["M01", "M13", "M17"], "question": "甘草提取物通过诱导凋亡和抑制RAS/RAF/MEK/ERK通路抗结直肠癌", "confidence": 0.95}
+{"pmid": "40613413", "topics": ["I07", "Q04"], "question": "Galangin纳米鸡尾酒如何增敏SN38前药并拓宽治疗窗？", "confidence": 0.9}
+{"pmid": "40543657", "topics": ["M10", "P02", "B01"], "question": "姜黄素靶向结直肠腺瘤及癌干细胞样细胞并调控NANOG预防散发性结直肠癌", "confidence": 0.9}
+{"pmid": "40619432", "topics": ["M07"], "question": "Acevaltrate 通过靶向 PCBP1/2 和 GPX4 诱导结直肠癌铁死亡。", "confidence": 0.95}
+{"pmid": "40664668", "topics": ["M03", "M11", "B01"], "question": "TRIM28/DDX39B/ECAD轴促进NSCLC转移及青蒿琥酯靶向降解DDX39B。", "confidence": 0.9}
+{"pmid": "40675522", "topics": ["M02", "M10"], "question": "Casticin结合Rheb Trp141经Rheb/AMPK诱导结直肠癌衰老且不促干性", "confidence": 0.82}
+{"pmid": "40698132", "topics": ["I01", "M21", "I03"], "question": "参白解毒汤调控TMEM131-TNF通路介导的免疫抑制性DC分化抗结直肠肿瘤", "confidence": 0.9}
+{"pmid": "40669211", "topics": ["M06", "M19", "I07"], "question": "羽扇豆酮经ROS与自噬抑制结肠癌并增强顺铂疗效", "confidence": 0.88}
+{"pmid": "40706966", "topics": ["I04", "M14", "I05"], "question": "微生物-TLR4轴如何调控结直肠癌并用于靶向治疗？", "confidence": 0.85}
+{"pmid": "40795846", "topics": ["P06", "P02"], "question": "小檗碱能否长期预防结直肠腺瘤切除后复发及新发肿瘤？", "confidence": 0.95}
+{"pmid": "40812220", "topics": ["M07", "I01"], "question": "木犀草素是否通过靶向GPX4诱导铁死亡并激活结肠癌抗肿瘤免疫？", "confidence": 0.95}
+{"pmid": "40812219", "topics": ["M03", "M06", "M05"], "question": "PFBL是否通过自噬、凋亡及逆转EMT抑制结肠癌和乳腺癌转移？", "confidence": 0.9}
+{"pmid": "40815944", "topics": ["T13", "T09", "I03"], "question": "QYJD维持治疗能否改善术后mCRC-NED患者DFS/OS并调节炎症/乳酸代谢？", "confidence": 0.9}
+{"pmid": "40818716", "topics": ["Q04", "T04", "I04"], "question": "构建迷迭香酸介孔纳米递送伊立替康以增效并减轻肠道损伤", "confidence": 0.9}
+{"pmid": "40876126", "topics": ["I01", "I02", "T08"], "question": "槐耳通过激活MHC I和CD8+ T细胞克服结直肠癌免疫抑制并与抗PD-1协同", "confidence": 0.95}
+{"pmid": "40837498", "topics": ["Q04", "I06", "M21"], "question": "靶向CRCs-CAFs串扰纳米系统重编程微环境逆转耐药抑制肝转移", "confidence": 0.9}
+{"pmid": "40972261", "topics": ["I07", "I04", "I01"], "question": "黄连解毒汤是否通过调节肠道菌群和CD8+ T细胞增强XELOX对结直肠癌的疗效？", "confidence": 0.95}
+{"pmid": "40959291", "topics": ["M09", "M21", "B07"], "question": "山奈酚靶向OGT-O-GlcNAc-Hsp47-胶原轴抑制结直肠癌，Hsp47为预测标志物。", "confidence": 0.78}
+{"pmid": "41038143", "topics": ["M10", "M18"], "question": "黄芩素是否通过靶向AHCY抑制H3K4me3介导的MSI结直肠癌干性？", "confidence": 0.9}
+{"pmid": "41038145", "topics": ["I08", "I04", "M09"], "question": "ZQFZ经菌群-SCFAs-GPR109A轴增强PD-1疗效并抑制糖酵解", "confidence": 0.9}
+{"pmid": "41112725", "topics": ["I02", "I01", "I08"], "question": "虫草素靶向HRD1促PD-L1降解增强结直肠癌抗肿瘤免疫", "confidence": 0.95}
+{"pmid": "40224726", "topics": [], "question": "", "confidence": null}
+{"pmid": "41139018", "topics": ["M07", "M09", "M15"], "question": "小檗碱是否通过抑制Gli1/STAT3轴诱导铁死亡和能量代谢紊乱抗结直肠癌？", "confidence": 0.92}
+{"pmid": "41177014", "topics": ["M01", "M02", "M12"], "question": "扶正益瘤汤是否通过IGF2/IGF1R/PI3K/AKT通路促进结直肠癌凋亡并抑制增殖？", "confidence": 0.95}
+{"pmid": "41052718", "topics": ["P04", "X01"], "question": "辣椒素通过TRPV1依赖与非依赖途径调控昼夜节律基因抑制结直肠癌发生。", "confidence": 0.75}
+{"pmid": "41202375", "topics": ["M07", "I06", "I07"], "question": "PW-EA经SLC7A11-GSH-GPX4轴诱导铁死亡抑制结直肠癌并逆转顺铂耐药", "confidence": 0.95}
+{"pmid": "41208890", "topics": ["M12", "I07", "M01"], "question": "STK32C如何通过HSP90-PI3K/AKT/mTOR促进结直肠癌并增强5-FU疗效？", "confidence": 0.9}
+{"pmid": "41184618", "topics": ["M20", "M19", "M01"], "question": "Sino-C经胆固醇失衡引发脂质过氧化与内质网应激致结直肠癌细胞死亡", "confidence": 0.82}
+{"pmid": "41208923", "topics": ["I06", "I07"], "question": "大黄素抑制磷脂酰乙醇胺合成重编程脂质代谢逆转结直肠癌5-FU耐药", "confidence": 0.85}
+{"pmid": "41218696", "topics": ["I01", "I04", "Q04"], "question": "靶向清除结直肠癌内具核梭杆菌生物膜以逆转免疫抑制并增强免疫治疗", "confidence": 0.9}
+{"pmid": "41213461", "topics": ["M16", "M05", "B06"], "question": "KLF7如何通过TGFβ自分泌促EMT并驱动结直肠癌肝转移？", "confidence": 0.9}
+{"pmid": "41275747", "topics": ["M19", "M01", "I07"], "question": "白术内酯I双靶XRCC5/CLTC激活DNA损伤-凋亡轴并增敏奥沙利铂", "confidence": 0.92}
+{"pmid": "41240543", "topics": ["I05", "I04", "M17"], "question": "P. clypearia及苹果酸是否通过增强肠上皮岩藻糖基化与屏障、调控菌群保护结肠炎？", "confidence": 0.88}
+{"pmid": "41291810", "topics": ["M07", "Q04", "M06"], "question": "自组装苯硼酸纳米药靶向唾液酸通过抑制RRM1/GPX4协同激活结肠癌铁死亡", "confidence": 0.95}
+{"pmid": "41338113", "topics": ["P01", "I04", "M14"], "question": "HD-SB是否通过调节肠道菌群和PPARγ/NF-κB通路抑制CAC进展？", "confidence": 0.95}
+{"pmid": "41297571", "topics": ["M18", "I06", "M05"], "question": "中药靶向非编码RNA逆转肿瘤耐药的机制与临床转化挑战", "confidence": 0.9}
+{"pmid": "41343624", "topics": ["X01"], "question": "colibactin-DNA交联的特异性与结构是什么？", "confidence": 0.9}
+{"pmid": "41385945", "topics": ["M09", "M03", "I01"], "question": "健脾解毒方调节谷氨酰胺代谢抑制结直肠癌肝转移并重塑免疫微环境", "confidence": 0.9}
+{"pmid": "41422728", "topics": ["M03", "I01", "I04"], "question": "白花丹根汤是否通过调节菌群代谢物龙胆酸抑制MDSC，从而抑制结肠癌腹膜转移？", "confidence": 0.95}
+{"pmid": "41377581", "topics": ["I08", "Q04", "I01"], "question": "口服菌群响应纳米平台联合PD-1抑制剂增强MSS结直肠癌免疫治疗。", "confidence": 0.9}
+{"pmid": "41435607", "topics": ["M17", "I01", "A03"], "question": "黄芩厚朴汤抗结直肠癌及减轻化疗毒性的网络药理学机制", "confidence": 0.9}
+{"pmid": "41518300", "topics": ["M01", "M17", "B01"], "question": "CBD靶向CDC123-eIF2γ诱导结直肠癌凋亡并关联预后。", "confidence": 0.82}
+{"pmid": "41485683", "topics": ["W01", "T08", "T06"], "question": "电针联合呋喹替尼与信迪利单抗治疗MSS转移性结直肠癌的疗效与安全性？", "confidence": 0.9}
+{"pmid": "41643452", "topics": ["M11", "M10", "I06"], "question": "小檗碱靶向USP22抑制Wnt/β-catenin通路、增殖、干性及耐药。", "confidence": 0.95}
+{"pmid": "41644739", "topics": ["P01", "I03", "Q04"], "question": "青蒿素类多靶点治疗如何干预IBD向CAC的炎症演变？", "confidence": 0.9}
+{"pmid": "41559402", "topics": ["M01", "M12", "M19"], "question": "小檗碱衍生物B12光动力诱导结直肠癌细胞凋亡并抑制AKT/mTOR、产ROS损伤DNA。", "confidence": 0.86}
+{"pmid": "41650526", "topics": ["M07", "M06", "M19"], "question": "白头翁汤调控铁死亡-线粒体自噬-凋亡缓解溃疡性结肠炎", "confidence": 0.9}
+{"pmid": "41518847", "topics": ["M19", "M09", "M01"], "question": "Prenylterphenyllin经氧化应激与能量代谢通路抑制结直肠癌进展", "confidence": 0.9}
+{"pmid": "41690030", "topics": ["M12", "M01", "M06"], "question": "8-姜烯酚经PI3K/AKT通路诱导结肠癌凋亡与自噬", "confidence": 0.95}
+{"pmid": "41660115", "topics": ["T09", "I02", "Q04"], "question": "蟾毒灵光疗膜术后治疗结直肠癌并诱导免疫、抑制PD-L1。", "confidence": 0.88}
+{"pmid": "41650505", "topics": ["I04", "I05", "I01"], "question": "逍遥散如何通过肠道菌群-胆汁酸轴增强抗肿瘤免疫并抑制心理应激相关结直肠癌转移？", "confidence": 0.95}
+{"pmid": "41724929", "topics": ["Q04", "I01", "I07"], "question": "灵芝孢子油自纳米乳递送紫杉醇增强淋巴吸收与抗肿瘤免疫协同", "confidence": 0.92}
+{"pmid": "41712924", "topics": ["I08", "I01", "Q04"], "question": "纳米酶清除胞内Fn重编程巨噬细胞增强抗CD47免疫治疗", "confidence": 0.9}
+{"pmid": "41763139", "topics": ["I01", "M21"], "question": "改良参苓白术散是否通过增强记忆样Tfh与B细胞协作抗结肠癌？", "confidence": 0.9}
+{"pmid": "41780843", "topics": ["D07", "D01", "E06"], "question": "总结扶正祛邪中药方剂治疗结直肠癌的证型与机制。", "confidence": 0.82}
+{"pmid": "41787462", "topics": ["Q04", "I04", "M01"], "question": "pH响应硒纳米平台能否通过清除具核梭杆菌、诱导凋亡和免疫激活治疗结直肠癌？", "confidence": 0.85}
+{"pmid": "41905708", "topics": ["P05", "P04"], "question": "槲皮素靶向CYP1A2抑制前致癌物代谢活化以预防结直肠癌", "confidence": 0.9}
+{"pmid": "41819723", "topics": ["I06", "I07", "M19"], "question": "DLC13靶向PCNA降解，抑制结直肠癌增殖并逆转奥沙利铂耐药", "confidence": 0.92}
+{"pmid": "41946391", "topics": ["M17", "M01", "M14"], "question": "构建注释网络预测中药活性成分及疾病治疗机制。", "confidence": 0.88}
+{"pmid": "41950646", "topics": ["M07", "M19", "M17"], "question": "纳米药重编程氧化还原诱导结直肠癌铁死亡及多组学机制", "confidence": 0.9}
+{"pmid": "42019125", "topics": ["I04", "I05"], "question": "WMW是否通过菌群-丁酸-YAP机械转导轴缓解肠纤维化？", "confidence": 0.9}
+{"pmid": "42001834", "topics": ["I04", "I05", "I03"], "question": "EGCG如何经菌群-肠神经轴与屏障缓解仔猪腹泻？", "confidence": 0.78}
+{"pmid": "41962265", "topics": ["I07", "I06", "M02"], "question": "抑郁下调GSTM2促结肠癌进展及5-FU耐药，四逆散恢复GSTM2增敏。", "confidence": 0.82}
+{"pmid": "42048794", "topics": ["M07", "M19", "M03"], "question": "石蒜碱是否通过抑制DPP3/Nrf2/SLC7A11诱导结直肠癌铁死亡？", "confidence": 0.95}
+{"pmid": "42061086", "topics": ["I08", "I02", "I01"], "question": "参苓白术散/莲心碱经CYP2E1-PPARα脂质重编程增敏PD-1治疗结直肠癌肝转移", "confidence": 0.9}
+{"pmid": "42087785", "topics": ["M19", "I08", "M18"], "question": "小檗碱/黄连碱靶向BLM-G4并联合奥拉帕利协同杀伤结肠癌细胞", "confidence": 0.86}
+{"pmid": "42097000", "topics": ["M03", "M21", "M15"], "question": "龙葵水提物如何通过阻断CAF-STAT3-ANXA2信号抑制结直肠癌转移？", "confidence": 0.9}
+{"pmid": "42105804", "topics": ["M18", "M05", "I01"], "question": "人参皂苷活性成分如何通过表观遗传调控抑制肿瘤发生？", "confidence": 0.9}
+{"pmid": "42130023", "topics": ["Q04", "Q03"], "question": "一步微流控制备岩藻糖修饰脂质体用于肠癌靶向递送姜黄素", "confidence": 0.9}
+{"pmid": "42177885", "topics": ["M10", "M09", "I07"], "question": "复方扶正抑瘤汤是否通过抑制结直肠癌干细胞代谢与干性增敏化疗？", "confidence": 0.95}
+{"pmid": "42172984", "topics": ["M13", "M14", "I02"], "question": "小檗碱靶向SIGMAR1经MAPK/NF-κB通路抗结直肠癌并下调PD-L1", "confidence": 0.9}
+{"pmid": "42297769", "topics": ["M04", "M16"], "question": "NICD3通过SMAD3/TGFBI轴促进结直肠癌血管生成，橙皮苷可抑制。", "confidence": 0.95}
+{"pmid": "42275879", "topics": ["I01", "M03", "M09"], "question": "槲皮素靶向BCAT1重编程BCAA代谢增强CD8+ T细胞抗结直肠癌转移", "confidence": 0.9}
+{"pmid": "42322762", "topics": ["M11", "I04", "P01"], "question": "理肠汤是否通过调控肠道菌群和Wnt/β-catenin通路抑制结肠炎相关癌？", "confidence": 0.95}
+{"pmid": "42251341", "topics": ["M21", "M12", "M01"], "question": "雷公藤内酯/Minnelide重编程病毒-肿瘤-基质互作增强溶瘤麻疹病毒抗结直肠癌", "confidence": 0.82}
+{"pmid": "42351108", "topics": ["Q04", "M21", "M03"], "question": "MRI引导纳米系统靶向转移前微环境干预结直肠癌肝转移", "confidence": 0.9}
+{"pmid": "42302642", "topics": ["M03", "M02", "B01"], "question": "FBXO11稳定TMBIM6促结直肠癌进展及ECH抑制机制", "confidence": 0.75}
+{"pmid": "42362557", "topics": ["I01", "I04", "M17"], "question": "PAMK经肠道菌群-代谢-脾免疫轴增强结直肠癌抗肿瘤免疫", "confidence": 0.95}
+{"pmid": "42401068", "topics": ["M07", "M06", "M03"], "question": "二氢小檗碱靶向PANX2调控铁死亡-自噬正反馈抑制结直肠癌", "confidence": 0.95}
+{"pmid": "42372602", "topics": ["M03", "M13", "M21"], "question": "咸连解毒汤如何靶向Plaur抑制结直肠癌肝转移？", "confidence": 0.92}
+{"pmid": "42402611", "topics": ["I08", "I01", "T08"], "question": "双氢青蒿素抑制突变KRAS增敏瑞戈非尼联合抗PD-1治疗KRAS突变结直肠癌肝转移", "confidence": 0.9}
+{"pmid": "42401559", "topics": ["I01", "I08", "M21"], "question": "靶向巨噬细胞谷氨酰胺代谢能否逆转免疫抑制并增强结直肠癌疗效？", "confidence": 0.86}
+{"pmid": "42435525", "topics": ["A05", "M19", "I03"], "question": "黄芪桂枝五物汤预防奥沙利铂周围神经病变的疗效及氧化应激/炎症机制", "confidence": 0.96}
+{"pmid": "42491488", "topics": ["Q04", "I01", "M04"], "question": "基因工程益生菌纳米平台经超声靶向递送、免疫调节和抗血管生成治疗结直肠癌。", "confidence": 0.9}
+{"pmid": "42493087", "topics": ["I03", "M14", "M13"], "question": "地榆活性果胶结构及其通过抑制炎症通路缓解IBD的机制", "confidence": 0.92}
+{"pmid": "42449401", "topics": ["Q04", "T03", "M03"], "question": "可注射水凝胶共递送奥沙利铂与白藜芦醇治疗结直肠癌腹膜转移", "confidence": 0.9}
+{"pmid": "42603592", "topics": ["I06", "Q04", "I07"], "question": "生物活性纳米药物逆转结直肠癌多药耐药的机制与转化障碍", "confidence": 0.95}
+{"pmid": "42555992", "topics": ["A03", "I05", "T04"], "question": "小柴胡汤如何通过胆汁酸重吸收和FAK通路缓解伊立替康腹泻？", "confidence": 0.92}
+{"pmid": "42537464", "topics": ["I01", "M15", "I08"], "question": "Emodinanthrone 是否通过 JAK3-STAT1/3 增强 T 细胞抗肿瘤并增敏 anti-PD-1 治疗结肠癌？", "confidence": 0.95}
+{"pmid": "42633843", "topics": ["M18", "M02", "M03"], "question": "人参外泌体样囊泡miRNA对结肠癌的抗增殖、抗迁移及凋亡/周期阻滞机制", "confidence": 0.9}
+{"pmid": "42665998", "topics": ["I04", "M09", "M13"], "question": "肠道菌Ar来源EGC经SREBF2轴调控胆固醇代谢抑制结直肠癌", "confidence": 0.86}
+{"pmid": "42607381", "topics": ["M17", "M09", "M21"], "question": "舒肝健脾调肠丸抗结直肠腺瘤的入血成分与多组学靶点机制", "confidence": 0.82}
+{"pmid": "6248210", "topics": ["P04"], "question": "不同纯化纤维素与果胶纤维饮食对DMH诱导大鼠结肠肿瘤发生的影响", "confidence": 0.95}
+{"pmid": "4540295", "topics": ["O06"], "question": "直肠癌腹会阴切除术后缺血性结肠炎与肿瘤复发的鉴别", "confidence": 0.82}
+{"pmid": "6437674", "topics": ["X01"], "question": "人结肠癌细胞对丝裂霉素C耐药的细胞表面蛋白与DNA交联机制", "confidence": 0.92}
+{"pmid": "42731452", "topics": ["Q01", "M02", "I07"], "question": "太平洋植物提取物抗肿瘤活性及代谢组学特征", "confidence": 0.7}
+{"pmid": "6263466", "topics": ["P04", "P08"], "question": "果胶和瓜尔胶对DMH诱导大鼠结肠肿瘤及粪便β-葡萄糖醛酸酶的影响", "confidence": 0.86}
+{"pmid": "7075566", "topics": ["O05", "B03"], "question": "结直肠癌内镜筛查中左侧结肠镜检查的肠道准备方式比较", "confidence": 0.8}
+{"pmid": "7812955", "topics": ["P04", "I03"], "question": "膳食姜黄素对AOM诱导大鼠结肠癌的化学预防及花生四烯酸代谢调节", "confidence": 0.95}
+{"pmid": "7954370", "topics": ["M02", "M09"], "question": "槲皮素是否优先杀伤增殖期结肠癌细胞并抑制糖酵解与ATP生成？", "confidence": 0.86}
+{"pmid": "7882322", "topics": ["P03", "P04"], "question": "天然产物对AOM诱导大鼠结肠异常隐窝灶及增殖标志物的化学预防作用", "confidence": 0.92}
+{"pmid": "7757981", "topics": ["P04", "P02", "I03"], "question": "膳食PEMC对AOM诱导大鼠结肠癌的化学预防及PI-PLC/LOX调节", "confidence": 0.82}
+{"pmid": "8242641", "topics": ["M02", "M01"], "question": "异黄酮类化合物对胃肠道癌细胞系的抗增殖及凋亡作用", "confidence": 0.9}
+{"pmid": "7954412", "topics": ["P04"], "question": "膳食姜黄素对小鼠前胃、十二指肠和结肠致癌物诱导肿瘤的抑制作用", "confidence": 0.9}
+{"pmid": "8287381", "topics": ["P04"], "question": "小麦麸与车前子纤维组合能否协同抑制高脂低钙饮食促进的结肠癌？", "confidence": 0.95}
+{"pmid": "8422652", "topics": ["P05"], "question": "中药白花蛇舌草与半枝莲是否抑制CYP P450IA1介导的苯并[a]芘致突变、DNA结合及代谢？", "confidence": 0.92}
+{"pmid": "8364913", "topics": ["P03", "P04"], "question": "咖啡酸酯能否抑制AOM诱导的大鼠结肠异常隐窝灶及癌前生化改变？", "confidence": 0.9}
+{"pmid": "8358716", "topics": ["P04", "M02"], "question": "原儿茶酸对AOM诱导大鼠结肠癌的化学预防及抑制细胞增殖作用", "confidence": 0.85}
+{"pmid": "8665489", "topics": ["P04", "M19"], "question": "绿茶提取物是否通过抑制结肠黏膜脂质过氧化和氧化DNA损伤预防DMH诱导大鼠结肠癌？", "confidence": 0.9}
+{"pmid": "9012468", "topics": ["P04", "M01"], "question": "膳食紫苏醇对AOM诱导结肠癌的化学预防及凋亡作用", "confidence": 0.9}
+{"pmid": "8813150", "topics": ["M13"], "question": "雌二醇经c-src/MAPK通路促进Caco-2结肠癌细胞生长", "confidence": 0.86}
+{"pmid": "8625286", "topics": ["P03"], "question": "番泻叶与药鼠李皮蒽醌苷是否弱促大鼠结肠异常隐窝灶及癌变？", "confidence": 0.78}
+{"pmid": "9018079", "topics": ["M02", "M01", "P04"], "question": "膳食黄酮类对结肠癌细胞增殖抑制及凋亡的作用与结构差异", "confidence": 0.92}
+{"pmid": "9103245", "topics": ["P04", "P05"], "question": "食物成分如何通过多途径干预癌变以预防癌症？", "confidence": 0.9}
+{"pmid": "9148858", "topics": ["P04", "P05", "I03"], "question": "苹果果胶是否通过降低结肠PGE2和粪便致癌物活化酶抑制大鼠结肠癌？", "confidence": 0.86}
+{"pmid": "9215855", "topics": ["M02", "P04"], "question": "膳食黄酮是否通过抑制抗坏血酸积累而抑制结肠癌细胞增殖？", "confidence": 0.82}
+{"pmid": "9102217", "topics": ["M01", "P02", "B07"], "question": "姜黄素等化学预防剂通过诱导结肠肿瘤凋亡发挥预防作用，凋亡指数可作评估标志物。", "confidence": 0.75}
+{"pmid": "9288778", "topics": ["P04", "I03", "M19"], "question": "染料木素对AOM诱导大鼠结肠癌发生及前列腺素/氧化应激标志的影响", "confidence": 0.82}
+{"pmid": "9515790", "topics": ["M02"], "question": "Eleutherobin通过诱导微管聚合使结肠癌细胞有丝分裂阻滞。", "confidence": 0.82}
+{"pmid": "9719459", "topics": ["M01", "M02"], "question": "EGCG对癌细胞与正常细胞生长抑制及凋亡的差异效应", "confidence": 0.9}
+{"pmid": "9973206", "topics": ["P02", "M01"], "question": "姜黄素在结肠癌促进/进展期是否通过诱导凋亡发挥化学预防作用？", "confidence": 0.86}
+{"pmid": "9619854", "topics": ["X01"], "question": "双氢愈创木酸抑制fos-jun-DNA复合形成并具体外细胞毒作用。", "confidence": 0.7}

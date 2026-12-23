@@ -1,0 +1,36 @@
+{
+  "$id": "urn:ai-medical-data-hub:schema:kg-triple:v1",
+  "title": "TCM Pharmacology & Clinical Knowledge Graph Triple (kg_triple.v1)",
+  "type": "object",
+  "required": [
+    "head",
+    "head_type",
+    "relation",
+    "tail",
+    "tail_type",
+    "source"
+  ],
+  "properties": {
+    "head": {
+      "type": "string"
+    },
+    "head_type": {
+      "type": "string"
+    },
+    "relation": {
+      "type": "string"
+    },
+    "tail": {
+      "type": "string"
+    },
+    "tail_type": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    }
+  }
+}

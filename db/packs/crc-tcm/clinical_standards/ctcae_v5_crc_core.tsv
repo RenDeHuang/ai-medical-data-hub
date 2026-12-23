@@ -1,0 +1,25 @@
+toxicity_key	ctcae_term	zh_name	ncit_code	meddra_code	grade	grade_ncit_code	criteria
+oipn	Peripheral sensory neuropathy	奥沙利铂周围神经毒性 (OIPN)	C143752	10034620	1	C144328	Asymptomatic
+oipn	Peripheral sensory neuropathy	奥沙利铂周围神经毒性 (OIPN)	C143752	10034620	2	C144912	Moderate symptoms; limiting instrumental ADL
+oipn	Peripheral sensory neuropathy	奥沙利铂周围神经毒性 (OIPN)	C143752	10034620	3	C145535	Severe symptoms; limiting self care ADL
+oipn	Peripheral sensory neuropathy	奥沙利铂周围神经毒性 (OIPN)	C143752	10034620	4	C146043	Life-threatening consequences; urgent intervention indicated
+cid	Diarrhea	化疗相关性腹泻 (CID)	C57788	10012727	1	C57170	Increase of <4 stools per day over baseline; mild increase in ostomy output compared to baseline
+cid	Diarrhea	化疗相关性腹泻 (CID)	C57788	10012727	2	C57293	Increase of 4-6 stools per day over baseline; moderate increase in ostomy output compared to baseline; limiting instrumental ADL
+cid	Diarrhea	化疗相关性腹泻 (CID)	C57788	10012727	3	C57418	Increase of >=7 stools per day over baseline; hospitalization indicated; severe increase in ostomy output compared to baseline; limiting self care ADL
+cid	Diarrhea	化疗相关性腹泻 (CID)	C57788	10012727	4	C57553	Life-threatening consequences; urgent intervention indicated
+cid	Diarrhea	化疗相关性腹泻 (CID)	C57788	10012727	5	C57684	Death
+hfs	Palmar-plantar erythrodysesthesia syndrome	手足综合征 (HFS)	C143726	10054524	1	C144310	Minimal skin changes or dermatitis (e.g., erythema, edema, or hyperkeratosis) without pain
+hfs	Palmar-plantar erythrodysesthesia syndrome	手足综合征 (HFS)	C143726	10054524	2	C144889	Skin changes (e.g., peeling, blisters, bleeding, fissures, edema, or hyperkeratosis) with pain; limiting instrumental ADL
+hfs	Palmar-plantar erythrodysesthesia syndrome	手足综合征 (HFS)	C143726	10054524	3	C145509	Severe skin changes (e.g., peeling, blisters, bleeding, fissures, edema, or hyperkeratosis) with pain; limiting self care ADL
+wbc	White blood cell decreased	白细胞减少 (WBC)	C143948	10049182	1	C144489	<LLN-3000/mm3; <LLN-3.0 x 10e9/L
+wbc	White blood cell decreased	白细胞减少 (WBC)	C143948	10049182	2	C145105	<3000-2000/mm3; <3.0-2.0 x 10e9/L
+wbc	White blood cell decreased	白细胞减少 (WBC)	C143948	10049182	3	C145725	<2000-1000/mm3; <2.0-1.0 x 10e9/L
+wbc	White blood cell decreased	白细胞减少 (WBC)	C143948	10049182	4	C146198	<1000/mm3; <1.0 x 10e9/L
+plt	Platelet count decreased	血小板减少 (PLT)	C143764	10035528	1	C144338	<LLN-75,000/mm3; <LLN-75.0 x 10e9/L
+plt	Platelet count decreased	血小板减少 (PLT)	C143764	10035528	2	C144924	<75,000-50,000/mm3; <75.0-50.0 x 10e9/L
+plt	Platelet count decreased	血小板减少 (PLT)	C143764	10035528	3	C145549	<50,000-25,000/mm3; <50.0-25.0 x 10e9/L
+plt	Platelet count decreased	血小板减少 (PLT)	C143764	10035528	4	C146055	<25,000/mm3; <25.0 x 10e9/L
+alt	Alanine aminotransferase increased	谷丙转氨酶升高 (ALT)	C143267	10001551	1	C143966	>ULN-3.0 x ULN if baseline was normal; 1.5-3.0 x baseline if baseline was abnormal
+alt	Alanine aminotransferase increased	谷丙转氨酶升高 (ALT)	C143267	10001551	2	C144503	>3.0-5.0 x ULN if baseline was normal; >3.0-5.0 x baseline if baseline was abnormal
+alt	Alanine aminotransferase increased	谷丙转氨酶升高 (ALT)	C143267	10001551	3	C145121	>5.0-20.0 x ULN if baseline was normal; >5.0-20.0 x baseline if baseline was abnormal
+alt	Alanine aminotransferase increased	谷丙转氨酶升高 (ALT)	C143267	10001551	4	C145734	>20.0 x ULN if baseline was normal; >20.0 x baseline if baseline was abnormal
