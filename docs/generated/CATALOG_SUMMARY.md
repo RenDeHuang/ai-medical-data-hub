@@ -3,9 +3,9 @@
 > AUTO-GENERATED VIEW — DO NOT EDIT MANUALLY. Compiled deterministically by `python3 etl/compile_db.py` from SSOT (`contracts/` + `registry/`).
 
 - **SSOT 总收录核验资源**：**191** 项（零重复，全部通过 `contracts/dataset_contract.schema.json` 四段式契约校验）
-- **仓内已物化 L0 数据字典**：**15** 份（SHA-256 绑定）
+- **仓内已物化 L0 数据字典**：**16** 份（SHA-256 绑定）
 - **结直肠癌科研课题 Playbooks**：**7** 套
-- **已记录避坑与排雷条款**：**10** 条
+- **已记录避坑与排雷条款**：**12** 条
 
 ## 一、按结直肠癌专病相关性三环分布 (`crc_tier`)
 
@@ -30,10 +30,10 @@
 
 | 托管层级 | 收录数量 | 说明 |
 | :--- | ---: | :--- |
-| `Tier-A-InRepo` | **3** | 仓内直读（克隆即查，含 SHA-256 校验与精确数据字典） |
-| `Tier-B-OpenDownload` | **113** | 开放可下载（附可执行命令、镜像与肠癌抽取规则） |
-| `Tier-C-WebOrDUA` | **66** | 网页检索 / API / DUA 申请 / 版权指南官方元数据入口 |
-| `Tier-D-BrokenOrDemo` | **9** | 已核验失效或仅含 Demo 的黑名单条目（防 AI 踩坑） |
+| `Tier-A-InRepo` | **4** | 仓内直读（克隆即查，含 SHA-256 校验与精确数据字典） |
+| `Tier-B-OpenDownload` | **112** | 开放可下载（附可执行命令、镜像与肠癌抽取规则） |
+| `Tier-C-WebOrDUA` | **64** | 网页检索 / API / DUA 申请 / 版权指南官方元数据入口 |
+| `Tier-D-BrokenOrDemo` | **11** | 已核验失效或仅含 Demo 的黑名单条目（防 AI 踩坑） |
 
 ## 四、仓内 SQLite (`db/tcm_ai_hub.sqlite`) 零网络直查核心表
 

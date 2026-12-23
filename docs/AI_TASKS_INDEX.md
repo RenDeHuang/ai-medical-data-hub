@@ -47,7 +47,7 @@
 
 | 专病层级 | 质检 | 名称 | 数据类型 | 规模与内容 | 协议 | 入口 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `L0-CRC-Core` | 🟢 AI-Ready | **TCM-CRC 结直肠癌中西医结合开源 AI 数据包** | `Multimodal-Vision-Signal` | 292 例肠癌住院病案 + 5 例名家肠癌医案 + 345 条肠癌多轮问诊 + 41 条古籍病证条文 + 150 题肠癌医考与处方安全评测集 + 19,651 条抗肠癌药理三元组 + 114 条肠道菌群互作三元组 + 3,642 篇 PubMed 分类题录 + 727 条 IF>=10 问题 + CTCAE/证候/口语本体 | 分层：CC BY-NC-SA 4.0 / Public Domain / CC BY 4.0 | [直达](../db/packs/crc-tcm/) |
+| `L0-CRC-Core` | 🟢 AI-Ready | **TCM-CRC 结直肠癌中西医结合开源 AI 数据包** | `Multimodal-Vision-Signal` | 292 例肠癌住院病案 + 5 例名家肠癌医案 + 345 条肠癌多轮问诊 + 41 条古籍病证条文 + 150 题肠癌医考与处方安全评测集 + 19,651 条抗肠癌药理三元组 + 114 条肠道菌群互作三元组 + 12 项指南分期/分子标志物锚点 + 3,642 篇 PubMed 分类题录 + 727 条 IF>=10 问题 + CTCAE/证候/口语本体 | 分层：CC BY-NC-SA 4.0 / Public Domain / CC BY 4.0 | [直达](../db/packs/crc-tcm/) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **HuatuoGPT-II 华佗二代中文中西医与执业医考大模型** | `Open-Model-Weights` | 7B / 13B / 34B 开源中文医疗大模型系列，采用单阶段领域适配方法 | Apache-2.0（学术与合规商用见官方声明） | [入口](https://github.com/FreedomIntelligence/HuatuoGPT-II) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **ShizhenGPT 多模态指令数据** | `Multimodal-Vision-Signal` | 文本/视觉/语音/ECG 共约 31.1 万条 | 未标注 | [入口](https://hf-mirror.com/datasets/FreedomIntelligence/TCM-Instruction-Tuning-ShizhenGPT) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **ShizhenGPT 李时珍开源多模态中医大模型家族（7B-Omni / 7B-VL / 32B-LLM）** | `Open-Model-Weights` | 7B-Omni / 7B-VL / 32B-LLM 开源权重，覆盖文本与望闻问切多模态中医理解 | Apache-2.0（以官方仓库为准） | [入口](https://github.com/FreedomIntelligence/ShizhenGPT) |
@@ -56,7 +56,7 @@
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **BenTsao / BenCao 本草（原华驼）知识图谱增强医疗大模型** | `Open-Model-Weights` | 哈工大 SCIR 实验室开源医学知识图谱指令微调框架与 LoRA 权重 | Apache-2.0（仅限研究用途，见仓库） | [入口](https://github.com/SCIR-HI/Huatuo-Llama-Med-Chinese) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **BianQue 扁鹊多轮主动追问医疗对话大模型** | `Open-Model-Weights` | 基于 ChatGLM 与 BianQueCorpus 构建的主动追问式中文医疗对话模型 | Apache-2.0 / 学术研究（见仓库） | [入口](https://github.com/scutcyr/BianQue) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **CME-AQA 针灸推拿动作质量评估数据集** | `Multimodal-Vision-Signal` | 针灸/推拿各 61 名受试者第一+第三人称同步视频 | 见仓库 | [入口](https://researchdata.durham.ac.uk/collections/r1jm214p229) |
-| `L2-TCM-Foundation` | 🟢 AI-Ready | **CMtMedQA（仲景）** | `Instruction-Dialogue-SFT` | 约 7 万条真实多轮医患对话 | Apache-2.0 | [入口](https://hf-mirror.com/datasets/Suprit/CMtMedQA) |
+| `L2-TCM-Foundation` | 🟢 AI-Ready | **CMtMedQA（仲景）** | `Instruction-Dialogue-SFT` | 68,023 条真实医患多轮问诊（实测全量 167 MB；已抽提 345 条肠癌问诊物化入仓 crc_dialogues_sft.jsonl） | Apache-2.0 | [入口](https://hf-mirror.com/datasets/Suprit/CMtMedQA) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **ChatMed KG** | `Knowledge-Graph-Triples` | 中医知识图谱 | 未标注 | [入口](https://github.com/ywjawmw/TCM_KG) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **ChatMed_Consult_Dataset** | `Instruction-Dialogue-SFT` | 50w+ 在线问诊+回复 | 未标注 | [入口](https://hf-mirror.com/datasets/michaelwzhu/ChatMed_Consult_Dataset) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **ChiMed 中文医疗多阶段语料（Qilin-Med）** | `Instruction-Dialogue-SFT` | 约 3 GB 中文医疗 CPT / SFT / DPO 多阶段训练数据 | 未标注 | [入口](https://huggingface.co/datasets/williamliu/ChiMed) |
@@ -73,17 +73,17 @@
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **Sunsimiao 孙思邈开源中文医疗与中医大模型** | `Open-Model-Weights` | 基于 Baichuan/ChatGLM/Qwen 等底座微调的开源中文医疗与中医大模型系列 | Apache-2.0 / 见仓库模型协议 | [入口](https://github.com/thomas-yanxin/Sunsimiao) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **SylvanL 中医标准术语与方药指令集（SFT）** | `Ontology-Terminology-Standard` | 12,889 条融合 ICD-10、中医国标疾病证候、方剂（含君臣佐使）、中药与穴位解释指令 | 未标注 | [入口](https://huggingface.co/datasets/SylvanL/Traditional-Chinese-Medicine-Dataset-SFT) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **SylvanL 中医考试题库（TCM-Exam）** | `Evaluation-Benchmark-QA` | 中医综合考试选择题集（HF 累计下载 1,300+） | 未标注 | [入口](https://huggingface.co/datasets/SylvanL/Traditional-Chinese-Medicine-Exam) |
-| `L2-TCM-Foundation` | 🟢 AI-Ready | **TCM-Ladder 文本部分** | `Instruction-Dialogue-SFT` | 多模态 QA | Apache-2.0 | [入口](https://github.com/orangeshushu/TCM-Ladder) |
+| `L2-TCM-Foundation` | 🟢 AI-Ready | **TCM-Ladder 文本部分** | `Instruction-Dialogue-SFT` | 官方全量 29,262 题（单选/多选 12,778 + 填空 7,682 + 视觉 8,802）+ 539 药材图 + 49 视频（实测 4.5 GB；文本肠癌考题已物化入 crc_exam_bench.jsonl） | Apache-2.0 | [入口](https://github.com/orangeshushu/TCM-Ladder) |
 | `L2-TCM-Foundation` | 🟡 Raw-Open | **TCM-QG 文献问题生成（CHIP2020）** | `Knowledge-Graph-Triples` | 约 5000 文本、1.3 万问答 | CC BY-SA 4.0 | [入口](https://tianchi.aliyun.com/dataset/dataDetail?dataId=86895) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **TCMChat-dataset-600k** | `Instruction-Dialogue-SFT` | 中药知识问答与推荐指令数据 | 未标注 | [入口](https://hf-mirror.com/datasets/ZJUFanLab/TCMChat-dataset-600k) |
-| `L2-TCM-Foundation` | 🟢 AI-Ready | **TechTCM / TCMQA（含执业中医师人类基线）** | `Evaluation-Benchmark-QA` | 33,872+ 道中医多选题 + 5,250 题由 102 名执业中医师作答记录（人类基线 62.10%） | Academic-Open (HF TechTCM/TCMQA) | [入口](https://huggingface.co/datasets/TechTCM/TCMQA) |
+| `L2-TCM-Foundation` | 🟢 AI-Ready | **TechTCM / TCMQA（含执业中医师人类基线）** | `Evaluation-Benchmark-QA` | 33,872 道多选题 + 5,250 道 102 名执业中医师标注题（实测 Parquet 10 MB；含人类医生正确率基线的肠癌题已物化入 crc_exam_bench.jsonl） | Academic-Open (HF TechTCM/TCMQA) | [入口](https://huggingface.co/datasets/TechTCM/TCMQA) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **Zhongjing / CMLM-ZhongJing 仲景开源中医多轮问诊大模型** | `Open-Model-Weights` | 完整 CPT+SFT+RLHF 流程的中医大模型系列（含轻量级 ZhongJing-2-1.8B） | Apache-2.0 / 学术研究（见仓库） | [入口](https://github.com/pariskang/CMLM-ZhongJing) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **cMedQA2** | `Instruction-Dialogue-SFT` | 约 10.8 万问 / 20 万答 | 研究用 | [入口](https://github.com/zhangsheng93/cMedQA2) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **webMedQA** | `Instruction-Dialogue-SFT` | 约 6.3 万在线问诊问 | 未标注 | [入口](https://github.com/hejunqing/webMedQA) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **中国药典一部指令数据** | `Instruction-Dialogue-SFT` | 基于《中国药典》一部构建 KnowledgeQA + PrescriptionWriting | 未标注 | [入口](https://github.com/QLU-NLP/BianCang/tree/main/ChP-TCM) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **传统中医学 SFT/Pretrain 集** | `Structured-Clinical-EHR-Cohort` | 医案/典籍/百科约 1GB | 未标注 | [入口](https://hf-mirror.com/datasets/SylvanL/Traditional-Chinese-Medicine-Dataset-Pretrain) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **针灸症状–穴位 QA 数据集** | `Instruction-Dialogue-SFT` | 2000 条针灸症状–穴位问答对 | 未标注 | [入口](https://github.com/zxy3129966326-oss/acupuncture-qa-dataset) |
-| `L2-TCM-Foundation` | 🔵 Web/API/DUA | **MedDialog 中英医疗对话** | `Instruction-Dialogue-SFT` | 中文约 110 万场医患对话 | 需同意 HF 条款 | [入口](https://hf-mirror.com/datasets/medical_dialog（gated) |
+| `L2-TCM-Foundation` | 🔵 Web/API/DUA | **MedDialog 中英医疗对话** | `Instruction-Dialogue-SFT` | 中文约 110 万场医患对话 | 需同意 HF 条款 | [入口](https://hf-mirror.com/datasets/medical_dialog) |
 | `L2-TCM-Foundation` | 🔵 Web/API/DUA | **TCM-Ladder** | `Evaluation-Benchmark-QA` | 多模态 QA | Apache-2.0 | [入口](https://tcmladder.com) |
 
 ## 3. 开源中医与中文医疗模型权重 (Open TCM/Medical Models)（7 项）
@@ -107,25 +107,25 @@
 | 专病层级 | 质检 | 名称 | 数据类型 | 规模与内容 | 协议 | 入口 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `L0-CRC-Core` | 🟢 AI-Ready | **GB/T 16751 中医临床诊疗术语国家标准（病/证/治法 + 仓内肠癌口语映射）** | `Clinical-Guideline-Standard` | GB/T 16751.1/2/3 国家标准官方入口 + 仓内 68 条肠癌口语四诊标准映射表 | CC BY 4.0（仓内映射表）；国标原文见国家标准全文公开系统 | [直达](../db/ontology/symptom_mapping_gbt.tsv) |
-| `L0-CRC-Core` | 🟢 AI-Ready | **TCM-CRC 结直肠癌中西医结合开源 AI 数据包** | `Multimodal-Vision-Signal` | 292 例肠癌住院病案 + 5 例名家肠癌医案 + 345 条肠癌多轮问诊 + 41 条古籍病证条文 + 150 题肠癌医考与处方安全评测集 + 19,651 条抗肠癌药理三元组 + 114 条肠道菌群互作三元组 + 3,642 篇 PubMed 分类题录 + 727 条 IF>=10 问题 + CTCAE/证候/口语本体 | 分层：CC BY-NC-SA 4.0 / Public Domain / CC BY 4.0 | [直达](../db/packs/crc-tcm/) |
+| `L0-CRC-Core` | 🟢 AI-Ready | **TCM-CRC 结直肠癌中西医结合开源 AI 数据包** | `Multimodal-Vision-Signal` | 292 例肠癌住院病案 + 5 例名家肠癌医案 + 345 条肠癌多轮问诊 + 41 条古籍病证条文 + 150 题肠癌医考与处方安全评测集 + 19,651 条抗肠癌药理三元组 + 114 条肠道菌群互作三元组 + 12 项指南分期/分子标志物锚点 + 3,642 篇 PubMed 分类题录 + 727 条 IF>=10 问题 + CTCAE/证候/口语本体 | 分层：CC BY-NC-SA 4.0 / Public Domain / CC BY 4.0 | [直达](../db/packs/crc-tcm/) |
+| `L0-CRC-Core` | ✅ 仓内已物化非版权结构化指南锚点 | **中华中医药学会 / 中国中西医结合学会 结直肠癌诊疗指南与专家共识（官方元数据索引）** | `Clinical-Guideline-Standard` | 12 项非版权结直肠癌分期/围治疗期–标准证型–经方/中成药–分子标志物结构化锚点（严守零版权 PDF 红线） | Copyrighted — Metadata & Official Index Only | [入口](https://www.cacm.org.cn/) |
 | `L0-CRC-Core` | 🟢 AI-Ready | **DongYuan 东垣中西医结合脾胃病诊疗框架** | `Portal-Index-Meta` | 面向脾胃/消化系统疾病的中西医双模型知识推理数据与代码 | 未标注 | [入口](https://github.com/DYJG-research/DongYuan) |
 | `L0-CRC-Core` | 🟢 AI-Ready | **GMrepo v3 人类肠道宏基因组结直肠癌专页** | `Pharmacology-Omics-Relational` | 全库 118,965 样本；提供 MeSH: D015179（结直肠肿瘤）专属菌群标志物页面与可编程 REST API | CC BY-NC | [入口](https://gmrepo.humangut.info/phenotypes/D015179/909656) |
 | `L0-CRC-Core` | 🟢 AI-Ready | **ITCM 整合中医药药效转录组平台** | `Pharmacology-Omics-Relational` | 25,857 方剂 + 496 个中药活性成分的 1,488 条统一 RNA-seq 扰动转录谱（支持 CMap/GSEA 逆向匹配肠癌差异基因） | 学术使用 | [入口](http://itcm.biotcm.net/) |
 | `L0-CRC-Core` | 🟢 AI-Ready | **ScienceDB 中西医结合结直肠癌预后因果分析代码集** | `Portal-Index-Meta` | 吉林省中西医结合医院肛肠/肿瘤团队 COADREAD 遗传因果与预后分析配套数据代码 | 见 ScienceDB | [入口](https://doi.org/10.57760/sciencedb.0140t) |
-| `L0-CRC-Core` | 🟢 AI-Ready | **SymMap 2.0（症状–UMLS 肠癌映射）** | `Ontology-Terminology-Standard` | 1,717 中医症状 ↔ 961 西医 UMLS 症状（可锚定 UMLS: C0009402 结直肠肿瘤反查草药与靶点） | 学术使用 | [入口](http://www.symmap.org/download/) |
-| `L0-CRC-Core` | 🟢 AI-Ready | **TCMIO 中医药免疫肿瘤学数据库** | `Pharmacology-Omics-Relational` | 400 个肿瘤免疫靶点（PD-1/PD-L1/VEGF/STAT3/EGFR 等）、1,493 首方剂、618 味中药、16,437 个成分、15.7 万配体–靶点互作 | 学术使用 | [入口](http://tcmio.xielab.net/) |
+| `L0-CRC-Core` | 🟢 AI-Ready | **SymMap 2.0（症状–UMLS 肠癌映射）** | `Ontology-Terminology-Standard` | SymMap v2.0 官方开放表与结直肠癌网络（SMDE07348 D015179 / SMDE07339 D003110：257 味中药、719 靶基因、2,108 分子；核心链路已物化入 crc_pharmacology_kg.tsv） | 学术使用 | [入口](http://www.symmap.org/download/) |
+| `L0-CRC-Core` | 🟢 AI-Ready | **TCMIO 中医药免疫肿瘤学数据库** | `Pharmacology-Omics-Relational` | 1,493 首药典复方、618 味中药、16,437 成分、400 肿瘤免疫靶点（实测 9 个官方开放下载包共 50.9 MB；12 肠癌免疫靶点全链路已物化入 crc_pharmacology_kg.tsv） | 学术使用 | [入口](http://tcmio.xielab.net/) |
 | `L0-CRC-Core` | 🟢 AI-Ready | **WHO ICD-11 第 26 章传统医学病证本体（TM1 & TM2）** | `Ontology-Terminology-Standard` | TM1 含 150 种传统医学疾病与 196 种证候编码（2025 新增 TM2），官方 REST API 支持本地容器离线部署 | CC BY-ND 3.0 IGO | [入口](https://icd.who.int/icdapi) |
 | `L0-CRC-Core` | 🟢 AI-Ready | **gutMGene v2.0 肠道菌群与代谢物靶基因库** | `Pharmacology-Omics-Relational` | 4,860 条文献因果/相关关联 + 2,476,040 条人类与小鼠代谢重构关联 | CC BY-NC 4.0 | [入口](http://bio-computing.hrbmu.edu.cn/gutmgene) |
 | `L0-CRC-Core` | 🔵 Web/API/DUA | **CACA《中国肿瘤整合诊治指南（结直肠癌 / 中西医整合）》官方索引** | `Clinical-Guideline-Standard` | 中国抗癌协会结直肠癌整合诊治与中西医结合康复指南官方索引 | Copyrighted — Official Metadata Index Only | [入口](http://www.caca.org.cn/) |
-| `L0-CRC-Core` | 🔵 Web/API/DUA | **CancerHSP v1.3 抗癌中药系统药理学库** | `Multimodal-Vision-Signal` | 2,439 味抗癌中药、3,575 个抗癌成分（含 9 项 ADME 参数）、832 个靶蛋白、492 种肿瘤细胞系（含 HCT116/HT-29/SW480/LoVo 等结肠癌细胞系）活性数据 | 学术使用 | [入口](https://old.tcmsp-e.com/CancerHSP.php) |
+| `L0-CRC-Core` | 🔵 Web/API/DUA | **CancerHSP v1.3 抗癌中药系统药理学库** | `Multimodal-Vision-Signal` | 2,439 抗癌中药、3,575 成分、832 靶点、45 株大肠癌细胞系（641 条 HCT116/HT-29/SW480/LoVo/Caco-2 等实测 IC50 活性已物化入 crc_pharmacology_kg.tsv） | 学术使用 | [入口](https://old.tcmsp-e.com/CancerHSP.php) |
 | `L0-CRC-Core` | 🔵 Web/API/DUA | **Evi-BERT 中医临床 RCT 证据抽取语料** | `Multimodal-Vision-Signal` | 覆盖结直肠癌、中风等 11 个国家中医药优势病种共 24,244 条中文 RCT 证据标注与 113 条抽取规则 | CC BY（论文） | [入口](https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2024.1454945/full) |
 | `L0-CRC-Core` | 🔵 Web/API/DUA | **HERB 2.0 本草组鉴（肿瘤检索）** | `Multimodal-Vision-Signal` | 6,892 中药、44,595 成分、6,743 方剂、8,558 临床试验（可按 Colorectal Neoplasms / DisGeNET 过滤） | 学术使用 | [入口](http://herb.ac.cn/v2) |
 | `L0-CRC-Core` | 🔵 Web/API/DUA | **MASI 菌群–活性物质互作库** | `Pharmacology-Omics-Relational` | 806 种微生物、119 种草药活性物质、11,215 条物质↔菌群↔疾病互作记录 | 学术使用 | [入口](https://www.aiddlab.com/MASI/) |
 | `L0-CRC-Core` | 🔵 Web/API/DUA | **MicrobeTCM 中医药微生物组数据库** | `Pharmacology-Omics-Relational` | 171 种疾病（含结直肠疾病）、725 种微生物、1,468 首方剂、1,032 味中药、35 组针灸处方对菌群调控记录 | 学术使用 | [入口](https://www.microbetcm.com) |
-| `L0-CRC-Core` | 🔵 Web/API/DUA | **NPACT 植物源抗癌化合物活性靶点库** | `Multimodal-Vision-Signal` | 1,574 个经实验验证的植物抗癌化合物（含结肠癌等细胞系 IC50/EC50/GI50 与体内外活性） | 学术使用 | [入口](http://crdd.osdd.net/raghava/npact/) |
 | `L0-CRC-Core` | 🔵 Web/API/DUA | **ccTCM 肿瘤相关中药定量成分库** | `Multimodal-Vision-Signal` | 273 味抗肿瘤药材、1,449 个定量化学成分与癌症信号通路关联 | 学术使用 | [入口](http://www.cctcm.org.cn) |
-| `L0-CRC-Core` | 🔵 Web/API/DUA | **中华中医药学会 / 中国中西医结合学会 结直肠癌诊疗指南与专家共识（官方元数据索引）** | `Clinical-Guideline-Standard` | 中华中医药学会与中西医结合学会结直肠癌中医指南、团体标准与专家共识权威索引 | Copyrighted — Metadata & Official Index Only | [入口](https://www.cacm.org.cn/) |
 | `L0-CRC-Core` | 🔵 Web/API/DUA | **结直肠癌术前中医证候–肠道菌群配对队列** | `Ontology-Terminology-Standard` | 109 例排除手术/化疗干扰的初治结直肠癌患者中医证型与粪便菌群测序研究 | 学术 | [入口](https://pmc.ncbi.nlm.nih.gov/articles/PMC10623286/) |
+| `L0-CRC-Core` | ⚠️ 远端服务器宕机 (HTTP 502/Timeout) | **NPACT 植物源抗癌化合物活性靶点库** | `Multimodal-Vision-Signal` | 1,574 个经实验验证的植物抗癌化合物（含结肠癌等细胞系 IC50/EC50/GI50 与体内外活性） | 学术使用 | [入口](http://crdd.osdd.net/raghava/npact/) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **CMAUP** | `Pharmacology-Omics-Relational` | 有用植物（含中药）多靶点活性/通路/疾病景观 | 学术使用 | [入口](https://www.bidd.group/CMAUP/) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **DCABM-TCM** | `Pharmacology-Omics-Relational` | 方剂/草药入血原型与代谢物 + 检测条件（约 1816 个有结构入血成分） | 未标注 | [入口](http://bionet.ncpsb.org.cn/dcabm-tcm/) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **NPASS** | `Pharmacology-Omics-Relational` | 天然产物活性/靶点 | 学术使用 | [入口](http://bidd.group/NPASS/) |
@@ -174,7 +174,6 @@
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **中国药典一部指令数据** | `Instruction-Dialogue-SFT` | 基于《中国药典》一部构建 KnowledgeQA + PrescriptionWriting | 未标注 | [入口](https://github.com/QLU-NLP/BianCang/tree/main/ChP-TCM) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **中成药公开数据集 RAG-CPMF** | `Portal-Index-Meta` | 持续更新大规模中成药公开数据 | 未标注 | [入口](https://gitee.com/tcmdoc/cpm) |
 | `L2-TCM-Foundation` | 🟡 Raw-Open | **中药说明书 NER（OpenKG/CHIP）** | `Knowledge-Graph-Triples` | 1997 说明书、13 类实体 59,803 标注 | CC BY-SA 4.0 | [入口](https://tianchi.aliyun.com/dataset/dataDetail?dataId=86819) |
-| `L2-TCM-Foundation` | 🟢 AI-Ready | **倪海厦《人纪》语料** | `Unstructured-Text-Corpus` | 名医讲解结构化 | 未标注 | [入口](https://github.com/Renhuai123/nihai-renji-corpus) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **知识图谱 TCM demo** | `Knowledge-Graph-Triples` | 数据集+可视化 | 未标注 | [入口](https://github.com/fengxi177/Knowlegde_Graph_TCM) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **科学数据银行 ScienceDB** | `Portal-Index-Meta` | — | 视数据集 | [入口](https://www.scidb.cn/) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **韩医 embedding 数据集** | `Knowledge-Graph-Triples` | 约 11.3 万三元组 | 未标注 | [入口](https://hf-mirror.com/datasets/cnupo23/korean-medicine-embedding-dataset) |
@@ -201,6 +200,7 @@
 | `L2-TCM-Foundation` | 🔴 Demo/Offline | **ETM-DB** | `Pharmacology-Omics-Relational` | 草药–靶点 | 未标注 | [入口](http://biosoft.kaist.ac.kr/etm/) |
 | `L2-TCM-Foundation` | 🔴 Demo/Offline | **OpenTCM 古籍溯源应用仓（注意与妇科 KG 同名区分）** | `Knowledge-Graph-Triples` | 古籍检索溯源工程框架（预期本地 160k_index.jsonl） | 未标注 | [入口](https://github.com/XY1123-TCM/OpenTCM) |
 | `L2-TCM-Foundation` | 🔴 Demo/Offline | **TM-MC 东北亚传统药物成分库** | `Pharmacology-Omics-Relational` | v1 约 536 药材，2.0 约 3.4 万化合物 | 未标注 | [入口](http://informatics.kiom.re.kr/compound/) |
+| `L2-TCM-Foundation` | ⚠️ 死链已下线 (HTTP 404) | **倪海厦《人纪》语料** | `Unstructured-Text-Corpus` | 名医讲解结构化 | 未标注 | [入口](https://github.com/Renhuai123/nihai-renji-corpus) |
 
 ## 5. 结直肠癌及中医临床 EHR 与智能体 (Clinical EHR & CRC Agent)（58 项）
 
@@ -210,7 +210,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `L0-CRC-Core` | 🟢 AI-Ready | **GB/T 16751 中医临床诊疗术语国家标准（病/证/治法 + 仓内肠癌口语映射）** | `Clinical-Guideline-Standard` | GB/T 16751.1/2/3 国家标准官方入口 + 仓内 68 条肠癌口语四诊标准映射表 | CC BY 4.0（仓内映射表）；国标原文见国家标准全文公开系统 | [直达](../db/ontology/symptom_mapping_gbt.tsv) |
 | `L0-CRC-Core` | 🟢 AI-Ready | **NCI CTCAE v5.0 结直肠癌核心化疗毒副反应分级标准（仓内已物化）** | `Clinical-Guideline-Standard` | 6 类肠癌核心化疗毒副反应 × 24 条官方 CTCAE v5.0 分级判定标准 + NCIt/MedDRA 编码 | Public Domain (US NCI) | [直达](../db/ontology/ctcae_v5_oncology.tsv) |
-| `L0-CRC-Core` | 🟢 AI-Ready | **TCM-CRC 结直肠癌中西医结合开源 AI 数据包** | `Multimodal-Vision-Signal` | 292 例肠癌住院病案 + 5 例名家肠癌医案 + 345 条肠癌多轮问诊 + 41 条古籍病证条文 + 150 题肠癌医考与处方安全评测集 + 19,651 条抗肠癌药理三元组 + 114 条肠道菌群互作三元组 + 3,642 篇 PubMed 分类题录 + 727 条 IF>=10 问题 + CTCAE/证候/口语本体 | 分层：CC BY-NC-SA 4.0 / Public Domain / CC BY 4.0 | [直达](../db/packs/crc-tcm/) |
+| `L0-CRC-Core` | 🟢 AI-Ready | **TCM-CRC 结直肠癌中西医结合开源 AI 数据包** | `Multimodal-Vision-Signal` | 292 例肠癌住院病案 + 5 例名家肠癌医案 + 345 条肠癌多轮问诊 + 41 条古籍病证条文 + 150 题肠癌医考与处方安全评测集 + 19,651 条抗肠癌药理三元组 + 114 条肠道菌群互作三元组 + 12 项指南分期/分子标志物锚点 + 3,642 篇 PubMed 分类题录 + 727 条 IF>=10 问题 + CTCAE/证候/口语本体 | 分层：CC BY-NC-SA 4.0 / Public Domain / CC BY 4.0 | [直达](../db/packs/crc-tcm/) |
 | `L0-CRC-Core` | 🟢 AI-Ready | **DongYuan 东垣中西医结合脾胃病诊疗框架** | `Portal-Index-Meta` | 面向脾胃/消化系统疾病的中西医双模型知识推理数据与代码 | 未标注 | [入口](https://github.com/DYJG-research/DongYuan) |
 | `L0-CRC-Core` | 🟢 AI-Ready | **ITCM 整合中医药药效转录组平台** | `Pharmacology-Omics-Relational` | 25,857 方剂 + 496 个中药活性成分的 1,488 条统一 RNA-seq 扰动转录谱（支持 CMap/GSEA 逆向匹配肠癌差异基因） | 学术使用 | [入口](http://itcm.biotcm.net/) |
 | `L0-CRC-Core` | 🟢 AI-Ready | **WHO ICD-11 第 26 章传统医学病证本体（TM1 & TM2）** | `Ontology-Terminology-Standard` | TM1 含 150 种传统医学疾病与 196 种证候编码（2025 新增 TM2），官方 REST API 支持本地容器离线部署 | CC BY-ND 3.0 IGO | [入口](https://icd.who.int/icdapi) |
@@ -221,9 +221,9 @@
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **TCM-DiagCommit 循证辨证决策智能体基准** | `Structured-Clinical-EHR-Cohort` | 1,834 例真实病案 × 13 种任务变体（t1/t2/t3 三阶段证据视图，考核 commit/acquire/defer/abstain） | CC BY 4.0 / MIT | [入口](https://github.com/Ethan-ai637/TCM-DiagCommit) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **TCM-Prescription-Recommendation** | `Structured-Clinical-EHR-Cohort` | 基于教材的「症状–疾病–处方」集 | 未标注 | [入口](https://github.com/lin-haust/TCM-Prescription-Recommendation) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **TCM-SD 辨证数据集** | `Structured-Clinical-EHR-Cohort` | 54,152 条真实病历、148 证 | CC BY-NC-SA 4.0 | [入口](https://tianchi.aliyun.com/dataset/dataDetail?dataId=139034) |
-| `L1-CRC-Adjacent` | 🟡 Raw-Open | **TCM-Symptom-NER 中医医案结构化摘要集** | `Multimodal-Vision-Signal` | 2,107 份医案全文与人工字段级摘要（TCM-Symptom-NER 仓，含 main/second/tongue/pulse/chinese/western） | Academic-Open (GitHub alexislintw/TCM-Symptom-NER) | [入口](https://github.com/alexislintw) |
+| `L1-CRC-Adjacent` | 🟡 Raw-Open | **TCM-Symptom-NER 中医医案结构化摘要集** | `Multimodal-Vision-Signal` | 2,107 份结构化医案摘要（实测 31 MB；修复 # 伪 JSON 与舌脉颠倒后的 5 例肠癌名家医案已物化入 crc_master_cases.jsonl） | Academic-Open (GitHub alexislintw/TCM-Symptom-NER) | [入口](https://github.com/alexislintw) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **TCM4NSCLC 非小细胞肺癌长程门诊医案集** | `Structured-Clinical-EHR-Cohort` | 3,790 例名医结构化纵向门诊肿瘤病案（含汤剂+中成药任务及 10 类 NER 标注） | 见 Zenodo（*Sci Data* 2026） | [入口](https://doi.org/10.5281/zenodo.18870277) |
-| `L1-CRC-Adjacent` | 🟢 AI-Ready | **TCMEval-PA 中药处方审核评测集** | `Structured-Clinical-EHR-Cohort` | 328 道处方安全与配伍禁忌审核题（单选 297 + 多选 31）+ 5 个评测 Notebook | CC BY 4.0 | [入口](https://figshare.com/articles/dataset/TCMEval-PA/29651261) |
+| `L1-CRC-Adjacent` | 🟢 AI-Ready | **TCMEval-PA 中药处方审核评测集** | `Structured-Clinical-EHR-Cohort` | 328 道中药处方适宜性与配伍禁忌审核题（实测 TCMEval-PA.xlsx 66 KB；肿瘤/有毒中药安全子集已收入 crc_exam_bench.jsonl） | CC BY 4.0 | [入口](https://figshare.com/articles/dataset/TCMEval-PA/29651261) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **TCMNSCLC 肺癌真实世界辨证医案** | `Structured-Clinical-EHR-Cohort` | 全标注肺癌辨证/治法/汤药/中成药推理集 | 未标注 | [入口](https://hf-mirror.com/datasets/zhangxinxin0428/TCMNSCLC) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **TCM_EMR_text_mining_lung** | `Structured-Clinical-EHR-Cohort` | 中医电子病历文本挖掘（肺） | 未标注 | [入口](https://github.com/zihuitang/TCM_EMR_text_mining_lung) |
 | `L1-CRC-Adjacent` | 🔵 Web/API/DUA | **ETCM 2.0 方剂模块** | `Portal-Index-Meta` | 古代方剂 + 中成药（NGDC 记 4.8 万方） | 学术 | [入口](http://www.tcmip.cn/ETCM2/front/) |
@@ -247,10 +247,10 @@
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **Med-Shicheng 师承** | `Portal-Index-Meta` | 5 位国医大师经验，7 类任务 | 未标注 | [入口](https://github.com/NJUCM-BJUCM-TCM-AI/Med-Shicheng) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **PanckooAI/TCM_Datasets** | `Unstructured-Text-Corpus` | 中医书籍文献高质量文本 | 未标注 | [入口](https://github.com/PanckooAI/TCM_Datasets) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **PromptCBLUE** | `Instruction-Dialogue-SFT` | CBLUE 16 任务指令化 | 未标注 | [入口](https://github.com/michael-wzhu/PromptCBLUE) |
-| `L2-TCM-Foundation` | 🟢 AI-Ready | **TCM-BEST4SDT** | `Evaluation-Benchmark-QA` | 辨证论治病例 | Apache-2.0 | [入口](https://github.com/DYJG-research/TCM-BEST4SDT) |
+| `L2-TCM-Foundation` | 🟢 AI-Ready | **TCM-BEST4SDT** | `Evaluation-Benchmark-QA` | 600 题双语辨证与安全伦理评测集（实测 2.9 MB；含 3 类评测器代码） | Apache-2.0 | [入口](https://github.com/DYJG-research/TCM-BEST4SDT) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **TCM-PD / PTM 方剂–症状推荐集** | `Structured-Clinical-EHR-Cohort` | 原始 98,334 方 / 预处理 33,765 方（症状–中药 ID） | CKCEST 版权，仅研究 | [入口](https://github.com/yao8839836/PTM) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **TCMBank** | `Portal-Index-Meta` | 含方剂–疾病关系 | 未标注 | [入口](http://tcmbank.cn/) |
-| `L2-TCM-Foundation` | 🟢 AI-Ready | **TCMEval-SDT** | `Evaluation-Benchmark-QA` | 300 例证候 | CC BY 4.0 | [入口](https://github.com/zhuyan166/TCMEval) |
+| `L2-TCM-Foundation` | 🟢 AI-Ready | **TCMEval-SDT** | `Evaluation-Benchmark-QA` | 300 例中医辨证思维链评测集（Train 200 / Val 50 / Test 50，实测 580 KB） | CC BY 4.0 | [入口](https://github.com/zhuyan166/TCMEval) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **TCMPR 处方推荐集** | `Structured-Clinical-EHR-Cohort` | 症状–处方数据集 + 代码 | 未标注 | [入口](https://github.com/xdong97/TCMPR) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **Zhongjing / CMLM-ZhongJing 仲景开源中医多轮问诊大模型** | `Open-Model-Weights` | 完整 CPT+SFT+RLHF 流程的中医大模型系列（含轻量级 ZhongJing-2-1.8B） | Apache-2.0 / 学术研究（见仓库） | [入口](https://github.com/pariskang/CMLM-ZhongJing) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **cMedQA2** | `Instruction-Dialogue-SFT` | 约 10.8 万问 / 20 万答 | 研究用 | [入口](https://github.com/zhangsheng93/cMedQA2) |
@@ -260,12 +260,12 @@
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **中国药典一部指令数据** | `Instruction-Dialogue-SFT` | 基于《中国药典》一部构建 KnowledgeQA + PrescriptionWriting | 未标注 | [入口](https://github.com/QLU-NLP/BianCang/tree/main/ChP-TCM) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **中成药公开数据集 RAG-CPMF** | `Portal-Index-Meta` | 持续更新大规模中成药公开数据 | 未标注 | [入口](https://gitee.com/tcmdoc/cpm) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **传统中医学 SFT/Pretrain 集** | `Structured-Clinical-EHR-Cohort` | 医案/典籍/百科约 1GB | 未标注 | [入口](https://hf-mirror.com/datasets/SylvanL/Traditional-Chinese-Medicine-Dataset-Pretrain) |
-| `L2-TCM-Foundation` | 🟢 AI-Ready | **倪海厦《人纪》语料** | `Unstructured-Text-Corpus` | 名医讲解结构化 | 未标注 | [入口](https://github.com/Renhuai123/nihai-renji-corpus) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **名老中医传承创新管理平台** | `Structured-Clinical-EHR-Cohort` | 结构化记录医案/处方/学术思想 | 未标注 | [入口](https://github.com/lihan1206/rzz_minglaozhongyichuanchengchuangxin) |
 | `L2-TCM-Foundation` | 🟡 Raw-Open | **赵汉青门诊中医处方数据集（2025–2026）** | `Structured-Clinical-EHR-Cohort` | 335 张真实门诊处方、5,951 条药味级记录（122 患者 / 438 味药 / 90 病种 / 101 证型） | CC BY 4.0 | [入口](https://doi.org/10.5281/zenodo.21973162) |
 | `L2-TCM-Foundation` | 🔵 Web/API/DUA | **KampoDB 汉方数据库** | `Structured-Clinical-EHR-Cohort` | 汉方处方 | 未标注 | [入口](http://wakanmoview.inm.u-toyama.ac.jp/kampo) |
-| `L2-TCM-Foundation` | 🔵 Web/API/DUA | **MedDialog 中英医疗对话** | `Instruction-Dialogue-SFT` | 中文约 110 万场医患对话 | 需同意 HF 条款 | [入口](https://hf-mirror.com/datasets/medical_dialog（gated) |
+| `L2-TCM-Foundation` | 🔵 Web/API/DUA | **MedDialog 中英医疗对话** | `Instruction-Dialogue-SFT` | 中文约 110 万场医患对话 | 需同意 HF 条款 | [入口](https://hf-mirror.com/datasets/medical_dialog) |
 | `L2-TCM-Foundation` | 🔵 Web/API/DUA | **古籍方剂核心数据集 V1.0（中国中医科学院）** | `Ontology-Terminology-Standard` | 双人核验的标准化古籍方剂与病案核心记录 | PHDA 协议 | [入口](https://www.ncmi.cn/phda/dataDetails.do?id=CSTR:17970.11.A008X.202601.4.V1.0&language=en) |
+| `L2-TCM-Foundation` | ⚠️ 死链已下线 (HTTP 404) | **倪海厦《人纪》语料** | `Unstructured-Text-Corpus` | 名医讲解结构化 | 未标注 | [入口](https://github.com/Renhuai123/nihai-renji-corpus) |
 
 ## 6. 诊疗指南、临床标准与 AI 报告规范 (Guidelines & Standards)（8 项）
 
@@ -275,10 +275,10 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `L0-CRC-Core` | 🟢 AI-Ready | **GB/T 16751 中医临床诊疗术语国家标准（病/证/治法 + 仓内肠癌口语映射）** | `Clinical-Guideline-Standard` | GB/T 16751.1/2/3 国家标准官方入口 + 仓内 68 条肠癌口语四诊标准映射表 | CC BY 4.0（仓内映射表）；国标原文见国家标准全文公开系统 | [直达](../db/ontology/symptom_mapping_gbt.tsv) |
 | `L0-CRC-Core` | 🟢 AI-Ready | **NCI CTCAE v5.0 结直肠癌核心化疗毒副反应分级标准（仓内已物化）** | `Clinical-Guideline-Standard` | 6 类肠癌核心化疗毒副反应 × 24 条官方 CTCAE v5.0 分级判定标准 + NCIt/MedDRA 编码 | Public Domain (US NCI) | [直达](../db/ontology/ctcae_v5_oncology.tsv) |
+| `L0-CRC-Core` | ✅ 仓内已物化非版权结构化指南锚点 | **中华中医药学会 / 中国中西医结合学会 结直肠癌诊疗指南与专家共识（官方元数据索引）** | `Clinical-Guideline-Standard` | 12 项非版权结直肠癌分期/围治疗期–标准证型–经方/中成药–分子标志物结构化锚点（严守零版权 PDF 红线） | Copyrighted — Metadata & Official Index Only | [入口](https://www.cacm.org.cn/) |
 | `L0-CRC-Core` | 🔵 Web/API/DUA | **CACA《中国肿瘤整合诊治指南（结直肠癌 / 中西医整合）》官方索引** | `Clinical-Guideline-Standard` | 中国抗癌协会结直肠癌整合诊治与中西医结合康复指南官方索引 | Copyrighted — Official Metadata Index Only | [入口](http://www.caca.org.cn/) |
 | `L0-CRC-Core` | 🔵 Web/API/DUA | **CSCO《结直肠癌诊疗指南》官方索引与分子分型锚点** | `Clinical-Guideline-Standard` | 中国临床肿瘤学会（CSCO）年度更新结直肠癌分级推荐诊疗指南索引 | Copyrighted — Official Metadata Index Only | [入口](https://www.csco.org.cn/) |
 | `L0-CRC-Core` | 🔵 Web/API/DUA | **NCCN Colorectal Cancer Clinical Practice Guidelines 官方索引** | `Clinical-Guideline-Standard` | NCCN 结肠癌与直肠癌临床实践指南（国际金标准）官方入口 | NCCN Proprietary — Official Portal Index Only | [入口](https://www.nccn.org/guidelines/category_1) |
-| `L0-CRC-Core` | 🔵 Web/API/DUA | **中华中医药学会 / 中国中西医结合学会 结直肠癌诊疗指南与专家共识（官方元数据索引）** | `Clinical-Guideline-Standard` | 中华中医药学会与中西医结合学会结直肠癌中医指南、团体标准与专家共识权威索引 | Copyrighted — Metadata & Official Index Only | [入口](https://www.cacm.org.cn/) |
 | `L0-CRC-Core` | 🔵 Web/API/DUA | **国家卫生健康委员会《中国结直肠癌诊疗规范》官方与 PubMed 索引** | `Clinical-Guideline-Standard` | 国家卫健委最新版《中国结直肠癌诊疗规范》官方与英文精简版 PubMed 索引 | Official Government Protocol — Metadata Index Only | [入口](https://pubmed.ncbi.nlm.nih.gov/?term=Chinese+Protocol+of+Diagnosis+and+Treatment+of+Colorectal+Cancer) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **EQUATOR 医学 AI 研究报告与偏倚评估规范套件（TRIPOD+AI / CONSORT-AI / SPIRIT-AI / PROBAST）** | `Clinical-Guideline-Standard` | TRIPOD+AI（预测模型）、CONSORT-AI（AI 临床试验）、SPIRIT-AI（试验方案）、PROBAST（偏倚评估）权威核查表入口 | Open Access Reporting Checklists | [入口](https://www.equator-network.org/) |
 
@@ -288,12 +288,12 @@
 
 | 专病层级 | 质检 | 名称 | 数据类型 | 规模与内容 | 协议 | 入口 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `L0-CRC-Core` | 🟢 AI-Ready | **TCM-CRC 结直肠癌中西医结合开源 AI 数据包** | `Multimodal-Vision-Signal` | 292 例肠癌住院病案 + 5 例名家肠癌医案 + 345 条肠癌多轮问诊 + 41 条古籍病证条文 + 150 题肠癌医考与处方安全评测集 + 19,651 条抗肠癌药理三元组 + 114 条肠道菌群互作三元组 + 3,642 篇 PubMed 分类题录 + 727 条 IF>=10 问题 + CTCAE/证候/口语本体 | 分层：CC BY-NC-SA 4.0 / Public Domain / CC BY 4.0 | [直达](../db/packs/crc-tcm/) |
+| `L0-CRC-Core` | 🟢 AI-Ready | **TCM-CRC 结直肠癌中西医结合开源 AI 数据包** | `Multimodal-Vision-Signal` | 292 例肠癌住院病案 + 5 例名家肠癌医案 + 345 条肠癌多轮问诊 + 41 条古籍病证条文 + 150 题肠癌医考与处方安全评测集 + 19,651 条抗肠癌药理三元组 + 114 条肠道菌群互作三元组 + 12 项指南分期/分子标志物锚点 + 3,642 篇 PubMed 分类题录 + 727 条 IF>=10 问题 + CTCAE/证候/口语本体 | 分层：CC BY-NC-SA 4.0 / Public Domain / CC BY 4.0 | [直达](../db/packs/crc-tcm/) |
 | `L0-CRC-Core` | 🔵 Web/API/DUA | **结直肠癌多中心前瞻性舌象诊断队列（Sun et al.）** | `Multimodal-Vision-Signal` | 多中心前瞻性结直肠癌临床舌象机器学习队列（*IEEE JBHI* 2026） | 受控申请 | [入口](https://pubmed.ncbi.nlm.nih.gov/40601462/) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **FDU-TC 舌裂图像数据集** | `Multimodal-Vision-Signal` | 舌裂纹图像 | 未标注 | [入口](https://github.com/pengjianqiang/FDU-TC) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **ShizhenGPT 多模态指令数据** | `Multimodal-Vision-Signal` | 文本/视觉/语音/ECG 共约 31.1 万条 | 未标注 | [入口](https://hf-mirror.com/datasets/FreedomIntelligence/TCM-Instruction-Tuning-ShizhenGPT) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **ShizhenGPT 李时珍开源多模态中医大模型家族（7B-Omni / 7B-VL / 32B-LLM）** | `Open-Model-Weights` | 7B-Omni / 7B-VL / 32B-LLM 开源权重，覆盖文本与望闻问切多模态中医理解 | Apache-2.0（以官方仓库为准） | [入口](https://github.com/FreedomIntelligence/ShizhenGPT) |
-| `L1-CRC-Adjacent` | 🟡 Raw-Open | **TCM-Symptom-NER 中医医案结构化摘要集** | `Multimodal-Vision-Signal` | 2,107 份医案全文与人工字段级摘要（TCM-Symptom-NER 仓，含 main/second/tongue/pulse/chinese/western） | Academic-Open (GitHub alexislintw/TCM-Symptom-NER) | [入口](https://github.com/alexislintw) |
+| `L1-CRC-Adjacent` | 🟡 Raw-Open | **TCM-Symptom-NER 中医医案结构化摘要集** | `Multimodal-Vision-Signal` | 2,107 份结构化医案摘要（实测 31 MB；修复 # 伪 JSON 与舌脉颠倒后的 5 例肠癌名家医案已物化入 crc_master_cases.jsonl） | Academic-Open (GitHub alexislintw/TCM-Symptom-NER) | [入口](https://github.com/alexislintw) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **TMC-Tongue 标准化舌象病理标注数据集** | `Multimodal-Vision-Signal` | 6719 张标准化舌象、20 类病理多标签 + 检测基线 | 见 Dryad | [入口](https://doi.org/10.5061/dryad.1c59zw48r) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **TongueImageDataset** | `Multimodal-Vision-Signal` | 300 张舌象图 | 未标注 | [入口](https://github.com/BioHit/TongeImageDataset) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **ZhongJing-OMNI** | `Multimodal-Vision-Signal` | 多模态（含舌诊） | 未标注 | [入口](https://hf-mirror.com/datasets/CMLM/ZhongJing-OMNI) |
@@ -305,7 +305,7 @@
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **CME-AQA 针灸推拿动作质量评估数据集** | `Multimodal-Vision-Signal` | 针灸/推拿各 61 名受试者第一+第三人称同步视频 | 见仓库 | [入口](https://researchdata.durham.ac.uk/collections/r1jm214p229) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **Fu-TCM 复旦多模态中医评测集（Fu_TCM）** | `Multimodal-Vision-Signal` | 311 例含 30 个中间辨证字段真实病案 + 1,000 文本题 + 500 视觉题 | 未标注 | [入口](https://huggingface.co/datasets/fudanxai/Fu_TCM) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **ShizhenGPT 时珍大模型多模态预训练语料** | `Multimodal-Vision-Signal` | 3,256 本中医书籍（~0.5B tokens）+ >5B tokens 网页语料 + 约 135 万张图文交错与合成视觉预训练图 | Apache-2.0 | [入口](https://huggingface.co/datasets/FreedomIntelligence/TCM-Pretrain-Data-ShizhenGPT) |
-| `L2-TCM-Foundation` | 🟢 AI-Ready | **TCM-Ladder 文本部分** | `Instruction-Dialogue-SFT` | 多模态 QA | Apache-2.0 | [入口](https://github.com/orangeshushu/TCM-Ladder) |
+| `L2-TCM-Foundation` | 🟢 AI-Ready | **TCM-Ladder 文本部分** | `Instruction-Dialogue-SFT` | 官方全量 29,262 题（单选/多选 12,778 + 填空 7,682 + 视觉 8,802）+ 539 药材图 + 49 视频（实测 4.5 GB；文本肠癌考题已物化入 crc_exam_bench.jsonl） | Apache-2.0 | [入口](https://github.com/orangeshushu/TCM-Ladder) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **TCM-Vision-Benchmark** | `Multimodal-Vision-Signal` | 约 7k 视觉题 | 未标注 | [入口](https://hf-mirror.com/datasets/FreedomIntelligence/TCM-Vision-Benchmark) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **TCM_NER_datasets（多模态 NER）** | `Unstructured-Text-Corpus` | 中医 NER | 未标注 | [入口](https://github.com/cshan-github/TCM_NER_datasets) |
 | `L2-TCM-Foundation` | 🔵 Web/API/DUA | **TCM-Ladder** | `Evaluation-Benchmark-QA` | 多模态 QA | Apache-2.0 | [入口](https://tcmladder.com) |
@@ -318,17 +318,17 @@
 | 专病层级 | 质检 | 名称 | 数据类型 | 规模与内容 | 协议 | 入口 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `L0-CRC-Core` | 🟢 AI-Ready | **NCI CTCAE v5.0 结直肠癌核心化疗毒副反应分级标准（仓内已物化）** | `Clinical-Guideline-Standard` | 6 类肠癌核心化疗毒副反应 × 24 条官方 CTCAE v5.0 分级判定标准 + NCIt/MedDRA 编码 | Public Domain (US NCI) | [直达](../db/ontology/ctcae_v5_oncology.tsv) |
+| `L0-CRC-Core` | ✅ 仓内已物化非版权结构化指南锚点 | **中华中医药学会 / 中国中西医结合学会 结直肠癌诊疗指南与专家共识（官方元数据索引）** | `Clinical-Guideline-Standard` | 12 项非版权结直肠癌分期/围治疗期–标准证型–经方/中成药–分子标志物结构化锚点（严守零版权 PDF 红线） | Copyrighted — Metadata & Official Index Only | [入口](https://www.cacm.org.cn/) |
 | `L0-CRC-Core` | 🟢 AI-Ready | **ScienceDB 中医证候指数评定量表 V1** | `Evaluation-Benchmark-QA` | 中医证候量化评定量表数据（元数据含结直肠肿瘤应用场景） | 见 ScienceDB | [入口](https://www.scidb.cn/en/detail?dataSetId=e26b47dcf53242689e511de2a037544c) |
 | `L0-CRC-Core` | 🔵 Web/API/DUA | **CSCO《结直肠癌诊疗指南》官方索引与分子分型锚点** | `Clinical-Guideline-Standard` | 中国临床肿瘤学会（CSCO）年度更新结直肠癌分级推荐诊疗指南索引 | Copyrighted — Official Metadata Index Only | [入口](https://www.csco.org.cn/) |
 | `L0-CRC-Core` | 🔵 Web/API/DUA | **HERB 2.0 本草组鉴（肿瘤检索）** | `Multimodal-Vision-Signal` | 6,892 中药、44,595 成分、6,743 方剂、8,558 临床试验（可按 Colorectal Neoplasms / DisGeNET 过滤） | 学术使用 | [入口](http://herb.ac.cn/v2) |
 | `L0-CRC-Core` | 🔵 Web/API/DUA | **NCCN Colorectal Cancer Clinical Practice Guidelines 官方索引** | `Clinical-Guideline-Standard` | NCCN 结肠癌与直肠癌临床实践指南（国际金标准）官方入口 | NCCN Proprietary — Official Portal Index Only | [入口](https://www.nccn.org/guidelines/category_1) |
-| `L0-CRC-Core` | 🔵 Web/API/DUA | **中华中医药学会 / 中国中西医结合学会 结直肠癌诊疗指南与专家共识（官方元数据索引）** | `Clinical-Guideline-Standard` | 中华中医药学会与中西医结合学会结直肠癌中医指南、团体标准与专家共识权威索引 | Copyrighted — Metadata & Official Index Only | [入口](https://www.cacm.org.cn/) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **2.1 万例中医体质辨识开源统计数据集** | `Evaluation-Benchmark-QA` | 基于 21,242 份在线中医体质量表构建的聚合 CSV 数据集与方法说明 | CC BY 4.0 | [入口](https://github.com/smartgifts2007/tcm-constitution-dataset) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **EQUATOR 医学 AI 研究报告与偏倚评估规范套件（TRIPOD+AI / CONSORT-AI / SPIRIT-AI / PROBAST）** | `Clinical-Guideline-Standard` | TRIPOD+AI（预测模型）、CONSORT-AI（AI 临床试验）、SPIRIT-AI（试验方案）、PROBAST（偏倚评估）权威核查表入口 | Open Access Reporting Checklists | [入口](https://www.equator-network.org/) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **HuatuoGPT-II 华佗二代中文中西医与执业医考大模型** | `Open-Model-Weights` | 7B / 13B / 34B 开源中文医疗大模型系列，采用单阶段领域适配方法 | Apache-2.0（学术与合规商用见官方声明） | [入口](https://github.com/FreedomIntelligence/HuatuoGPT-II) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **NPASS 3.0（2026 大版本更新）** | `Pharmacology-Omics-Relational` | 204,023 天然产物、48,940 物种、8,764 靶点、104.8 万实验活性记录、3.5 万毒性与 9,713 定量 ADME 记录 | 开放获取 | [入口](https://bidd.group/NPASS/index.php) |
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **TCM-DiagCommit 循证辨证决策智能体基准** | `Structured-Clinical-EHR-Cohort` | 1,834 例真实病案 × 13 种任务变体（t1/t2/t3 三阶段证据视图，考核 commit/acquire/defer/abstain） | CC BY 4.0 / MIT | [入口](https://github.com/Ethan-ai637/TCM-DiagCommit) |
-| `L1-CRC-Adjacent` | 🟢 AI-Ready | **TCMEval-PA 中药处方审核评测集** | `Structured-Clinical-EHR-Cohort` | 328 道处方安全与配伍禁忌审核题（单选 297 + 多选 31）+ 5 个评测 Notebook | CC BY 4.0 | [入口](https://figshare.com/articles/dataset/TCMEval-PA/29651261) |
+| `L1-CRC-Adjacent` | 🟢 AI-Ready | **TCMEval-PA 中药处方审核评测集** | `Structured-Clinical-EHR-Cohort` | 328 道中药处方适宜性与配伍禁忌审核题（实测 TCMEval-PA.xlsx 66 KB；肿瘤/有毒中药安全子集已收入 crc_exam_bench.jsonl） | CC BY 4.0 | [入口](https://figshare.com/articles/dataset/TCMEval-PA/29651261) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **CBLUE** | `Unstructured-Text-Corpus` | 中文生物医学 NLU 总榜 | 未标注 | [入口](https://github.com/CBLUEbenchmark/CBLUE) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **CMB 中文综合医学评测** | `Structured-Clinical-EHR-Cohort` | CMB-Exam 约 28 万题 + CMB-Clin 病案 | 未标注 | [入口](https://github.com/FreedomIntelligence/CMB) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **CMExam** | `Evaluation-Benchmark-QA` | 约 6.8 万执业医师考题 | 未标注 | [入口](https://github.com/williamliujl/CMExam) |
@@ -338,19 +338,19 @@
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **KNApSAcK KAMPO 汉方库** | `Structured-Clinical-EHR-Cohort` | 约 1581 处方 / 278 生药，可下载 | 未标注 | [入口](https://dbarchive.biosciencedbc.jp/data/knapsack-kampo/) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **Liavan 中医多选题数据集** | `Evaluation-Benchmark-QA` | 中医专业多选问答评测数据（HF 累计下载 650+） | 未标注 | [入口](https://huggingface.co/datasets/Liavan/Traditional-Chinese-Medicine-Multiple_choice_question) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **LingLanMedBench 灵兰中医评测基准** | `Evaluation-Benchmark-QA` | 全量 25,620 题 / Hard 5,200 题（5 大域 13 任务：医考/基础/中成药/古今抽取/临床决策/联合推理） | CC BY 4.0 | [入口](https://github.com/TCMAI-BJTU/LingLan) |
-| `L2-TCM-Foundation` | 🟢 AI-Ready | **MTCMB** | `Evaluation-Benchmark-QA` | 12 子集约 7100 样本 | Apache-2.0 | [入口](https://github.com/Wayyuanyuan/MTCMB) |
+| `L2-TCM-Foundation` | 🟢 AI-Ready | **MTCMB** | `Evaluation-Benchmark-QA` | 12 子任务共 7,100 条评测集（实测 5.4 MB；肠癌子集已收入 crc_exam_bench.jsonl） | Apache-2.0 | [入口](https://github.com/Wayyuanyuan/MTCMB) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **PromptCBLUE** | `Instruction-Dialogue-SFT` | CBLUE 16 任务指令化 | 未标注 | [入口](https://github.com/michael-wzhu/PromptCBLUE) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **Sunsimiao 孙思邈开源中文医疗与中医大模型** | `Open-Model-Weights` | 基于 Baichuan/ChatGLM/Qwen 等底座微调的开源中文医疗与中医大模型系列 | Apache-2.0 / 见仓库模型协议 | [入口](https://github.com/thomas-yanxin/Sunsimiao) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **SylvanL 中医考试题库（TCM-Exam）** | `Evaluation-Benchmark-QA` | 中医综合考试选择题集（HF 累计下载 1,300+） | 未标注 | [入口](https://huggingface.co/datasets/SylvanL/Traditional-Chinese-Medicine-Exam) |
-| `L2-TCM-Foundation` | 🟢 AI-Ready | **TCM-BEST4SDT** | `Evaluation-Benchmark-QA` | 辨证论治病例 | Apache-2.0 | [入口](https://github.com/DYJG-research/TCM-BEST4SDT) |
-| `L2-TCM-Foundation` | 🟢 AI-Ready | **TCM-Ladder 文本部分** | `Instruction-Dialogue-SFT` | 多模态 QA | Apache-2.0 | [入口](https://github.com/orangeshushu/TCM-Ladder) |
+| `L2-TCM-Foundation` | 🟢 AI-Ready | **TCM-BEST4SDT** | `Evaluation-Benchmark-QA` | 600 题双语辨证与安全伦理评测集（实测 2.9 MB；含 3 类评测器代码） | Apache-2.0 | [入口](https://github.com/DYJG-research/TCM-BEST4SDT) |
+| `L2-TCM-Foundation` | 🟢 AI-Ready | **TCM-Ladder 文本部分** | `Instruction-Dialogue-SFT` | 官方全量 29,262 题（单选/多选 12,778 + 填空 7,682 + 视觉 8,802）+ 539 药材图 + 49 视频（实测 4.5 GB；文本肠癌考题已物化入 crc_exam_bench.jsonl） | Apache-2.0 | [入口](https://github.com/orangeshushu/TCM-Ladder) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **TCM-Text-Exams** | `Evaluation-Benchmark-QA` | 执业/考研真题 | 未标注 | [入口](https://hf-mirror.com/datasets/FreedomIntelligence/TCM-Text-Exams) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **TCM-Vision-Benchmark** | `Multimodal-Vision-Signal` | 约 7k 视觉题 | 未标注 | [入口](https://hf-mirror.com/datasets/FreedomIntelligence/TCM-Vision-Benchmark) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **TCMBank** | `Portal-Index-Meta` | 含方剂–疾病关系 | 未标注 | [入口](http://tcmbank.cn/) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **TCMBench** | `Evaluation-Benchmark-QA` | 综合评测 | 未标注 | [入口](https://github.com/ywjawmw/TCMBench) |
-| `L2-TCM-Foundation` | 🟢 AI-Ready | **TCMEval-SDT** | `Evaluation-Benchmark-QA` | 300 例证候 | CC BY 4.0 | [入口](https://github.com/zhuyan166/TCMEval) |
-| `L2-TCM-Foundation` | 🟢 AI-Ready | **TechTCM / TCMQA（含执业中医师人类基线）** | `Evaluation-Benchmark-QA` | 33,872+ 道中医多选题 + 5,250 题由 102 名执业中医师作答记录（人类基线 62.10%） | Academic-Open (HF TechTCM/TCMQA) | [入口](https://huggingface.co/datasets/TechTCM/TCMQA) |
-| `L2-TCM-Foundation` | 🟢 AI-Ready | **taiwan-tcm-exam-data 台湾中医国考题库** | `Ontology-Terminology-Standard` | 约 14,400 道台湾中医师执业考试结构化 JSON 题（taiwan-tcm-exam-data 仓库，含图表与标准答案） | Academic-Open (Taiwan National Exam Public Papers) | [入口](https://github.com/cbliu1127) |
+| `L2-TCM-Foundation` | 🟢 AI-Ready | **TCMEval-SDT** | `Evaluation-Benchmark-QA` | 300 例中医辨证思维链评测集（Train 200 / Val 50 / Test 50，实测 580 KB） | CC BY 4.0 | [入口](https://github.com/zhuyan166/TCMEval) |
+| `L2-TCM-Foundation` | 🟢 AI-Ready | **TechTCM / TCMQA（含执业中医师人类基线）** | `Evaluation-Benchmark-QA` | 33,872 道多选题 + 5,250 道 102 名执业中医师标注题（实测 Parquet 10 MB；含人类医生正确率基线的肠癌题已物化入 crc_exam_bench.jsonl） | Academic-Open (HF TechTCM/TCMQA) | [入口](https://huggingface.co/datasets/TechTCM/TCMQA) |
+| `L2-TCM-Foundation` | 🟢 AI-Ready | **taiwan-tcm-exam-data 台湾中医国考题库** | `Ontology-Terminology-Standard` | 180 份试卷共 14,400 道台湾中医师国考结构化真题与官方答案（实测 29 MB；22 道繁体肠癌真题已物化入 crc_exam_bench.jsonl） | Academic-Open (Taiwan National Exam Public Papers) | [入口](https://github.com/cbliu1127) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **韩医 embedding 数据集** | `Knowledge-Graph-Triples` | 约 11.3 万三元组 | 未标注 | [入口](https://hf-mirror.com/datasets/cnupo23/korean-medicine-embedding-dataset) |
 | `L2-TCM-Foundation` | 🔵 Web/API/DUA | **KampoDB 汉方数据库** | `Structured-Clinical-EHR-Cohort` | 汉方处方 | 未标注 | [入口](http://wakanmoview.inm.u-toyama.ac.jp/kampo) |
 | `L2-TCM-Foundation` | 🔵 Web/API/DUA | **OASIS 韩国传统医学门户** | `Evaluation-Benchmark-QA` | 韩医文献/本草 | 未标注 | [入口](https://oasis.kiom.re.kr/) |

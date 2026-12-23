@@ -1,0 +1,118 @@
+{
+  "dictionary_id": "crc_guideline_anchors",
+  "dataset_id": "guide-cacm-crc-tcm",
+  "title": "结直肠癌中西医诊疗指南非版权结构化元数据锚点字典（分期–证候–经方/中成药–分子标志物）",
+  "file_path": "db/packs/crc-tcm/clinical_standards/crc_guideline_anchors.jsonl",
+  "sqlite_table": "crc_guideline_anchors",
+  "format": "jsonl",
+  "encoding": "utf-8",
+  "license": "CC BY 4.0 (Strictly non-copyrighted structured clinical ontology & metadata; zero guideline PDF/prose)",
+  "row_count": 12,
+  "sha256": "e2e51ac5603bf9a640ce3bddd2162746ca881ec833f09ec94dfae9d6628556e9",
+  "primary_key": "anchor_id",
+  "join_keys": {
+    "tcm_syndromes": "db/ontology/syndrome_vocab_148.txt & syndromes_1027.jsonl",
+    "molecular_or_ctcae_tag": "db/ontology/ctcae_v5_oncology.tsv & db/packs/crc-tcm/pharmacology_links/crc_pharmacology_kg.tsv",
+    "guideline_sources": "registry/catalog_tcm_crc.jsonl#id"
+  },
+  "fields": [
+    {
+      "name": "anchor_id",
+      "type": "string",
+      "nullable": false,
+      "desc": "指南结构化锚点唯一主键"
+    },
+    {
+      "name": "anchor_category",
+      "type": "enum(stage_syndrome_framework|molecular_biomarker_anchor|anatomical_stratification_anchor)",
+      "nullable": false,
+      "desc": "锚点类别"
+    },
+    {
+      "name": "stage_or_phase",
+      "type": "string",
+      "nullable": false,
+      "desc": "临床分期、围治疗期阶段或分子分型维度"
+    },
+    {
+      "name": "molecular_or_ctcae_tag",
+      "type": "string",
+      "nullable": false,
+      "desc": "关联分子标志物（MSI/RAS/BRAF/HER2）或 CTCAE v5.0 毒性编码"
+    },
+    {
+      "name": "tcm_syndromes",
+      "type": "array<string>",
+      "nullable": false,
+      "desc": "常见标准中医证型列表（对齐 GB/T 16751.2）"
+    },
+    {
+      "name": "treatment_principle",
+      "type": "string",
+      "nullable": false,
+      "desc": "核心治法原则"
+    },
+    {
+      "name": "classical_formulas",
+      "type": "array<string>",
+      "nullable": false,
+      "desc": "常用公共领域经典名方列表"
+    },
+    {
+      "name": "pharmacopoeia_patent_medicines",
+      "type": "array<string>",
+      "nullable": false,
+      "desc": "常用中国药典/肿瘤专科中成药名录"
+    },
+    {
+      "name": "guideline_sources",
+      "type": "array<string>",
+      "nullable": false,
+      "desc": "关联注册表指南条目 ID"
+    },
+    {
+      "name": "evidence_note",
+      "type": "string",
+      "nullable": false,
+      "desc": "跨表连接说明与临床科研要点"
+    },
+    {
+      "name": "license",
+      "type": "const(CC BY 4.0)",
+      "nullable": false,
+      "desc": "结构化元数据开源许可"
+    }
+  ],
+  "known_trap_ids": [
+    "TRAP-009"
+  ],
+  "sample_record": {
+    "anchor_id": "crc_guide_stage_01",
+    "anchor_category": "stage_syndrome_framework",
+    "stage_or_phase": "Stage I-III 围手术期与术后早期康复期",
+    "molecular_or_ctcae_tag": "Peri-Operative / Post-Colectomy GI Recovery",
+    "tcm_syndromes": [
+      "脾气亏虚证",
+      "气血亏虚证",
+      "湿热蕴结证"
+    ],
+    "treatment_principle": "健脾益气、理气通腑、扶正固本",
+    "classical_formulas": [
+      "四君子汤",
+      "香砂六君子汤",
+      "补中益气汤"
+    ],
+    "pharmacopoeia_patent_medicines": [
+      "参芪扶正注射液",
+      "补中益气丸",
+      "香砂六君丸"
+    ],
+    "guideline_sources": [
+      "guide-cacm-crc-tcm",
+      "guide-caca-crc",
+      "guide-gbt-16751"
+    ],
+    "evidence_note": "术后胃肠动力恢复与脾胃运化重建；对齐 GB/T 16751.2 标准证候词表（仅结构化本体元数据，不含指南版权正文）",
+    "license": "CC BY 4.0"
+  }
+}

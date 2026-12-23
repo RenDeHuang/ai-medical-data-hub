@@ -1,4 +1,4 @@
-# 已知假开源、脏数据、防泄漏与合规排雷清单（共 10 条）
+# 已知假开源、脏数据、防泄漏与合规排雷清单（共 12 条）
 
 > AUTO-GENERATED VIEW — DO NOT EDIT MANUALLY. Compiled deterministically by `python3 etl/compile_db.py` from SSOT (`contracts/` + `registry/`).
 
@@ -14,3 +14,5 @@
 | `TRAP-008` | `critical` | `copyright_and_license_red_line` | `guide-cacm-crc-tcm, guide-csco-crc, guide-caca-crc, guide-nccn-crc, guide-nhc-crc` | 权威临床诊疗指南 PDF 全文受版权保护，严禁提交至公开 Git 仓库 | 研究团队需通过官方平台合法获取原文并在本地 .gitignore 私有知识库构建向量索引，严禁将 PDF/教材切片推送至 GitHub。 |
 | `TRAP-009` | `medium` | `offline_or_degraded_portals` | `etm-db, tm-mc, hit-2-0, him, p450r, cemtdd, unihan-com-cn` | 已实测失效或空壳的传统中医药网页库（Tier-D 黑名单） | 制定课题数据方案时自动跳过 Tier-D-BrokenOrDemo 条目，优先选用 CancerHSP v1.3、TCMIO、ITCM、HERB 2.0、SymMap 2.0、NPASS 3.0 等核验可达替代库。 |
 | `TRAP-010` | `high` | `benchmark_contamination_guard` | `tcm-crc-ai, techtcm-tcmqa, linglanmedbench, mtcmb, fu-tcm-fu-tcm` | 大模型微调与评测混用污染风险 | 遵循 SOP-02 与 research_playbooks.json，训练语料仅从 CPT/SFT 目录与 train 分片抽取，评测集严格只读隔离。 |
+| `TRAP-011` | `medium` | `dead_link_404` | `github-com-renhuai123-nihai-renji-corpus` | nihai-renji-corpus 原始代码仓已返回 HTTP 404（删除或转私有） | 已降级隔离至 Tier-D-BrokenOrDemo；古籍与中医临证语料请改用仓内已物化的 crc_classics_rag.jsonl（MCM 81 部古医籍精洗）或 ShizhenGPT 开源预训练语料。 |
+| `TRAP-012` | `medium` | `dead_server_timeout` | `npact` | NPACT 早期植物抗癌化合物库旧服务器长期 HTTP 502 / 连接超时 | 已降级隔离至 Tier-D-BrokenOrDemo；结直肠癌抗癌植化素与细胞系 IC50 活性请直接查询仓内已物化的 crc_pharmacology_kg.tsv（整合 CancerHSP v1.3 641 条肠癌细胞系实测活性 + SymMap 2.0 + TCMIO）或 NPASS 3.0。 |

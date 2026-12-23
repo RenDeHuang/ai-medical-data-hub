@@ -447,6 +447,19 @@ def build_sqlite(
         triple_id, head, head_type, relation, tail, tail_type, evidence, crc_anchor, source,
         content='crc_microbiome_kg', content_rowid='rowid'
     );
+
+    CREATE TABLE crc_guideline_anchors (
+        anchor_id TEXT PRIMARY KEY,
+        anchor_category TEXT NOT NULL,
+        stage_or_phase TEXT NOT NULL,
+        molecular_or_ctcae_tag TEXT NOT NULL,
+        tcm_syndromes_csv TEXT NOT NULL,
+        treatment_principle TEXT NOT NULL,
+        classical_formulas_csv TEXT NOT NULL,
+        patent_medicines_csv TEXT NOT NULL,
+        guideline_sources_csv TEXT NOT NULL,
+        evidence_note TEXT
+    );
     """)
 
     for it in items:
@@ -690,6 +703,20 @@ def build_sqlite(
         if micro_kg_cnt:
             cur.execute("INSERT INTO crc_microbiome_kg_fts(crc_microbiome_kg_fts) VALUES('rebuild')")
 
+    ga_file = DB_DIR / "packs" / "crc-tcm" / "clinical_standards" / "crc_guideline_anchors.jsonl"
+    ga_rows = load_jsonl(ga_file) if ga_file.exists() else []
+    for r in ga_rows:
+        cur.execute(
+            "INSERT INTO crc_guideline_anchors VALUES (?,?,?,?,?,?,?,?,?,?)",
+            (
+                r["anchor_id"], r["anchor_category"], r["stage_or_phase"],
+                r["molecular_or_ctcae_tag"], ",".join(r.get("tcm_syndromes", [])),
+                r["treatment_principle"], ",".join(r.get("classical_formulas", [])),
+                ",".join(r.get("pharmacopoeia_patent_medicines", [])),
+                ",".join(r.get("guideline_sources", [])), r.get("evidence_note", ""),
+            ),
+        )
+
     conn.commit()
     conn.close()
     return {
@@ -709,6 +736,7 @@ def build_sqlite(
         "crc_exam_bench": len(ex_rows),
         "crc_pharmacology_kg": pharm_kg_cnt,
         "crc_microbiome_kg": micro_kg_cnt,
+        "crc_guideline_anchors": len(ga_rows),
     }
 
 
