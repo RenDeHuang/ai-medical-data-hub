@@ -5,13 +5,13 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-echo "=== [1/6] Compile SSOT -> SQLite & Generated Views ==="
+echo "=== [1/7] Compile SSOT -> SQLite & Generated Views ==="
 python3 etl/compile_db.py
 
-echo "=== [2/6] Verify SQLite & Pack SHA-256 Manifests ==="
+echo "=== [2/7] Verify SQLite & Pack SHA-256 Manifests ==="
 python3 interfaces/cli.py verify
 
-echo "=== [3/6] Verify Data Dictionaries File Existence, Row Counts & SHA-256 ==="
+echo "=== [3/7] Verify Data Dictionaries File Existence, Row Counts & SHA-256 ==="
 python3 - <<'PY'
 import csv, hashlib, json
 from pathlib import Path
@@ -40,7 +40,7 @@ for p in sorted(Path("registry/data_dictionaries").glob("*.json")):
 print("[PASS] All L0 data dictionaries verified (existence + SHA-256 + row count).")
 PY
 
-echo "=== [4/6] Verify Governance Docs, SOPs, Whitepaper & Skill Presence ==="
+echo "=== [4/7] Verify Governance Docs, SOPs, Whitepaper & Skill Presence ==="
 for req in \
   hub-manifest.json \
   AGENTS.md \
@@ -74,7 +74,7 @@ for req in \
 done
 echo "[PASS] All 25 required SSOT, governance, SOP, Skill, and whitepaper files present."
 
-echo "=== [5/6] Privacy, Local-Path & Copyrighted-PDF Leak Scan ==="
+echo "=== [5/7] Privacy, Local-Path & Copyrighted-PDF Leak Scan ==="
 python3 - <<'PY'
 import re
 from pathlib import Path
@@ -113,7 +113,11 @@ if leaks:
 print("[PASS] Privacy, local-path, and copyrighted-PDF leak scan clean.")
 PY
 
-echo "=== [6/6] CLI & MCP End-to-End Smoke Tests ==="
+echo "=== [6/7] ETL Parsers & CRC Semantic Funnel Unit Tests ==="
+python3 -m unittest discover -s tests -p "test_*.py"
+echo "[PASS] ETL parsers and 3-layer CRC semantic funnel unit tests passed."
+
+echo "=== [7/7] CLI & MCP End-to-End Smoke Tests ==="
 python3 interfaces/cli.py stats --json >/dev/null
 python3 interfaces/cli.py describe tcm-crc-ai --json >/dev/null
 python3 interfaces/cli.py describe model-shizhengpt --json >/dev/null
