@@ -60,6 +60,8 @@ def cmd_stats(args: argparse.Namespace) -> None:
             "ctcae_grades": conn.execute("SELECT COUNT(*) FROM ctcae_grades").fetchone()[0],
             "tcm_oncology_endpoints": conn.execute("SELECT COUNT(*) FROM tcm_oncology_endpoints").fetchone()[0],
             "crc_pharmacology_bridges": conn.execute("SELECT COUNT(*) FROM crc_pharmacology_bridges").fetchone()[0],
+            "crc_pharmacology_kg": conn.execute("SELECT COUNT(*) FROM crc_pharmacology_kg").fetchone()[0],
+            "crc_microbiome_kg": conn.execute("SELECT COUNT(*) FROM crc_microbiome_kg").fetchone()[0],
         },
     }
     if args.json:

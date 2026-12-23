@@ -3,7 +3,7 @@
 > AUTO-GENERATED VIEW — DO NOT EDIT MANUALLY. Compiled deterministically by `python3 etl/compile_db.py` from SSOT (`contracts/` + `registry/`).
 
 - **SSOT 总收录核验资源**：**191** 项（零重复，全部通过 `contracts/dataset_contract.schema.json` 四段式契约校验）
-- **仓内已物化 L0 数据字典**：**13** 份（SHA-256 绑定）
+- **仓内已物化 L0 数据字典**：**15** 份（SHA-256 绑定）
 - **结直肠癌科研课题 Playbooks**：**7** 套
 - **已记录避坑与排雷条款**：**10** 条
 
