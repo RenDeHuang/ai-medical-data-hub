@@ -16,3 +16,15 @@ python3 etl/pull_and_clean.py \
   --input /path/to/TCM-Symptom-NER/dataset/case_summary.csv \
   --output ./out/tcm_symptom_ner_clean.jsonl
 ```
+
+
+## 三层结直肠癌语义漏斗与通用异构解析器（v3.1 Core Pack 流水线）
+
+- `etl/crc_funnel.py`（`CRCSemanticFunnel`）：
+  - **L1 专病强锚点**：现代中西医结直肠癌病名（内置负向先行断言剔除`十二指肠癌/小肠癌/回肠癌`误召回）、`ICD-10 C18–C20`、`ICD-11 2B90–2B92`、`MeSH D015179`、`UMLS C0009402`、12 株肠癌细胞系，以及中医古病名（`锁肛痔/盘肛痈/肛门岩/肠蕈/肠覃/脏毒`，内置单纯良性内外痔、急性痢疾及纯妇科囊肿排雷门禁）。
+  - **L2 围治疗期共现**：`FOLFOX/FOLFIRI/CAPEOX/XELOX`、奥沙利铂、伊立替康、卡培他滨、瑞戈非尼、呋喹替尼、西妥昔单抗及 `LARS` 与消化道肿瘤/CTCAE 核心毒性共现（自动剔除胃癌/乳腺癌/肺癌等其他明确原发瘤记录）。
+  - **L3 实体归一化与溯源注入**：自动对齐 148/1,027 证候词表、`GB/T 16751` 四诊口语映射与 `CTCAE v5.0` 六大毒性键，强制注入 `source_dataset`、`source_id`、`source_license`、`funnel_tier`、`matched_anchors` 与 `record_sha256`。
+- `etl/parsers/`：
+  - `tabular_jsonl.py`：支持 JSON/JSONL、CSV/TSV（自动跳过重复混入表头）、零外部依赖标准库 `.xlsx` 解析、Parquet 多后端流式读取、`#` 伪 JSON 修复与 `TCM-Symptom-NER` 舌脉颠倒自动纠正，以及 `Zhongjing/CMtMedQA` 多轮问诊 `sft_messages.v1` 转换。
+  - `classics.py`：支持 81 部中医古籍（`<目录>`/`<篇名>`/朝代作者元数据）章节级 RAG 条文切分。
+  - `pharmacology.py`：支持中药–成分–靶点–细胞系–肠道菌群 `kg_triple.v1` 三元组校验、确定性去重与 TSV 导出。
