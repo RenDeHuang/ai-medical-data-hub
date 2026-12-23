@@ -367,7 +367,7 @@ def main() -> None:
                 "result": {
                     "protocolVersion": "2024-11-05",
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "tcm-crc-ai-data-hub", "version": "3.0.0"},
+                    "serverInfo": {"name": "tcm-crc-ai-data-hub", "version": "3.1.0"},
                 },
             }
         elif method == "notifications/initialized":

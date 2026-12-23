@@ -4,7 +4,9 @@
   "traps": [
     {
       "trap_id": "TRAP-001",
-      "dataset_ids": ["tcm-crc-ai"],
+      "dataset_ids": [
+        "tcm-crc-ai"
+      ],
       "severity": "high",
       "category": "data_leakage_and_missing_outcomes",
       "title": "TCM-SD-CRC-292 存在 292 条记录对应 290 名患者，且不含处方剂量与生存随访",
@@ -13,7 +15,9 @@
     },
     {
       "trap_id": "TRAP-002",
-      "dataset_ids": ["tcmbench"],
+      "dataset_ids": [
+        "tcmbench"
+      ],
       "severity": "critical",
       "category": "demo_only_fake_open",
       "title": "TCMBench 公开仓库仅释放极少量 Demo 样本，非完整评测集",
@@ -22,7 +26,9 @@
     },
     {
       "trap_id": "TRAP-003",
-      "dataset_ids": ["tcm-symptom-ner"],
+      "dataset_ids": [
+        "tcm-symptom-ner"
+      ],
       "severity": "high",
       "category": "dirty_schema_and_field_swap",
       "title": "TCM-Symptom-NER 存在伪 JSON 分隔符与舌脉字段反置错误",
@@ -31,7 +37,10 @@
     },
     {
       "trap_id": "TRAP-004",
-      "dataset_ids": ["opentcm-kg", "opentcm"],
+      "dataset_ids": [
+        "opentcm-kg",
+        "opentcm"
+      ],
       "severity": "high",
       "category": "repo_name_collision_empty_shell",
       "title": "同名 OpenTCM 仓库混淆陷阱（空壳代码仓 vs 真实知识图谱仓）",
@@ -40,7 +49,9 @@
     },
     {
       "trap_id": "TRAP-005",
-      "dataset_ids": ["2025-2026"],
+      "dataset_ids": [
+        "2025-2026"
+      ],
       "severity": "medium",
       "category": "github_code_only_data_on_zenodo",
       "title": "赵汉青门诊中医处方数据集 GitHub 仅含代码，数据本体在 Zenodo",
@@ -49,7 +60,9 @@
     },
     {
       "trap_id": "TRAP-006",
-      "dataset_ids": ["tcmchat-dataset-600k"],
+      "dataset_ids": [
+        "tcmchat-dataset-600k"
+      ],
       "severity": "medium",
       "category": "hf_viewer_shard_schema_mismatch",
       "title": "TCMChat-600k 存在 HuggingFace Viewer 分片 Schema 冲突",
@@ -58,7 +71,11 @@
     },
     {
       "trap_id": "TRAP-007",
-      "dataset_ids": ["tcmsp-tcmsp-2-3", "cancerhsp-v1-3", "herb-2-0"],
+      "dataset_ids": [
+        "tcmsp-tcmsp-2-3",
+        "cancerhsp-v1-3",
+        "herb-2-0"
+      ],
       "severity": "high",
       "category": "domain_outage_and_mirror_routing",
       "title": "传统中药药理平台存在主域名失效或访问波动（TCMSP / HERB）",
@@ -67,7 +84,13 @@
     },
     {
       "trap_id": "TRAP-008",
-      "dataset_ids": ["guide-cacm-crc-tcm", "guide-csco-crc", "guide-caca-crc", "guide-nccn-crc", "guide-nhc-crc"],
+      "dataset_ids": [
+        "guide-cacm-crc-tcm",
+        "guide-csco-crc",
+        "guide-caca-crc",
+        "guide-nccn-crc",
+        "guide-nhc-crc"
+      ],
       "severity": "critical",
       "category": "copyright_and_license_red_line",
       "title": "权威临床诊疗指南 PDF 全文受版权保护，严禁提交至公开 Git 仓库",
@@ -76,7 +99,15 @@
     },
     {
       "trap_id": "TRAP-009",
-      "dataset_ids": ["etm-db", "tm-mc", "hit-2-0", "him", "p450r", "cemtdd", "unihan-com-cn"],
+      "dataset_ids": [
+        "etm-db",
+        "tm-mc",
+        "hit-2-0",
+        "him",
+        "p450r",
+        "cemtdd",
+        "unihan-com-cn"
+      ],
       "severity": "medium",
       "category": "offline_or_degraded_portals",
       "title": "已实测失效或空壳的传统中医药网页库（Tier-D 黑名单）",
@@ -85,12 +116,40 @@
     },
     {
       "trap_id": "TRAP-010",
-      "dataset_ids": ["tcm-crc-ai", "techtcm-tcmqa", "linglanmedbench", "mtcmb", "fu-tcm-fu-tcm"],
+      "dataset_ids": [
+        "tcm-crc-ai",
+        "techtcm-tcmqa",
+        "linglanmedbench",
+        "mtcmb",
+        "fu-tcm-fu-tcm"
+      ],
       "severity": "high",
       "category": "benchmark_contamination_guard",
       "title": "大模型微调与评测混用污染风险",
       "detail": "若将 TechTCM/TCMQA、LingLanMedBench、MTCMB、Fu_TCM 或 TCM-SD-CRC-292 的 test 分片混入 SFT 训练语料，将导致评测指标虚高失效。",
       "mitigation": "遵循 SOP-02 与 research_playbooks.json，训练语料仅从 CPT/SFT 目录与 train 分片抽取，评测集严格只读隔离。"
+    },
+    {
+      "trap_id": "TRAP-011",
+      "dataset_ids": [
+        "github-com-renhuai123-nihai-renji-corpus"
+      ],
+      "severity": "medium",
+      "category": "dead_link_404",
+      "title": "nihai-renji-corpus 原始代码仓已返回 HTTP 404（删除或转私有）",
+      "detail": "2026-12 全量 191 项 URL 存活探测证实该 GitHub 仓库地址返回 HTTP 404，无法克隆拉取。",
+      "mitigation": "已降级隔离至 Tier-D-BrokenOrDemo；古籍与中医临证语料请改用仓内已物化的 crc_classics_rag.jsonl（MCM 81 部古医籍精洗）或 ShizhenGPT 开源预训练语料。"
+    },
+    {
+      "trap_id": "TRAP-012",
+      "dataset_ids": [
+        "npact"
+      ],
+      "severity": "medium",
+      "category": "dead_server_timeout",
+      "title": "NPACT 早期植物抗癌化合物库旧服务器长期 HTTP 502 / 连接超时",
+      "detail": "2026-12 全量存活探测显示印度 CSIR-OSDD 旧服务器 NPACT 站点持续 502/连接超时。",
+      "mitigation": "已降级隔离至 Tier-D-BrokenOrDemo；结直肠癌抗癌植化素与细胞系 IC50 活性请直接查询仓内已物化的 crc_pharmacology_kg.tsv（整合 CancerHSP v1.3 641 条肠癌细胞系实测活性 + SymMap 2.0 + TCMIO）或 NPASS 3.0。"
     }
   ]
 }

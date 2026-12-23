@@ -2,19 +2,23 @@
 
 > **文档职责**：唯一记录本仓库当前版本状态、已验收里程碑与后续演进阶段。实时条目统计请查看 [`generated/CATALOG_SUMMARY.md`](generated/CATALOG_SUMMARY.md)。
 
-## 当前版本：`v3.0.0`（AI-First SSOT + SOP + Whitepaper 架构定型版）
+## 当前版本：`v3.1.0`（Phase 2 结直肠癌全模态 Core Pack 物化完成版）
 
-### 已完成里程碑（Phase 1 · 立宪法）
-- **SSOT 机器契约层**：落地 `hub-manifest.json` 与 `contracts/` 下 5 份核心契约（专病边界、四段数据集契约 Schema、跨模态中西医对齐锚点、7 套结直肠癌科研 Playbooks、四级存储与合规策略）。
-- **全要素统一注册表**：完成 `registry/catalog_tcm_crc.jsonl` 全面升级（三环分层 + 六大资源支柱，补齐开源中医大模型与结直肠癌权威指南索引）、9 份实测 L0 数据字典（`registry/data_dictionaries/`）与 `registry/known_traps.json` 排雷库。
-- **AI 原生运行时**：升级 `etl/compile_db.py`（12 张 SQLite 表 + 6 张 FTS5 索引 + `docs/generated/` 单向编译）、`interfaces/cli.py`（新增 `describe` / `schema` / `download-plan` / `match-topic` / `playbooks` / `traps`）与 11 工具零依赖 `interfaces/mcp_server.py`。
-- **治理、SOP 与白皮书**：落地四段式 `AGENTS.md`、4 份 `docs/sops/`、可执行技能 `skills/tcm-crc-research/SKILL.md`、核心治理文档、`docs/whitepapers/tcm-crc-ai-hub-whitepaper.md`、双语 README 与 `scripts/verify.sh` 零 Token 审计门禁。
+### 已完成里程碑
+
+- **Phase 1（立宪法 · `v3.0.0`，PR #1）**
+  - 建立 `hub-manifest.json`、五大 SSOT 机器契约（`contracts/*.json`）、191 项三环六柱统一注册表（`registry/catalog_tcm_crc.jsonl`）、4 份 SOP、白皮书 v1.0、课题分析 Skill、11 工具 MCP + CLI 与零 Token 审计门禁 `scripts/verify.sh`。
+- **Phase 2（填血肉 · `v3.1.0`，PR #2 ~ PR #5）**
+  - **PR #2（异构解析器与三层肠癌漏斗）**：落地 `etl/parsers/`（JSON/JSONL、CSV/TSV、零依赖 `.xlsx`、Parquet、`#` 伪 JSON 与舌脉颠倒自动修复、古籍章节切分、KG 三元组校验去重）与 `etl/crc_funnel.py`（繁简双语 + `十二指肠癌/脾脏毒热/单纯良性痔痢` 排雷 + L3 溯源注入）及单元测试门禁。
+  - **PR #3（多模态肠癌文本子集物化）**：物化 `crc_dialogues_sft.jsonl`（**345 条**多轮肠癌医患问诊，`Apache-2.0`）、`crc_classics_rag.jsonl`（**41 条** 81 部古医籍肠癌/锁肛痔/肠蕈肠覃/脏毒鉴别条文）、`crc_master_cases.jsonl`（**5 例**修复版名家结构化肠癌医案）与 `crc_exam_bench.jsonl`（**150 题**含 102 名执业中医师基线、台湾国考繁体真题及肿瘤处方安全评测集，与训练集物理 0 重叠）。
+  - **PR #4（肠癌中药–靶点–细胞系–菌群知识图谱物化）**：物化 `crc_pharmacology_kg.tsv`（**19,651 条**整合 SymMap 2.0 `D015179/D003110`、CancerHSP v1.3 641 条肠癌细胞系实测 `IC50` 及 TCMIO 12 核心肿瘤免疫靶点与药典复方三元组）与 `crc_microbiome_kg.tsv`（**114 条**多文献 `PMID/DOI` 聚合肠癌菌群–代谢物–宿主通路–中药互作三元组）。
+  - **PR #5（191 条目录深度质检与非版权指南结构化锚点）**：跑通 191 项全量并发存活探测（`etl/audit_catalog_urls.py`），隔离死链至 `Tier-D` 并登记 `TRAP-011`/`TRAP-012`（总计 **12 条**排雷规则），补齐实测体积与一键拉取命令，并物化 `crc_guideline_anchors.jsonl`（**12 项**非版权结直肠癌分期/围治疗期–标准证型–经方/中成药–分子标志物锚点，L0 数据字典增至 **16 份**，`db/` 总体积 `31 MB < 35 MB`）。
 
 ### 下一阶段演进计划
 
-- **Phase 2（填血肉 · v3.1 结直肠癌全模态 Core Pack 扩展物化）**
-  - 在本地 Raw Lake 运行异构解析器与三层肠癌漏斗（`etl/parsers/` + `etl/crc_funnel.py`），将已探明的多源肠癌子集（如 `CMtMedQA` 肠癌多轮问诊、`MCM` 肠癌古籍条文、`TCM-Symptom-NER` 清洗后肠癌医案、`MTCMB`/`TCM-BEST4SDT` 肠癌考题，以及 `CancerHSP`/`TCMIO`/`GMrepo` 肠癌药理与菌群三元组）清洗、去重、注入溯源元数据与数据字典，物化入 `<35 MB` 仓内核心包。
-- **Phase 3（建生态 · v3.2 多端托管、学术 DOI 与真实课题闭环验证）**
-  - 建立 `HuggingFace Datasets (Open-CRC-TCM)` 托管 GB 级多模态与组学衍生文件并验证国内 `hf-mirror.com` 一键拉取；
-  - 冻结里程碑发布包上传 **Zenodo + ScienceDB**，回填永久 **DOI** 与 **CSTR**，支撑 *Scientific Data* 论文与科研项目验收；
-  - 对接 `med-autoscience` 等科研 Agent 流水线，完成真实中医结直肠癌课题端到端实测与契约迭代。
+- **Phase 3（扩云与学术化 · `v3.2.0`）**
+  - 在 HuggingFace 建立 `RenDeHuang/Open-CRC-TCM` 托管 GB 级多模态扩展包（标准化舌象 Parquet、中药转录组扰动矩阵、全量扩展集），并在 `interfaces/cli.py` 实测国内镜像一键拉取；
+  - 输出白皮书英文版与可阅读 HTML/PDF 展示页；
+  - 冻结里程碑发布包上传 **Zenodo + ScienceDB**，回填永久 **DOI + CSTR** 至 `CITATION.cff` 与 `hub-manifest.json`。
+- **Phase 4（实战与生态 · 持续演进）**
+  - 选取 1–2 个真实中医结直肠癌课题（如围化疗期 OIPN/CID 管理 Agent、肠癌菌群-免疫微环境机制或专病大模型微调）端到端实跑 `SOP-02` + `skills/tcm-crc-research/SKILL.md` 并联动 `med-autoscience`。

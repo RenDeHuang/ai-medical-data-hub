@@ -25,6 +25,7 @@
   - `clinical_standards/tcm_oncology_endpoints_22.json`
   - `clinical_standards/tcm_colloquial_symptom_mapping.json` 及 `.tsv`
   - `pharmacology_links/crc_pharmacology_query_anchors.json`
+  - `clinical_standards/crc_guideline_anchors.jsonl`（非版权结直肠癌分期–证型–经方/中成药–分子标志物结构化元数据锚点，零版权指南全文）
 - **许可条款**：遵循 **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**，欢迎在大模型微调、RAG 检索、多智能体评测及综述研究中引用本仓库。
 
 ## 4. 结直肠癌多轮医患问诊与古籍条文（`dialogues_sft/` & `classics_rag/`）— `Apache-2.0`

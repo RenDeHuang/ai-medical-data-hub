@@ -22,7 +22,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 🟢 AI-Ready | `guide-ctcae-v5-crc` | **NCI CTCAE v5.0 结直肠癌核心化疗毒副反应分级标准（仓内已物化）** | 开放（仓内直读 / US NCI 公共领域） | Public Domain (US NCI) | [仓内直达](../../db/ontology/ctcae_v5_oncology.tsv) |
 | 🟢 AI-Ready | `guide-gbt-16751` | **GB/T 16751 中医临床诊疗术语国家标准（病/证/治法 + 仓内肠癌口语映射）** | 标准目录开放查验；仓内映射表 CC BY 4.0 直读 | CC BY 4.0（仓内映射表）；国标原文见国家标准全文公开系统 | [仓内直达](../../db/ontology/symptom_mapping_gbt.tsv) |
-| 🔵 Web/API/DUA | `guide-cacm-crc-tcm` | **中华中医药学会 / 中国中西医结合学会 结直肠癌诊疗指南与专家共识（官方元数据索引）** | 学会官方发布 / 期刊数据库合规获取（不托管版权全文） | Copyrighted — Metadata & Official Index Only | [官方入口](https://www.cacm.org.cn/) |
+| ✅ 仓内已物化非版权结构化指南锚点 | `guide-cacm-crc-tcm` | **中华中医药学会 / 中国中西医结合学会 结直肠癌诊疗指南与专家共识（官方元数据索引）** | 学会官方发布 / 期刊数据库合规获取（不托管版权全文） | Copyrighted — Metadata & Official Index Only | [官方入口](https://www.cacm.org.cn/) |
 | 🔵 Web/API/DUA | `guide-csco-crc` | **CSCO《结直肠癌诊疗指南》官方索引与分子分型锚点** | 官方出版物（不托管版权 PDF） | Copyrighted — Official Metadata Index Only | [官方入口](https://www.csco.org.cn/) |
 | 🔵 Web/API/DUA | `guide-caca-crc` | **CACA《中国肿瘤整合诊治指南（结直肠癌 / 中西医整合）》官方索引** | 学会官方门户（不托管版权全文） | Copyrighted — Official Metadata Index Only | [官方入口](http://www.caca.org.cn/) |
 | 🔵 Web/API/DUA | `guide-nccn-crc` | **NCCN Colorectal Cancer Clinical Practice Guidelines 官方索引** | 免费注册账号官方下载（禁止再分发） | NCCN Proprietary — Official Portal Index Only | [官方入口](https://www.nccn.org/guidelines/category_1) |
