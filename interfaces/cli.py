@@ -15,6 +15,9 @@ import hashlib
 import json
 import sqlite3
 import sys
+import urllib.error
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -394,6 +397,111 @@ def cmd_sql(args: argparse.Namespace) -> None:
     _print_json(rows)
 
 
+
+
+def _extract_hf_repo_id(url: str) -> str | None:
+    parsed = urllib.parse.urlparse(url)
+    parts = [p for p in parsed.path.strip("/").split("/") if p]
+    if len(parts) >= 3 and parts[0] == "datasets":
+        return f"{parts[1]}/{parts[2]}"
+    return None
+
+
+def _resolve_hf_endpoint_host(mirror: str) -> tuple[str, str]:
+    manifest = json.loads((ROOT / "hub-manifest.json").read_text(encoding="utf-8"))
+    ep_url = (
+        manifest["storage_endpoints"]["tier_b_hf_mirror"]
+        if mirror == "cn"
+        else manifest["storage_endpoints"]["tier_b_hf_planned"]
+    )
+    p = urllib.parse.urlparse(ep_url)
+    return p.scheme, p.netloc
+
+
+def cmd_pull_cloud(args: argparse.Namespace) -> None:
+    """Inspects or downloads a HuggingFace dataset via domestic hf-mirror.com or global HF Hub."""
+    conn = get_conn()
+    manifest = json.loads((ROOT / "hub-manifest.json").read_text(encoding="utf-8"))
+
+    if args.target in ("open-crc-tcm", "RenDeHuang/Open-CRC-TCM"):
+        repo_id = "RenDeHuang/Open-CRC-TCM"
+        license_str = "Layered Open Academic (see LICENSE_DATA.md)"
+    else:
+        row = conn.execute("SELECT contract_json FROM catalog WHERE id = ?", (args.target,)).fetchone()
+        if not row:
+            repo_id = args.target if "/" in args.target else None
+            license_str = "unknown"
+        else:
+            contract = json.loads(row["contract_json"])
+            license_str = contract["acquisition"]["license"]
+            repo_id = _extract_hf_repo_id(contract["acquisition"]["primary_url"]) or _extract_hf_repo_id(
+                contract["acquisition"].get("mirror_url") or ""
+            )
+        if not repo_id:
+            sys.exit(f"Resource '{args.target}' does not map to a HuggingFace datasets/<org>/<repo> endpoint.")
+
+    scheme, host = _resolve_hf_endpoint_host(args.mirror)
+    api_url = urllib.parse.urlunparse((scheme, host, f"/api/datasets/{repo_id}", "", "", ""))
+    req = urllib.request.Request(api_url, headers={"User-Agent": "TCM-CRC-AI-Hub-CLI/3.2"})
+    try:
+        with urllib.request.build_opener(type("_R308", (urllib.request.HTTPRedirectHandler,), {"http_error_308": lambda self, req, fp, code, msg, hdrs: self.http_error_307(req, fp, 307, msg, hdrs)})).open(req, timeout=15) as resp:
+            meta = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as he:
+        out = {
+            "target": args.target,
+            "hf_repo_id": repo_id,
+            "mirror": args.mirror,
+            "endpoint_host": host,
+            "reachable": False,
+            "http_status": he.code,
+            "note": "Remote HF repo not yet published or gated; run `python3 etl/export_hf_dataset.py` locally.",
+        }
+        _print_json(out)
+        return
+
+    siblings = meta.get("siblings") or []
+    files_info = [
+        {"rfilename": s.get("rfilename")}
+        for s in siblings
+        if isinstance(s, dict) and s.get("rfilename")
+    ]
+    downloaded: list[dict[str, object]] = []
+    if args.download_file:
+        dest_dir = Path(args.dest) if args.dest else (ROOT / "data_lake" / "cloud_pulls" / repo_id.replace("/", "__"))
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        dl_url = urllib.parse.urlunparse(
+            (scheme, host, f"/datasets/{repo_id}/resolve/main/{urllib.parse.quote(args.download_file)}", "", "", "")
+        )
+        dl_req = urllib.request.Request(dl_url, headers={"User-Agent": "TCM-CRC-AI-Hub-CLI/3.2"})
+        if args.max_bytes and args.max_bytes > 0:
+            dl_req.add_header("Range", f"bytes=0-{args.max_bytes - 1}")
+        with urllib.request.build_opener(type("_R308", (urllib.request.HTTPRedirectHandler,), {"http_error_308": lambda self, req, fp, code, msg, hdrs: self.http_error_307(req, fp, 307, msg, hdrs)})).open(dl_req, timeout=25) as dresp:
+            data = dresp.read()
+        out_f = dest_dir / Path(args.download_file).name
+        out_f.write_bytes(data)
+        downloaded.append(
+            {
+                "file": args.download_file,
+                "saved_bytes": len(data),
+                "sha256_prefix": hashlib.sha256(data).hexdigest()[:16],
+            }
+        )
+
+    payload = {
+        "target": args.target,
+        "hf_repo_id": repo_id,
+        "mirror": args.mirror,
+        "endpoint_host": host,
+        "reachable": True,
+        "sha_commit": meta.get("sha"),
+        "license": license_str,
+        "total_remote_files": len(files_info),
+        "sample_files": [f["rfilename"] for f in files_info[:15]],
+        "downloaded": downloaded,
+    }
+    _print_json(payload)
+
+
 def cmd_verify(_: argparse.Namespace) -> None:
     conn = get_conn()
     cat_cnt = conn.execute("SELECT COUNT(*) FROM catalog").fetchone()[0]
@@ -465,6 +573,15 @@ def main() -> None:
     p_sq = sub.add_parser("sql", help="Read-only SELECT query against db/tcm_ai_hub.sqlite")
     p_sq.add_argument("query")
     p_sq.set_defaults(func=cmd_sql)
+
+    p_pc = sub.add_parser("pull-cloud", help="Probe or pull HuggingFace datasets via cn (hf-mirror.com) or global endpoint")
+    p_pc.add_argument("target", help="Catalog dataset ID (e.g., techtcm-tcmqa), open-crc-tcm, or <org>/<repo>")
+    p_pc.add_argument("--mirror", choices=["cn", "global"], default="cn")
+    p_pc.add_argument("--download-file", help="Optional relative file in the HF dataset repo to pull")
+    p_pc.add_argument("--max-bytes", type=int, default=0, help="Optional byte range cap for smoke-test pulling")
+    p_pc.add_argument("--dest", help="Destination folder inside data_lake/")
+    p_pc.add_argument("--json", action="store_true")
+    p_pc.set_defaults(func=cmd_pull_cloud)
 
     p_ve = sub.add_parser("verify", help="Verify SQLite integrity and pack SHA-256 manifests")
     p_ve.set_defaults(func=cmd_verify)
