@@ -1,0 +1,51 @@
+{
+  "contract_id": "tcm-crc.med_autoscience_domain_pack.v1",
+  "domain_id": "medautoscience",
+  "surface_kind": "med_autoscience_workspace_profile",
+  "pack_id": "tcm-crc-ai-data-hub",
+  "pack_version": "3.2.1",
+  "specialty": {
+    "medical_system": "Traditional Chinese Medicine & Integrative Oncology",
+    "disease_zh": "结直肠癌",
+    "disease_en": "Colorectal Neoplasms (CRC)",
+    "icd10": [
+      "C18",
+      "C19",
+      "C20"
+    ],
+    "mesh_ids": [
+      "D015179",
+      "D003110",
+      "D012004"
+    ],
+    "umls_cui": [
+      "C0009402",
+      "C0009375",
+      "C0034885"
+    ]
+  },
+  "runtime_bindings": {
+    "sqlite_relative_path": "db/tcm_ai_hub.sqlite",
+    "cli_command": "python3 interfaces/cli.py",
+    "mcp_stdio_command": [
+      "python3",
+      "interfaces/mcp_server.py"
+    ],
+    "foundry_bundle_command": "python3 interfaces/foundry_adapter.py",
+    "research_skill_path": "skills/tcm-crc-research/SKILL.md",
+    "sop_topic_analysis": "docs/sops/SOP-02_CRC_TOPIC_ANALYSIS.md",
+    "verification_gate": "bash scripts/verify.sh"
+  },
+  "mandatory_guardrails": {
+    "patient_group_split_key": "crc_clinical_cases.user_id (292 admissions / 290 unique patients)",
+    "eval_isolation_rule": "crc_exam_bench (split='eval_only') MUST NEVER enter CPT/SFT/DPO training",
+    "tier_d_quarantine": "Resources with hosting_tier='Tier-D-BrokenOrDemo' are automatically excluded",
+    "license_isolation": "Preserve CC BY-NC-SA 4.0 on TCM-SD clinical cases; zero copyrighted guideline PDFs",
+    "reporting_checklists": [
+      "TRIPOD+AI",
+      "PROBAST",
+      "CONSORT-AI",
+      "SPIRIT-AI"
+    ]
+  }
+}
