@@ -1,0 +1,41 @@
+name: Publish Bilingual Whitepaper & L0 Data Dictionary Portal
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy-pages:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble Pages Site Artifact
+        run: |
+          python3 etl/compile_db.py
+          python3 scripts/build_whitepaper_and_release.py --skip-archive
+          mkdir -p _site/assets
+          cp docs/whitepapers/build/index.html _site/index.html
+          sed -i 's|../../../assets/fig1_architecture.jpg|assets/fig1_architecture.jpg|g' _site/index.html
+          cp assets/fig1_architecture.jpg _site/assets/fig1_architecture.jpg
+          if ls docs/whitepapers/build/*.pdf >/dev/null 2>&1; then
+            cp docs/whitepapers/build/*.pdf _site/
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+      - id: deployment
+        uses: actions/deploy-pages@v4

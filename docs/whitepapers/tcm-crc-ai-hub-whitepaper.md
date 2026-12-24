@@ -1,8 +1,8 @@
-# 中医结直肠癌专属 AI 数据库白皮书（v1.0）
+# 中医结直肠癌专属 AI 数据库白皮书（v2.0）
 
 **TCM-CRC AI Data Hub: An AI-First Single-Source-of-Truth Infrastructure for Traditional Chinese Medicine in Colorectal Cancer**
 
-- **版本**：v1.0（对应仓库架构 `v3.0.0`）
+- **版本**：v2.0（对应仓库版本 `v3.2.0`，英文版见 [`tcm-crc-ai-hub-whitepaper.en.md`](tcm-crc-ai-hub-whitepaper.en.md)）
 - **定位**：面向科研人员与 AI Agent 的中医结直肠癌全要素数据、模型、古籍、指南、考题与课题路由基础设施
 - **实时数据统计**：严禁在白皮书中手写静态计数，最新全量核验条目与仓内表统计请参阅自动编译视图 [`docs/generated/CATALOG_SUMMARY.md`](../generated/CATALOG_SUMMARY.md) 或执行 `python3 interfaces/cli.py stats --json`
 
@@ -85,7 +85,7 @@
 ## 第四章 · 仓内物化核心资产与四级免费存储治理
 
 ### 4.1 仓内零网络直读核心包（`Tier-A-InRepo`）
-克隆本仓库后，无需任何额外下载或外部依赖，即可直接通过 `db/tcm_ai_hub.sqlite` 与 [`registry/data_dictionaries/`](../../registry/data_dictionaries/) 精确查验 9 份 L0 数据字典覆盖的全部核心数据表：
+克隆本仓库后，无需任何额外下载或外部依赖，即可直接通过 `db/tcm_ai_hub.sqlite` 与 [`registry/data_dictionaries/`](../../registry/data_dictionaries/) 精确查验 16 份 L0 数据字典与 15 张 SQLite 专病实体表覆盖的全部全模态核心数据（以及由 `etl/export_hf_dataset.py` 导出的 14 配置 94,697 行 HuggingFace Parquet 云端扩展包）：
 - 结直肠癌真实脱敏住院病历（`tcm_sd_crc_292`，292 例 / 290 名唯一患者，`CC BY-NC-SA 4.0`）；
 - PubMed 中医药治疗结直肠癌全景分类文献题录（`pubmed_tcm_crc_3642`，3,642 篇，`CC BY 4.0`）；
 - 高影响因子（IF≥10）肠癌中医药科学问题集（`tcm_crc_if10_questions_727`，727 条，`CC BY 4.0`）；
@@ -93,7 +93,8 @@
 - 结直肠癌口语→`GB/T 16751` 四诊术语映射（`symptom_mapping_gbt`，68 条）；
 - `NCI CTCAE v5.0` 肠癌核心化疗毒副反应分级表（`ctcae_v5_oncology`，6 类 24 级，`Public Domain`）；
 - 中医肿瘤标准化临床结局指标频次表（`tcm_oncology_endpoints_22`，22 类，源自 12,799 篇 PRISMA 语料）；
-- 结直肠癌药理与菌群跨库查询锚点（`crc_pharmacology_query_anchors`，6 大外部平台过滤策略）。
+- 结直肠癌药理与菌群跨库查询锚点（`crc_pharmacology_query_anchors`）及已物化的 **抗肠癌系统药理图谱（`crc_pharmacology_kg`，整合 SymMap 2.0、CancerHSP 肠癌细胞系实测 IC50 与 TCMIO 12 核心免疫靶点）**、**肠癌肠道菌群多文献互作图谱（`crc_microbiome_kg`）**；
+- **多模态肠癌临床文本与评测集**：真实多轮医患问诊（`crc_dialogues_sft`，`Apache-2.0`）、81 部古医籍肠癌/锁肛痔/肠蕈肠覃/脏毒鉴别条文（`crc_classics_rag`）、名家结构化肠癌医案（`crc_master_cases`）、物理防污染的肠癌医考与肿瘤处方安全评测集（`crc_exam_bench`，含 102 名执业中医师正确率基线与台湾国考繁体真题），以及非版权诊疗指南分期–证型–经方/中成药–分子标志物锚点（`crc_guideline_anchors`）。
 
 ### 4.2 四级免费存储与分层许可证治理
 详见 [`docs/sops/SOP-03_STORAGE_AND_RELEASE.md`](../sops/SOP-03_STORAGE_AND_RELEASE.md) 与 [`docs/sops/SOP-04_COMPLIANCE_AND_PRIVACY.md`](../sops/SOP-04_COMPLIANCE_AND_PRIVACY.md)：
