@@ -75,8 +75,8 @@
   },
   "storage_endpoints": {
     "tier_a_github_repo": "https://github.com/RenDeHuang/ai-medical-data-hub",
-    "tier_b_hf_planned": "https://huggingface.co/datasets/RenDeHuang/Open-CRC-TCM",
-    "tier_b_hf_mirror": "https://hf-mirror.com/datasets/RenDeHuang/Open-CRC-TCM",
+    "tier_b_hf_planned": "https://huggingface.co/datasets/huangrende/Open-CRC-TCM",
+    "tier_b_hf_mirror": "https://hf-mirror.com/datasets/huangrende/Open-CRC-TCM",
     "tier_d_archival_targets": [
       "Zenodo",
       "ScienceDB"

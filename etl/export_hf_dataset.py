@@ -204,7 +204,6 @@ def export_open_crc_tcm(
         "  - en",
         "license: other",
         "license_name: layered-open-academic-licenses",
-        "license_link: LICENSE_DATA.md",
         "task_categories:",
         "  - text-generation",
         "  - question-answering",
@@ -255,10 +254,10 @@ def export_open_crc_tcm(
             "",
             "```python",
             "from datasets import load_dataset",
-            "ds_cases = load_dataset('RenDeHuang/Open-CRC-TCM', 'clinical_cases')",
-            "ds_sft   = load_dataset('RenDeHuang/Open-CRC-TCM', 'dialogues_sft')",
-            "ds_eval  = load_dataset('RenDeHuang/Open-CRC-TCM', 'exam_bench', split='test')",
-            "ds_kg    = load_dataset('RenDeHuang/Open-CRC-TCM', 'pharmacology_kg')",
+            "ds_cases = load_dataset('huangrende/Open-CRC-TCM', 'clinical_cases')",
+            "ds_sft   = load_dataset('huangrende/Open-CRC-TCM', 'dialogues_sft')",
+            "ds_eval  = load_dataset('huangrende/Open-CRC-TCM', 'exam_bench', split='test')",
+            "ds_kg    = load_dataset('huangrende/Open-CRC-TCM', 'pharmacology_kg')",
             "```",
             "",
         ]
@@ -286,7 +285,7 @@ def export_open_crc_tcm(
     }
 
 
-def push_export_to_hf_hub(export_dir: Path, repo_id: str = "RenDeHuang/Open-CRC-TCM") -> None:
+def push_export_to_hf_hub(export_dir: Path, repo_id: str = "huangrende/Open-CRC-TCM") -> None:
     token = os.environ.get("HF_TOKEN")
     if not token:
         raise RuntimeError("Set $HF_TOKEN with write access before running --push-to-hub.")
@@ -303,7 +302,7 @@ def main() -> None:
     ap.add_argument("--pharma-lake", type=Path, default=ROOT / "data_lake" / "pharmacology_microbiome")
     ap.add_argument("--jsonl-only", action="store_true", help="Force JSONL output even if pyarrow is installed")
     ap.add_argument("--push-to-hub", action="store_true", help="Upload exported bundle to HuggingFace Datasets")
-    ap.add_argument("--repo-id", default="RenDeHuang/Open-CRC-TCM")
+    ap.add_argument("--repo-id", default="huangrende/Open-CRC-TCM")
     args = ap.parse_args()
 
     summary = export_open_crc_tcm(

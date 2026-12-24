@@ -13,5 +13,5 @@
 
 ### 持续演进项（外部平台凭证挂载后一键激活）
 
-- 当配置 `$HF_TOKEN` 后，运行 `python3 etl/export_hf_dataset.py --push-to-hub` 即可将已打包就绪的 14 配置 Parquet 云端集推送至 `RenDeHuang/Open-CRC-TCM`；
+- 当配置 `$HF_TOKEN` 后，运行 `python3 etl/export_hf_dataset.py --push-to-hub` 即可将已打包就绪的 14 配置 Parquet 云端集推送至 `huangrende/Open-CRC-TCM`；
 - 在 Zenodo 开启本仓 Webhook 或将 Release `v3.2.0`/`v3.2.1` 冻结归档包上传至 ScienceDB 后，把生成的正式 `DOI` 与 `CSTR` 回填至 `hub-manifest.json#archival_identifiers` 与 `CITATION.cff`。
