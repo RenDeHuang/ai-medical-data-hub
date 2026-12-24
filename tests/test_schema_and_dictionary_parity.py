@@ -96,6 +96,21 @@ class TestStrictSSOTSchemaParity(unittest.TestCase):
         finally:
             conn.close()
 
+    def test_backfill_doi_cstr_helper(self) -> None:
+        import shutil, tempfile
+        from scripts.backfill_doi_cstr import backfill_identifiers
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp_root = Path(td)
+            shutil.copy2(ROOT / "hub-manifest.json", tmp_root / "hub-manifest.json")
+            shutil.copy2(ROOT / "CITATION.cff", tmp_root / "CITATION.cff")
+            res = backfill_identifiers(tmp_root, doi="10.5281/zenodo.9999999", cstr="31253.11.sciencedb.88888")
+            self.assertEqual(res["zenodo_doi"], "10.5281/zenodo.9999999")
+            self.assertEqual(res["sciencedb_cstr"], "31253.11.sciencedb.88888")
+            cff_after = (tmp_root / "CITATION.cff").read_text(encoding="utf-8")
+            self.assertIn('doi: "10.5281/zenodo.9999999"', cff_after)
+            self.assertIn('value: "CSTR:31253.11.sciencedb.88888"', cff_after)
+
 
 if __name__ == "__main__":
     unittest.main()
