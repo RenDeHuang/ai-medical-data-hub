@@ -2,7 +2,7 @@
   "schema_version": "tcm-crc-hub.manifest.v3",
   "id": "ai-medical-data-hub",
   "display_name": "TCM-CRC AI Data Hub (中医结直肠癌专属 AI 数据库)",
-  "version": "3.2.2",
+  "version": "3.2.3",
   "license_code": "MIT",
   "license_data_policy": "contracts/storage_compliance_policy.json",
   "primary_language": "zh-CN",
@@ -72,7 +72,9 @@
     "whitepaper_pdf": "docs/whitepapers/build/tcm-crc-ai-hub-whitepaper-v3.2.0.pdf",
     "archival_builder": "scripts/build_whitepaper_and_release.py",
     "foundry_adapter": "interfaces/foundry_adapter.py",
-    "med_autoscience_contract": "contracts/med_autoscience_domain_pack.json"
+    "med_autoscience_contract": "contracts/med_autoscience_domain_pack.json",
+    "provenance_and_papers": "docs/DATA_PROVENANCE_AND_PAPERS.md",
+    "doi_cstr_backfill": "scripts/backfill_doi_cstr.py"
   },
   "storage_endpoints": {
     "tier_a_github_repo": "https://github.com/RenDeHuang/ai-medical-data-hub",

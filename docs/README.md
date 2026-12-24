@@ -18,7 +18,8 @@
    - [`sops/SOP-02_CRC_TOPIC_ANALYSIS.md`](sops/SOP-02_CRC_TOPIC_ANALYSIS.md) — AI 驱动的中医结直肠癌课题可行性与数据分析规程
    - [`sops/SOP-03_STORAGE_AND_RELEASE.md`](sops/SOP-03_STORAGE_AND_RELEASE.md) — 四级免费存储路由与版本发布规程
    - [`sops/SOP-04_COMPLIANCE_AND_PRIVACY.md`](sops/SOP-04_COMPLIANCE_AND_PRIVACY.md) — 隐私脱敏、版权隔离与学术合规红线规程
-   - [`whitepapers/tcm-crc-ai-hub-whitepaper.md`](whitepapers/tcm-crc-ai-hub-whitepaper.md) — 中医结直肠癌专属 AI 数据库白皮书（v1.0）
+   - [`whitepapers/tcm-crc-ai-hub-whitepaper.md`](whitepapers/tcm-crc-ai-hub-whitepaper.md) — 中医结直肠癌专属 AI 数据库中英双语白皮书（v2.0）
+   - [`DATA_PROVENANCE_AND_PAPERS.md`](DATA_PROVENANCE_AND_PAPERS.md) — 全量数据资产、用途、字段结构、来源与原始发表文献（DOI/PMID/arXiv）总表
 6. **自动生成只读视图（严禁手改）**：
    - [`generated/CATALOG_SUMMARY.md`](generated/CATALOG_SUMMARY.md) — 实时资产全景统计
    - [`generated/CRC_CORE_DATASETS.md`](generated/CRC_CORE_DATASETS.md) — L0 结直肠癌专病核心全表
