@@ -1,0 +1,71 @@
+{
+  "$id": "urn:ai-medical-data-hub:schema:guideline-anchor:v1",
+  "title": "Non-Copyrighted CRC Stage-Syndrome-Formula-Biomarker Anchor (guideline_anchor.v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "anchor_id",
+    "anchor_category",
+    "stage_or_phase",
+    "molecular_or_ctcae_tag",
+    "tcm_syndromes",
+    "treatment_principle",
+    "classical_formulas",
+    "pharmacopoeia_patent_medicines",
+    "guideline_sources",
+    "evidence_note",
+    "license"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "guideline_anchor.v1"
+    },
+    "anchor_id": {
+      "type": "string"
+    },
+    "anchor_category": {
+      "type": "string"
+    },
+    "stage_or_phase": {
+      "type": "string"
+    },
+    "molecular_or_ctcae_tag": {
+      "type": "string"
+    },
+    "tcm_syndromes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "treatment_principle": {
+      "type": "string"
+    },
+    "classical_formulas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pharmacopoeia_patent_medicines": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "guideline_sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_note": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    }
+  }
+}

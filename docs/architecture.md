@@ -26,14 +26,14 @@ flowchart TD
 
 所有修改只能在**上游 SSOT** 发生（`contracts/`、`registry/`、`db/ontology/`、`db/packs/`），随后由 `etl/compile_db.py` 单向执行：
 1. **契约与引用完整性校验**：校验全部条目符合 `contracts/dataset_contract.schema.json`，并验证 `research_playbooks.json`、`known_traps.json`、`data_dictionaries/*.json` 中所有 ID 100% 指向真实存在的资源与磁盘文件。
-2. **SQLite FTS5 编译**：生成单文件零网络检索库 `db/tcm_ai_hub.sqlite`（含 12 张关系表与 6 张 FTS5 全文索引表）。
+2. **SQLite FTS5 编译**：生成单文件零网络检索库 `db/tcm_ai_hub.sqlite`（含 19 张关系表——4 张治理元数据表与 15 张结直肠癌专病及本体实表，以及 10 张 FTS5 全文索引表；实时计数以 `python3 interfaces/cli.py stats --json` 为唯一权威）。
 3. **只读人类视图生成**：覆盖刷新 `docs/generated/*.md` 与兼容总表（`docs/AI_TASKS_INDEX.md`、`docs/DATA_TAXONOMY.md`、`docs/TCM_ACCESS_AND_EHR_INDEX.md`），同时回写 `db/catalog_tcm.jsonl` 保持旧脚本兼容。
 
 ## 3. AI 消费接口（CLI + MCP 双通道）
 
-- **CLI (`interfaces/cli.py`)**：面向命令行 Agent 与自动化脚本，全部命令支持 `--json` 输出：`stats`、`search`、`describe`、`schema`、`download-plan`、`match-topic`、`playbooks`、`traps`、`sql`、`verify`。
+- **CLI (`interfaces/cli.py`)**：面向命令行 Agent 与自动化脚本，全部命令支持 `--json` 输出：`stats`、`search`、`describe`、`schema`、`download-plan`、`match-topic`、`playbooks`、`traps`、`sql`、`pull-cloud`（支持 `hf-mirror.com` 国内镜像拉取多模态云端 Parquet）、`verify`。
 - **MCP Server (`interfaces/mcp_server.py`)**：零外部依赖（仅 Python 标准库 `sqlite3` + `json`），通过 Stdio JSON-RPC 暴露 11 个工具，可直接挂载至 Antigravity、Claude Code、Codex 或 Cursor。
-- **Agent Skill (`skills/tcm-crc-research/SKILL.md`)**：将 `SOP-02` 封装为标准化多步检索与课题分析技能，可无缝衔接 `med-autoscience` 等科研流水线。
+- **Agent Skill (`skills/tcm-crc-research/SKILL.md`) & Foundry Adapter (`interfaces/foundry_adapter.py`)**：将 `SOP-02` 与 `contracts/med_autoscience_domain_pack.json` 封装为标准化专病数据底座接口，无缝对接 OPL `med-autoscience` 科研流水线。
 
 ## 4. 四级存储拓扑
 

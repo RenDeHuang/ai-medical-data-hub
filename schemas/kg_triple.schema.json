@@ -1,16 +1,25 @@
 {
-  "$id": "urn:ai-medical-data-hub:schema:kg-triple:v1",
-  "title": "TCM Pharmacology & Clinical Knowledge Graph Triple (kg_triple.v1)",
+  "$id": "urn:ai-medical-data-hub:schema:kg-triple:v1.1",
+  "title": "TCM Pharmacology, Immuno-Oncology & Microbiome Knowledge Graph Triple (kg_triple.v1)",
   "type": "object",
+  "additionalProperties": false,
   "required": [
+    "triple_id",
     "head",
     "head_type",
     "relation",
     "tail",
     "tail_type",
-    "source"
+    "evidence",
+    "crc_anchor",
+    "source",
+    "source_id",
+    "source_license"
   ],
   "properties": {
+    "triple_id": {
+      "type": "string"
+    },
     "head": {
       "type": "string"
     },
@@ -29,7 +38,16 @@
     "evidence": {
       "type": "string"
     },
+    "crc_anchor": {
+      "type": "string"
+    },
     "source": {
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "source_license": {
       "type": "string"
     }
   }

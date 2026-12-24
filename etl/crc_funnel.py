@@ -313,9 +313,9 @@ class CRCSemanticFunnel:
         enriched["source_license"] = source_license
         enriched["funnel_tier"] = match.funnel_tier or "L1-Direct-CRC"
         enriched["matched_anchors"] = list(match.matched_anchors)
-        if match.norm_syndromes and "norm_syndromes" not in enriched:
+        if "norm_syndromes" not in enriched:
             enriched["norm_syndromes"] = list(match.norm_syndromes)
-        if match.ctcae_keys and "ctcae_keys" not in enriched:
+        if "ctcae_keys" not in enriched:
             enriched["ctcae_keys"] = list(match.ctcae_keys)
         enriched["record_sha256"] = base_hash
         return enriched

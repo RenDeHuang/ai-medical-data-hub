@@ -1,0 +1,96 @@
+{
+  "$id": "urn:ai-medical-data-hub:schema:classical-passage:v1",
+  "title": "Classical TCM Oncology / Anorectal Passage (classical_passage.v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "passage_id",
+    "book_code",
+    "book_title",
+    "author",
+    "dynasty",
+    "year",
+    "chapter",
+    "section",
+    "classical_category",
+    "content",
+    "source_dataset",
+    "source_id",
+    "source_license",
+    "funnel_tier",
+    "matched_anchors",
+    "norm_syndromes",
+    "ctcae_keys",
+    "record_sha256"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "classical_passage.v1"
+    },
+    "passage_id": {
+      "type": "string"
+    },
+    "book_code": {
+      "type": "string"
+    },
+    "book_title": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "dynasty": {
+      "type": "string"
+    },
+    "year": {
+      "type": "string"
+    },
+    "chapter": {
+      "type": "string"
+    },
+    "section": {
+      "type": "string"
+    },
+    "classical_category": {
+      "type": "string"
+    },
+    "content": {
+      "type": "string"
+    },
+    "source_dataset": {
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "source_license": {
+      "type": "string"
+    },
+    "funnel_tier": {
+      "type": "string"
+    },
+    "matched_anchors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "norm_syndromes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ctcae_keys": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "record_sha256": {
+      "type": "string"
+    }
+  }
+}

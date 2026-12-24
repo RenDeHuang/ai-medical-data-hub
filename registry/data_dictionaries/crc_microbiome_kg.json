@@ -95,5 +95,19 @@
     "source": "pubmed-microbetcm-crc-bridge",
     "source_id": "PMID:26398706",
     "source_license": "CC BY 4.0"
-  }
+  },
+  "schema_ref": "schemas/kg_triple.schema.json",
+  "sqlite_columns": [
+    "triple_id",
+    "head",
+    "head_type",
+    "relation",
+    "tail",
+    "tail_type",
+    "evidence",
+    "crc_anchor",
+    "source",
+    "source_id",
+    "source_license"
+  ]
 }

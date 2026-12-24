@@ -1,0 +1,96 @@
+{
+  "$id": "urn:ai-medical-data-hub:schema:exam-bench:v1",
+  "title": "CRC TCM Exam & Prescription-Safety Benchmark Item (exam_bench.v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "bench_id",
+    "eval_track",
+    "question_type",
+    "question",
+    "options",
+    "answer",
+    "explanation",
+    "human_doctor_acc",
+    "split",
+    "source_dataset",
+    "source_id",
+    "source_license",
+    "funnel_tier",
+    "matched_anchors",
+    "norm_syndromes",
+    "ctcae_keys",
+    "record_sha256"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "exam_bench.v1"
+    },
+    "bench_id": {
+      "type": "string"
+    },
+    "eval_track": {
+      "type": "string"
+    },
+    "question_type": {
+      "type": "string"
+    },
+    "question": {
+      "type": "string"
+    },
+    "options": {
+      "type": "object"
+    },
+    "answer": {
+      "type": "string"
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "human_doctor_acc": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "split": {
+      "type": "string",
+      "const": "eval_only"
+    },
+    "source_dataset": {
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "source_license": {
+      "type": "string"
+    },
+    "funnel_tier": {
+      "type": "string"
+    },
+    "matched_anchors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "norm_syndromes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ctcae_keys": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "record_sha256": {
+      "type": "string"
+    }
+  }
+}

@@ -49,5 +49,13 @@
     "name": "CancerHSP v1.3",
     "url": "https://old.tcmsp-e.com/CancerHSP.php",
     "filter_strategy": "Filter 3,575 anticancer herbal ingredients across colon/rectal cell lines (HCT116, HT-29, SW480, LoVo, Caco-2) and 832 predicted targets."
-  }
+  },
+  "schema_ref": null,
+  "json_records_key": "external_database_bridges",
+  "sqlite_columns": [
+    "slug",
+    "name",
+    "url",
+    "filter_strategy"
+  ]
 }

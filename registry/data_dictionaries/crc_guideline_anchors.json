@@ -8,7 +8,7 @@
   "encoding": "utf-8",
   "license": "CC BY 4.0 (Strictly non-copyrighted structured clinical ontology & metadata; zero guideline PDF/prose)",
   "row_count": 12,
-  "sha256": "e2e51ac5603bf9a640ce3bddd2162746ca881ec833f09ec94dfae9d6628556e9",
+  "sha256": "34f8c17b6262f00a2b4259d14b29ee687dfce7ac4849b379ab662ca016e7e7c6",
   "primary_key": "anchor_id",
   "join_keys": {
     "tcm_syndromes": "db/ontology/syndrome_vocab_148.txt & syndromes_1027.jsonl",
@@ -16,6 +16,12 @@
     "guideline_sources": "registry/catalog_tcm_crc.jsonl#id"
   },
   "fields": [
+    {
+      "name": "schema",
+      "type": "const(guideline_anchor.v1)",
+      "nullable": false,
+      "desc": "遵循 schemas/guideline_anchor.schema.json (guideline_anchor.v1)"
+    },
     {
       "name": "anchor_id",
       "type": "string",
@@ -87,6 +93,7 @@
     "TRAP-009"
   ],
   "sample_record": {
+    "schema": "guideline_anchor.v1",
     "anchor_id": "crc_guide_stage_01",
     "anchor_category": "stage_syndrome_framework",
     "stage_or_phase": "Stage I-III 围手术期与术后早期康复期",
@@ -114,5 +121,18 @@
     ],
     "evidence_note": "术后胃肠动力恢复与脾胃运化重建；对齐 GB/T 16751.2 标准证候词表（仅结构化本体元数据，不含指南版权正文）",
     "license": "CC BY 4.0"
-  }
+  },
+  "schema_ref": "schemas/guideline_anchor.schema.json",
+  "sqlite_columns": [
+    "anchor_id",
+    "anchor_category",
+    "stage_or_phase",
+    "molecular_or_ctcae_tag",
+    "tcm_syndromes_csv",
+    "treatment_principle",
+    "classical_formulas_csv",
+    "patent_medicines_csv",
+    "guideline_sources_csv",
+    "evidence_note"
+  ]
 }

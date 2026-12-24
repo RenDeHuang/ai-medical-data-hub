@@ -75,5 +75,16 @@
     "grade": "1",
     "grade_ncit_code": "C144328",
     "criteria": "Asymptomatic"
-  }
+  },
+  "schema_ref": null,
+  "sqlite_columns": [
+    "toxicity_key",
+    "ctcae_term",
+    "zh_name",
+    "ncit_code",
+    "meddra_code",
+    "grade",
+    "grade_ncit_code",
+    "criteria"
+  ]
 }

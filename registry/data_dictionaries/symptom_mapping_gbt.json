@@ -32,5 +32,10 @@
   "sample_record": {
     "colloquial_expression": "拉肚子",
     "standard_tcm_symptom": "便溏"
-  }
+  },
+  "schema_ref": null,
+  "sqlite_columns": [
+    "colloquial_term",
+    "standard_tcm_symptom"
+  ]
 }
