@@ -1,15 +1,30 @@
 {
-  "$id": "urn:ai-medical-data-hub:schema:sft-messages:v1",
-  "title": "Instruction & Multi-Turn Dialogue Record (sft_messages.v1)",
+  "$id": "urn:ai-medical-data-hub:schema:sft-messages:v1.1",
+  "title": "Instruction & Multi-Turn TCM Consultation Record (sft_messages.v1)",
   "type": "object",
+  "additionalProperties": false,
   "required": [
     "schema",
     "id",
     "dataset",
-    "messages"
+    "task_type",
+    "department",
+    "split",
+    "turn_count",
+    "messages",
+    "license",
+    "source_dataset",
+    "source_id",
+    "source_license",
+    "funnel_tier",
+    "matched_anchors",
+    "norm_syndromes",
+    "ctcae_keys",
+    "record_sha256"
   ],
   "properties": {
     "schema": {
+      "type": "string",
       "const": "sft_messages.v1"
     },
     "id": {
@@ -20,6 +35,15 @@
     },
     "task_type": {
       "type": "string"
+    },
+    "department": {
+      "type": "string"
+    },
+    "split": {
+      "type": "string"
+    },
+    "turn_count": {
+      "type": "integer"
     },
     "messages": {
       "type": "array",
@@ -47,6 +71,39 @@
       }
     },
     "license": {
+      "type": "string"
+    },
+    "source_dataset": {
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "source_license": {
+      "type": "string"
+    },
+    "funnel_tier": {
+      "type": "string"
+    },
+    "matched_anchors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "norm_syndromes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ctcae_keys": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "record_sha256": {
       "type": "string"
     }
   }

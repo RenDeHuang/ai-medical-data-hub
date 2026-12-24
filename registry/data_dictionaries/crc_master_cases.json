@@ -8,7 +8,7 @@
   "encoding": "utf-8",
   "license": "Academic-Open (TCM-Symptom-NER)",
   "row_count": 5,
-  "sha256": "836c2c7bd668ee72cbac333cbbdce9c535b9b4aff684b0ed8f79f8bf58614759",
+  "sha256": "fb98e9603866a492ce751b875c922918e59265ac8c93ee0627521b2a525f22af",
   "primary_key": "case_id",
   "join_keys": {
     "syndromes": "db/ontology/syndromes_1027.jsonl#Name"
@@ -31,6 +31,12 @@
       "type": "string",
       "nullable": false,
       "desc": "医案唯一主键"
+    },
+    {
+      "name": "record_index",
+      "type": "integer",
+      "nullable": false,
+      "desc": "上游原始数据表行序号（1-based 溯源索引）"
     },
     {
       "name": "title",
@@ -63,6 +69,12 @@
       "desc": "完整医案病程与按语"
     },
     {
+      "name": "secondary_symptoms",
+      "type": "string",
+      "nullable": false,
+      "desc": "伴随兼症与全身四诊症状文本"
+    },
+    {
       "name": "four_exams",
       "type": "object",
       "nullable": false,
@@ -93,6 +105,12 @@
       "desc": "清洗修复审计标记（如 repaired_hash_pseudo_json）"
     },
     {
+      "name": "license",
+      "type": "string",
+      "nullable": false,
+      "desc": "单条记录上游开源/学术许可协议声明"
+    },
+    {
       "name": "source_dataset",
       "type": "string",
       "nullable": false,
@@ -109,6 +127,30 @@
       "type": "string",
       "nullable": false,
       "desc": "Academic-Open (TCM-Symptom-NER)"
+    },
+    {
+      "name": "funnel_tier",
+      "type": "enum(L1-Direct-CRC|L2-Peri-Treatment-CRC)",
+      "nullable": false,
+      "desc": "三层结直肠癌语义漏斗命中层级"
+    },
+    {
+      "name": "matched_anchors",
+      "type": "array[string]",
+      "nullable": false,
+      "desc": "命中的结直肠癌现代/古籍/ICD/MeSH/细胞系或化疗方案锚点列表"
+    },
+    {
+      "name": "norm_syndromes",
+      "type": "array[string]",
+      "nullable": false,
+      "desc": "L3 漏斗对齐的 GB/T 16751 / TCM-SD 标准中医证候列表（无命中时为空数组 []）"
+    },
+    {
+      "name": "ctcae_keys",
+      "type": "array[string]",
+      "nullable": false,
+      "desc": "L3 漏斗识别的 NCI CTCAE v5.0 化疗毒性锚点列表（oipn/cid/hfs/wbc/plt/alt，无命中时为空数组 []）"
     },
     {
       "name": "record_sha256",
@@ -192,6 +234,26 @@
       "zh:直肠癌",
       "zh:肠癌"
     ],
+    "norm_syndromes": [],
+    "ctcae_keys": [],
     "record_sha256": "239701a9b0b9eb1dde006f6fc4b34917066077edf729a979d205be7ee9657009"
-  }
+  },
+  "schema_ref": "schemas/clinical_case.schema.json",
+  "sqlite_columns": [
+    "case_id",
+    "title",
+    "disease_tcm",
+    "disease_western",
+    "chief_complaint",
+    "present_illness",
+    "tongue",
+    "pulse",
+    "syndromes_csv",
+    "treatment_rule",
+    "prescription_herbs_csv",
+    "quality_flags_csv",
+    "source_dataset",
+    "source_id",
+    "source_license"
+  ]
 }

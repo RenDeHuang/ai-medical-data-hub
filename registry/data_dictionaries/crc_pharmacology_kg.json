@@ -95,5 +95,19 @@
     "source": "tcmio",
     "source_id": "tcmio_it_14876",
     "source_license": "Academic-Open (TCMIO)"
-  }
+  },
+  "schema_ref": "schemas/kg_triple.schema.json",
+  "sqlite_columns": [
+    "triple_id",
+    "head",
+    "head_type",
+    "relation",
+    "tail",
+    "tail_type",
+    "evidence",
+    "crc_anchor",
+    "source",
+    "source_id",
+    "source_license"
+  ]
 }

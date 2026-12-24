@@ -2,21 +2,80 @@
   "contract_id": "tcm-crc.ontology_alignment.v1",
   "purpose": "Standardized cross-modal and TCM-Western join anchors enabling deterministic linking across clinical EHR, PubMed literature, pharmacology/transcriptomics, gut microbiome, classical TCM texts, guidelines, and toxicity grading.",
   "disease_anchors": {
-    "disease_zh": ["结直肠癌", "结肠癌", "直肠癌", "大肠癌", "乙状结肠癌", "肛管癌", "结直肠腺瘤癌变"],
-    "disease_en": ["Colorectal Neoplasms", "Colorectal Cancer", "Colon Cancer", "Rectal Cancer", "CRC"],
-    "classical_tcm_terms": ["肠蕈", "肠覃", "锁肛痔", "脏毒", "盘肛痈", "下利脓血", "积聚"],
-    "icd10": ["C18", "C19", "C20"],
-    "icd11_western": ["2B90", "2B91", "2B92"],
+    "disease_zh": [
+      "结直肠癌",
+      "结肠癌",
+      "直肠癌",
+      "大肠癌",
+      "乙状结肠癌",
+      "肛管癌",
+      "结直肠腺瘤癌变"
+    ],
+    "disease_en": [
+      "Colorectal Neoplasms",
+      "Colorectal Cancer",
+      "Colon Cancer",
+      "Rectal Cancer",
+      "CRC"
+    ],
+    "classical_tcm_terms": [
+      "肠蕈",
+      "肠覃",
+      "锁肛痔",
+      "脏毒",
+      "盘肛痈",
+      "下利脓血",
+      "积聚"
+    ],
+    "icd10": [
+      "C18",
+      "C19",
+      "C20"
+    ],
+    "icd11_western": [
+      "2B90",
+      "2B91",
+      "2B92"
+    ],
     "icd11_tm1_reference": "WHO ICD-11 Chapter 26 Traditional Medicine Conditions - Module I (TM1)",
-    "mesh_ids": ["D015179", "D003110", "D012004"],
-    "umls_cui": ["C0009402", "C0009375", "C0034885"]
+    "mesh_ids": [
+      "D015179",
+      "D003110",
+      "D012004"
+    ],
+    "umls_cui": [
+      "C0009402",
+      "C0009375",
+      "C0034885"
+    ]
   },
   "cell_line_anchors": [
-    "HCT116", "HT-29", "SW480", "SW620", "LoVo", "Caco-2",
-    "DLD-1", "RKO", "HCT-8", "LS174T", "CT26", "MC38"
+    "HCT116",
+    "HT-29",
+    "SW480",
+    "SW620",
+    "LoVo",
+    "Caco-2",
+    "DLD-1",
+    "RKO",
+    "HCT-8",
+    "LS174T",
+    "CT26",
+    "MC38"
   ],
   "immuno_oncology_target_anchors": [
-    "PDCD1", "CD274", "CTLA4", "VEGFA", "EGFR", "KRAS", "BRAF", "STAT3", "TP53", "APC", "CTNNB1", "PTGS2"
+    "PDCD1",
+    "CD274",
+    "CTLA4",
+    "VEGFA",
+    "EGFR",
+    "KRAS",
+    "BRAF",
+    "STAT3",
+    "TP53",
+    "APC",
+    "CTNNB1",
+    "PTGS2"
   ],
   "local_ontology_tables": [
     {
@@ -91,6 +150,175 @@
       "left": "crc_literature.pmid",
       "right": "crc_if10_questions.pmid",
       "purpose": "将 3,642 篇 PubMed 中医肠癌分类题录与 727 条 IF>=10 精细机制/临床问题关联"
+    },
+    {
+      "bridge_id": "guideline_stage_to_syndrome_and_formula",
+      "left": "crc_guideline_anchors.tcm_syndromes_csv / classical_formulas_csv",
+      "right": "crc_clinical_cases.norm_syndrome + crc_pharmacology_kg.head (formula/herb)",
+      "purpose": "将结直肠癌分期-常见证型锚点直接串接真实住院病案与药理知识图谱复方/单味药节点"
+    },
+    {
+      "bridge_id": "dialogues_and_classics_to_funnel_anchors",
+      "left": "crc_dialogues_sft.matched_anchors / crc_classics_rag.matched_anchors",
+      "right": "ontology_alignment.disease_anchors + ctcae_grades.toxicity_key + syndromes.name",
+      "purpose": "将 345 组多轮肠癌问诊与 41 条古籍条文通过 L3 归一化字段关联至标准证候与化疗毒性分级"
+    },
+    {
+      "bridge_id": "pharmacology_kg_to_microbiome_kg",
+      "left": "crc_pharmacology_kg (herb/ingredient/IO target on MeSH:D015179 & 12 CRC cell lines)",
+      "right": "crc_microbiome_kg (CRC marker taxa/metabolites -> host targets)",
+      "purpose": "通过共享宿主靶基因（如 STAT3/PTGS2/CTNNB1/PDCD1）与中药节点联合检索肠癌『中药-菌群-免疫微环境』机制轴"
+    },
+    {
+      "bridge_id": "exam_bench_eval_only_isolation",
+      "left": "crc_exam_bench (split='eval_only', 150 items)",
+      "right": "crc_dialogues_sft / crc_clinical_cases (train/dev/test, stem overlap = 0)",
+      "purpose": "严格物理隔离评测集与微调训练集，支持零泄漏肠癌执业考题与十八反/十九畏审方安全基准测试"
+    }
+  ],
+  "materialized_l0_tables": [
+    {
+      "sqlite_table": "crc_clinical_cases",
+      "dictionary_id": "tcm_sd_crc_292",
+      "pillar": "clinical-datasets",
+      "primary_join_keys": [
+        "user_id",
+        "norm_syndrome",
+        "lcd_id"
+      ]
+    },
+    {
+      "sqlite_table": "crc_master_cases",
+      "dictionary_id": "crc_master_cases",
+      "pillar": "clinical-datasets",
+      "primary_join_keys": [
+        "case_id",
+        "syndromes_csv",
+        "prescription_herbs_csv"
+      ]
+    },
+    {
+      "sqlite_table": "crc_dialogues_sft",
+      "dictionary_id": "crc_dialogues_sft",
+      "pillar": "training-and-models",
+      "primary_join_keys": [
+        "id",
+        "matched_anchors_csv",
+        "funnel_tier"
+      ]
+    },
+    {
+      "sqlite_table": "crc_classics_rag",
+      "dictionary_id": "crc_classics_rag",
+      "pillar": "classics-and-knowledge",
+      "primary_join_keys": [
+        "passage_id",
+        "classical_category",
+        "matched_anchors_csv"
+      ]
+    },
+    {
+      "sqlite_table": "crc_literature",
+      "dictionary_id": "pubmed_tcm_crc_3642",
+      "pillar": "clinical-datasets",
+      "primary_join_keys": [
+        "pmid",
+        "doi",
+        "mesh"
+      ]
+    },
+    {
+      "sqlite_table": "crc_if10_questions",
+      "dictionary_id": "tcm_crc_if10_questions_727",
+      "pillar": "clinical-datasets",
+      "primary_join_keys": [
+        "question_id",
+        "pmid"
+      ]
+    },
+    {
+      "sqlite_table": "crc_guideline_anchors",
+      "dictionary_id": "crc_guideline_anchors",
+      "pillar": "guidelines-and-standards",
+      "primary_join_keys": [
+        "anchor_id",
+        "stage_or_phase",
+        "tcm_syndromes_csv"
+      ]
+    },
+    {
+      "sqlite_table": "crc_exam_bench",
+      "dictionary_id": "crc_exam_bench",
+      "pillar": "exams-and-benchmarks",
+      "primary_join_keys": [
+        "bench_id",
+        "eval_track",
+        "split"
+      ]
+    },
+    {
+      "sqlite_table": "crc_pharmacology_kg",
+      "dictionary_id": "crc_pharmacology_kg",
+      "pillar": "pharmacology-and-omics",
+      "primary_join_keys": [
+        "triple_id",
+        "head",
+        "tail",
+        "crc_anchor"
+      ]
+    },
+    {
+      "sqlite_table": "crc_microbiome_kg",
+      "dictionary_id": "crc_microbiome_kg",
+      "pillar": "pharmacology-and-omics",
+      "primary_join_keys": [
+        "triple_id",
+        "head",
+        "tail",
+        "crc_anchor"
+      ]
+    },
+    {
+      "sqlite_table": "syndromes",
+      "dictionary_id": "syndromes_1027",
+      "pillar": "guidelines-and-standards",
+      "primary_join_keys": [
+        "name"
+      ]
+    },
+    {
+      "sqlite_table": "symptom_mappings",
+      "dictionary_id": "symptom_mapping_gbt",
+      "pillar": "guidelines-and-standards",
+      "primary_join_keys": [
+        "colloquial_term",
+        "standard_tcm_symptom"
+      ]
+    },
+    {
+      "sqlite_table": "ctcae_grades",
+      "dictionary_id": "ctcae_v5_oncology",
+      "pillar": "guidelines-and-standards",
+      "primary_join_keys": [
+        "toxicity_key",
+        "grade"
+      ]
+    },
+    {
+      "sqlite_table": "tcm_oncology_endpoints",
+      "dictionary_id": "tcm_oncology_endpoints_22",
+      "pillar": "guidelines-and-standards",
+      "primary_join_keys": [
+        "endpoint_zh"
+      ]
+    },
+    {
+      "sqlite_table": "crc_pharmacology_bridges",
+      "dictionary_id": "crc_pharmacology_query_anchors",
+      "pillar": "pharmacology-and-omics",
+      "primary_join_keys": [
+        "slug"
+      ]
     }
   ]
 }

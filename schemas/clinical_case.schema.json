@@ -1,20 +1,49 @@
 {
-  "$id": "urn:ai-medical-data-hub:schema:clinical-case:v1",
+  "$id": "urn:ai-medical-data-hub:schema:clinical-case:v1.1",
   "title": "Structured TCM / Integrative Clinical Case (clinical_case.v1)",
   "type": "object",
+  "additionalProperties": false,
   "required": [
     "schema",
     "dataset",
-    "case_id"
+    "case_id",
+    "record_index",
+    "title",
+    "disease_tcm",
+    "disease_western",
+    "chief_complaint",
+    "present_illness",
+    "secondary_symptoms",
+    "four_exams",
+    "syndromes",
+    "treatment_rule",
+    "prescription_herbs",
+    "quality_flags",
+    "license",
+    "source_dataset",
+    "source_id",
+    "source_license",
+    "funnel_tier",
+    "matched_anchors",
+    "norm_syndromes",
+    "ctcae_keys",
+    "record_sha256"
   ],
   "properties": {
     "schema": {
+      "type": "string",
       "const": "clinical_case.v1"
     },
     "dataset": {
       "type": "string"
     },
     "case_id": {
+      "type": "string"
+    },
+    "record_index": {
+      "type": "integer"
+    },
+    "title": {
       "type": "string"
     },
     "disease_tcm": {
@@ -27,6 +56,9 @@
       "type": "string"
     },
     "present_illness": {
+      "type": "string"
+    },
+    "secondary_symptoms": {
       "type": "string"
     },
     "four_exams": {
@@ -54,6 +86,39 @@
       }
     },
     "license": {
+      "type": "string"
+    },
+    "source_dataset": {
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "source_license": {
+      "type": "string"
+    },
+    "funnel_tier": {
+      "type": "string"
+    },
+    "matched_anchors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "norm_syndromes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ctcae_keys": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "record_sha256": {
       "type": "string"
     }
   }

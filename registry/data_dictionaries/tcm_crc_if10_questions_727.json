@@ -48,5 +48,13 @@
     ],
     "question": "NSAID与植物多酚是否通过调控整合素/FAK信号抑制结肠癌细胞侵袭？",
     "confidence": 0.72
-  }
+  },
+  "schema_ref": null,
+  "sqlite_columns": [
+    "question_id",
+    "pmid",
+    "topics_csv",
+    "question",
+    "confidence"
+  ]
 }

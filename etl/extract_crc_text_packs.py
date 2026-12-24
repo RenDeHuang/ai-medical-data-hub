@@ -100,6 +100,7 @@ def extract_exam_bench(raw_lake: Path, funnel: CRCSemanticFunnel) -> list[dict[s
         seen_stems.add(stem)
         seq_id = f"crc_bench_{len(bench) + 1:04d}"
         base = {
+            "schema": "exam_bench.v1",
             "bench_id": seq_id,
             "eval_track": eval_track,
             "question_type": question_type,
@@ -459,7 +460,7 @@ def extract_classics_rag(raw_lake: Path, funnel: CRCSemanticFunnel) -> list[dict
         else:
             cat = "colorectal_neoplasm_classic"
 
-        rec = pas.to_dict()
+        rec = {"schema": "classical_passage.v1", **pas.to_dict()}
         rec["passage_id"] = f"crc_classic_{len(out) + 1:04d}"
         rec["classical_category"] = cat
         out.append(

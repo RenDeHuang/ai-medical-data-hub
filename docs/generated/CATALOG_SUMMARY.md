@@ -35,11 +35,18 @@
 | `Tier-C-WebOrDUA` | **64** | 网页检索 / API / DUA 申请 / 版权指南官方元数据入口 |
 | `Tier-D-BrokenOrDemo` | **11** | 已核验失效或仅含 Demo 的黑名单条目（防 AI 踩坑） |
 
-## 四、仓内 SQLite (`db/tcm_ai_hub.sqlite`) 零网络直查核心表
+## 四、仓内 SQLite (`db/tcm_ai_hub.sqlite`) 零网络直查核心表（15 张专病/本体实表 + 4 张治理元数据表 + 10 张 FTS5 索引表）
 
 | SQLite 表名 | 记录数 | 说明 |
 | :--- | ---: | :--- |
 | `crc_clinical_cases` | **292** | 真实脱敏结直肠癌中医住院病历（290 唯一患者，含病理/免疫组化/四诊/标准证候） |
+| `crc_master_cases` | **5** | 清洗修复后的结直肠癌名医临证医案（修复 `#` 伪 JSON 与舌脉反置） |
+| `crc_dialogues_sft` | **345** | 结直肠癌真实多轮医患问诊指令集（`sft_messages.v1`，带 L3 毒性与证候标注） |
+| `crc_classics_rag` | **41** | 81 部中医古籍结直肠癌与古病名（肠蕈/肠覃/锁肛痔/脏毒）条文集（`classical_passage.v1`） |
+| `crc_exam_bench` | **150** | 结直肠癌执业考题与十八反/十九畏审方安全评测集（`eval_only` 物理隔离，含 102 名医师人类基线） |
+| `crc_pharmacology_kg` | **19651** | 结直肠癌中药–成分–免疫肿瘤靶点–12 株肠癌细胞系 IC50 药理知识图谱（`kg_triple.v1`） |
+| `crc_microbiome_kg` | **114** | 结直肠癌标志肠道菌群–微生物代谢物–宿主靶点–中药干预知识图谱（`kg_triple.v1`） |
+| `crc_guideline_anchors` | **12** | 结直肠癌分期–常见证型–经方/中成药–分子标志物非版权结构化锚点（`guideline_anchor.v1`） |
 | `crc_literature` | **3642** | PubMed 中医药治疗结直肠癌分类循证文献题录 |
 | `crc_if10_questions` | **727** | IF≥10 结直肠癌中医药精细机制与临床科学问题集 |
 | `syndromes` | **1027** | 标准中医证候定义与典型四诊表现知识库 |

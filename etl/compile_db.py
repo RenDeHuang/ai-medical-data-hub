@@ -11,7 +11,8 @@ Reads SSOT strictly from:
   - db/packs/crc-tcm/*
 
 Outputs (deterministic, compiled, read-only):
-  - db/tcm_ai_hub.sqlite (12 relational tables + 6 FTS5 virtual tables)
+  - db/tcm_ai_hub.sqlite (19 relational tables + 10 FTS5 virtual tables)
+  - db/packs/crc-tcm/README.md (compiled L0 table & schema manifest)
   - db/catalog_tcm.jsonl (backwards-compatible flat view)
   - docs/generated/*.md
   - docs/AI_TASKS_INDEX.md, docs/DATA_TAXONOMY.md, docs/TCM_ACCESS_AND_EHR_INDEX.md
@@ -791,11 +792,18 @@ def render_docs(
         f"| `Tier-C-WebOrDUA` | **{by_host.get('Tier-C-WebOrDUA', 0)}** | 网页检索 / API / DUA 申请 / 版权指南官方元数据入口 |",
         f"| `Tier-D-BrokenOrDemo` | **{by_host.get('Tier-D-BrokenOrDemo', 0)}** | 已核验失效或仅含 Demo 的黑名单条目（防 AI 踩坑） |",
         "",
-        "## 四、仓内 SQLite (`db/tcm_ai_hub.sqlite`) 零网络直查核心表",
+        "## 四、仓内 SQLite (`db/tcm_ai_hub.sqlite`) 零网络直查核心表（15 张专病/本体实表 + 4 张治理元数据表 + 10 张 FTS5 索引表）",
         "",
         "| SQLite 表名 | 记录数 | 说明 |",
         "| :--- | ---: | :--- |",
         f"| `crc_clinical_cases` | **{counts['crc_cases']}** | 真实脱敏结直肠癌中医住院病历（290 唯一患者，含病理/免疫组化/四诊/标准证候） |",
+        f"| `crc_master_cases` | **{counts['crc_master_cases']}** | 清洗修复后的结直肠癌名医临证医案（修复 `#` 伪 JSON 与舌脉反置） |",
+        f"| `crc_dialogues_sft` | **{counts['crc_dialogues_sft']}** | 结直肠癌真实多轮医患问诊指令集（`sft_messages.v1`，带 L3 毒性与证候标注） |",
+        f"| `crc_classics_rag` | **{counts['crc_classics_rag']}** | 81 部中医古籍结直肠癌与古病名（肠蕈/肠覃/锁肛痔/脏毒）条文集（`classical_passage.v1`） |",
+        f"| `crc_exam_bench` | **{counts['crc_exam_bench']}** | 结直肠癌执业考题与十八反/十九畏审方安全评测集（`eval_only` 物理隔离，含 102 名医师人类基线） |",
+        f"| `crc_pharmacology_kg` | **{counts['crc_pharmacology_kg']}** | 结直肠癌中药–成分–免疫肿瘤靶点–12 株肠癌细胞系 IC50 药理知识图谱（`kg_triple.v1`） |",
+        f"| `crc_microbiome_kg` | **{counts['crc_microbiome_kg']}** | 结直肠癌标志肠道菌群–微生物代谢物–宿主靶点–中药干预知识图谱（`kg_triple.v1`） |",
+        f"| `crc_guideline_anchors` | **{counts['crc_guideline_anchors']}** | 结直肠癌分期–常见证型–经方/中成药–分子标志物非版权结构化锚点（`guideline_anchor.v1`） |",
         f"| `crc_literature` | **{counts['crc_literature']}** | PubMed 中医药治疗结直肠癌分类循证文献题录 |",
         f"| `crc_if10_questions` | **{counts['crc_if10_questions']}** | IF≥10 结直肠癌中医药精细机制与临床科学问题集 |",
         f"| `syndromes` | **{counts['syndromes']}** | 标准中医证候定义与典型四诊表现知识库 |",
@@ -984,6 +992,43 @@ def render_docs(
             f"{it['acquisition']['license'].replace('|', '/')} | {link} |"
         )
     (DOCS_DIR / "TCM_ACCESS_AND_EHR_INDEX.md").write_text("\n".join(acc_lines) + "\n", encoding="utf-8")
+
+    # Auto-compile db/packs/crc-tcm/README.md from registry/data_dictionaries/*.json (zero drift)
+    pack_lines = [
+        "# `db/packs/crc-tcm` & `db/ontology` — 结直肠癌中西医结合开源 AI 核心数据包 (TCM-CRC Open AI Core Pack)",
+        "",
+        header_banner,
+        "",
+        "> 全网首个面向 **临床辨证智能体（Clinical Agent）、检索增强生成（RAG）、指令微调（SFT）、药理菌群图谱与中西医安全审方评测** 的结直肠癌（Colorectal Cancer, CRC）开源中医基准数据包。全部 16 份已物化 L0 数据表均统一为无乱码 `UTF-8`（LF 换行），逐行通过 JSON Schema、数据字典列集合与 SHA-256 确定性校验。",
+        "",
+        "## 一、已物化 L0 数据表与机器契约总表（16 份数据字典 / 15 张 SQLite 实表）",
+        "",
+        "| 字典 ID (`dictionary_id`) | 磁盘文件 (`file_path`) | SQLite 表名 | 记录数 | 字段数 | JSON Schema 契约 | 许可证 |",
+        "| :--- | :--- | :--- | ---: | ---: | :--- | :--- |",
+    ]
+    for d in sorted(dicts, key=lambda x: x["file_path"]):
+        sq_t = f"`{d['sqlite_table']}`" if d.get("sqlite_table") else "*(词表文件)*"
+        s_ref = f"`{d['schema_ref']}`" if d.get("schema_ref") else "*(字典列契约)*"
+        pack_lines.append(
+            f"| `{d['dictionary_id']}` | `{d['file_path']}` | {sq_t} | **{d['row_count']}** | {len(d.get('fields', []))} | {s_ref} | `{d['license']}` |"
+        )
+    pack_lines.extend([
+        "",
+        "## 二、5 行 Python 快速加载与 SQLite 零网络查询示例",
+        "",
+        "```python",
+        "import json, sqlite3",
+        "",
+        "conn = sqlite3.connect('db/tcm_ai_hub.sqlite')",
+        "print(conn.execute('SELECT norm_syndrome, COUNT(*) FROM crc_clinical_cases GROUP BY 1 ORDER BY 2 DESC LIMIT 5').fetchall())",
+        "print(conn.execute('SELECT head, relation, tail FROM crc_pharmacology_kg LIMIT 5').fetchall())",
+        "```",
+        "",
+        "## 三、确定性完整性与字段契约校验",
+        "",
+        "在仓库根目录运行 `bash scripts/verify.sh`（或 `python3 interfaces/cli.py verify`）即可一键验证 SHA-256、逐行字段一致性、JSON Schema 与 SQLite 列对齐。上游引用与许可证隔离条款详见同目录 [`LICENSE_DATA.md`](LICENSE_DATA.md)。",
+    ])
+    (DB_DIR / "packs" / "crc-tcm" / "README.md").write_text("\n".join(pack_lines) + "\n", encoding="utf-8")
 
 
 def main() -> None:

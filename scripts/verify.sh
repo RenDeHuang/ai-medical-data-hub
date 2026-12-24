@@ -11,33 +11,110 @@ python3 etl/compile_db.py
 echo "=== [2/7] Verify SQLite & Pack SHA-256 Manifests ==="
 python3 interfaces/cli.py verify
 
-echo "=== [3/7] Verify Data Dictionaries File Existence, Row Counts & SHA-256 ==="
+echo "=== [3/7] Verify Data Dictionaries, Row-by-Row Field Parity, JSON Schemas & SQLite Columns ==="
 python3 - <<'PY'
-import csv, hashlib, json
+import csv, hashlib, json, sqlite3
 from pathlib import Path
 
 ROOT = Path(".")
+conn = sqlite3.connect(str(ROOT / "db/tcm_ai_hub.sqlite"))
+
+TYPE_MAP = {
+    "string": str,
+    "integer": int,
+    "number": (int, float),
+    "object": dict,
+    "array": list,
+    "boolean": bool,
+    "null": type(None),
+}
+
+def check_schema_row(row, schema, ctx):
+    req = schema.get("required", [])
+    for r in req:
+        assert r in row, f"{ctx}: missing required key '{r}'"
+    props = schema.get("properties", {})
+    if schema.get("additionalProperties") is False:
+        extra = set(row.keys()) - set(props.keys())
+        assert not extra, f"{ctx}: additionalProperties forbidden: {sorted(extra)}"
+    for k, val in row.items():
+        if k not in props:
+            continue
+        ps = props[k]
+        if "const" in ps:
+            assert val == ps["const"], f"{ctx}.{k}: expected const {ps['const']!r}, got {val!r}"
+        if "enum" in ps:
+            assert val in ps["enum"], f"{ctx}.{k}: value {val!r} not in enum {ps['enum']}"
+        tp = ps.get("type")
+        if tp:
+            tps = tp if isinstance(tp, list) else [tp]
+            py_types = tuple(TYPE_MAP[t] for t in tps)
+            assert isinstance(val, py_types) and not (isinstance(val, bool) and int in py_types and bool not in py_types), (
+                f"{ctx}.{k}: type mismatch expected {tps}, got {type(val).__name__}"
+            )
+
+# Validate flat catalog view against schemas/catalog_entry.schema.json
+cat_schema = json.loads((ROOT / "schemas/catalog_entry.schema.json").read_text(encoding="utf-8"))
+for idx, ln in enumerate((ROOT / "db/catalog_tcm.jsonl").read_text(encoding="utf-8").splitlines(), 1):
+    if ln.strip():
+        check_schema_row(json.loads(ln), cat_schema, f"catalog_tcm.jsonl:{idx}")
+
 for p in sorted(Path("registry/data_dictionaries").glob("*.json")):
     d = json.loads(p.read_text(encoding="utf-8"))
+    did = d["dictionary_id"]
     target = ROOT / d["file_path"]
     assert target.exists(), f"Missing file: {target}"
     actual_sha = hashlib.sha256(target.read_bytes()).hexdigest()
     assert actual_sha == d["sha256"], f"SHA mismatch for {target}: {actual_sha} != {d['sha256']}"
+    dict_fields = [f["name"] for f in d.get("fields", [])]
+    dict_field_set = set(dict_fields)
+    schema_obj = json.loads((ROOT / d["schema_ref"]).read_text(encoding="utf-8")) if d.get("schema_ref") else None
+
     fmt = d["format"]
+    rows = []
     if fmt == "jsonl":
-        actual_rows = sum(1 for ln in target.read_text(encoding="utf-8").splitlines() if ln.strip())
+        for idx, ln in enumerate(target.read_text(encoding="utf-8").splitlines(), 1):
+            if not ln.strip():
+                continue
+            obj = json.loads(ln)
+            assert set(obj.keys()) == dict_field_set, (
+                f"{did} row {idx} key drift: disk_only={sorted(set(obj.keys())-dict_field_set)}, dict_only={sorted(dict_field_set-set(obj.keys()))}"
+            )
+            if schema_obj:
+                check_schema_row(obj, schema_obj, f"{did}:{idx}")
+            rows.append(obj)
+        actual_rows = len(rows)
     elif fmt == "tsv":
         with target.open(encoding="utf-8") as f:
-            actual_rows = sum(1 for _ in csv.DictReader(f, delimiter="\t"))
+            reader = csv.DictReader(f, delimiter="\t")
+            assert set(reader.fieldnames or []) == dict_field_set, f"{did} TSV header drift: {reader.fieldnames} != {dict_fields}"
+            for idx, r in enumerate(reader, 1):
+                if schema_obj:
+                    check_schema_row(r, schema_obj, f"{did}:{idx}")
+                rows.append(r)
+        actual_rows = len(rows)
     elif fmt.startswith("txt"):
         actual_rows = sum(1 for ln in target.read_text(encoding="utf-8").splitlines() if ln.strip())
     elif fmt == "json":
         obj = json.loads(target.read_text(encoding="utf-8"))
-        actual_rows = len(obj.get("endpoints") or obj.get("external_database_bridges") or obj)
+        rec_key = d.get("json_records_key")
+        recs = obj[rec_key] if rec_key else (obj.get("endpoints") or obj.get("external_database_bridges") or obj)
+        for idx, r in enumerate(recs, 1):
+            assert set(r.keys()) == dict_field_set, f"{did} json item {idx} key drift: {set(r.keys())} != {dict_field_set}"
+        actual_rows = len(recs)
     else:
         actual_rows = d["row_count"]
-    assert actual_rows == d["row_count"], f"Row count mismatch for {d['dictionary_id']}: {actual_rows} != {d['row_count']}"
-print("[PASS] All L0 data dictionaries verified (existence + SHA-256 + row count).")
+    assert actual_rows == d["row_count"], f"Row count mismatch for {did}: {actual_rows} != {d['row_count']}"
+
+    tbl = d.get("sqlite_table")
+    if tbl:
+        sq_cols = [c[1] for c in conn.execute(f"PRAGMA table_info({tbl})").fetchall()]
+        assert sq_cols == d.get("sqlite_columns"), f"{did} SQLite columns drift on {tbl}: {sq_cols} != {d.get('sqlite_columns')}"
+        sq_cnt = conn.execute(f"SELECT COUNT(*) FROM {tbl}").fetchone()[0]
+        assert sq_cnt == d["row_count"], f"{did} SQLite row count drift on {tbl}: {sq_cnt} != {d['row_count']}"
+
+conn.close()
+print("[PASS] All 16 L0 dictionaries verified (SHA-256 + row count + 100% row-level field parity + JSON Schemas + SQLite columns).")
 PY
 
 echo "=== [4/7] Verify Governance Docs, SOPs, Whitepaper & Skill Presence ==="

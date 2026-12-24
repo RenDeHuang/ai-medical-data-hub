@@ -8,13 +8,19 @@
   "encoding": "utf-8",
   "license": "Mixed Open Academic/Permissive (Apache-2.0 / CC BY 4.0 / Academic-Open per source_license)",
   "row_count": 150,
-  "sha256": "4b377448a029c5ad3f3a3cde9e603a98d471983b069a8ed619ad0cee31f965fa",
+  "sha256": "ac4707ff53a9b58ac3fa695b8e240bef1bfe14e1017ab499d65c74779a1274df",
   "primary_key": "bench_id",
   "join_keys": {
     "norm_syndromes": "db/ontology/syndromes_1027.jsonl#Name",
     "ctcae_keys": "db/ontology/ctcae_v5_oncology.tsv#toxicity_key"
   },
   "fields": [
+    {
+      "name": "schema",
+      "type": "const(exam_bench.v1)",
+      "nullable": false,
+      "desc": "遵循 schemas/exam_bench.schema.json (exam_bench.v1)"
+    },
     {
       "name": "bench_id",
       "type": "string",
@@ -88,6 +94,30 @@
       "desc": "逐题精确开源许可证"
     },
     {
+      "name": "funnel_tier",
+      "type": "enum(L1-Direct-CRC|L2-Peri-Treatment-CRC)",
+      "nullable": false,
+      "desc": "三层结直肠癌语义漏斗命中层级"
+    },
+    {
+      "name": "matched_anchors",
+      "type": "array[string]",
+      "nullable": false,
+      "desc": "命中的结直肠癌现代/古籍/ICD/MeSH/细胞系或化疗方案锚点列表"
+    },
+    {
+      "name": "norm_syndromes",
+      "type": "array[string]",
+      "nullable": false,
+      "desc": "L3 漏斗对齐的 GB/T 16751 / TCM-SD 标准中医证候列表（无命中时为空数组 []）"
+    },
+    {
+      "name": "ctcae_keys",
+      "type": "array[string]",
+      "nullable": false,
+      "desc": "L3 漏斗识别的 NCI CTCAE v5.0 化疗毒性锚点列表（oipn/cid/hfs/wbc/plt/alt，无命中时为空数组 []）"
+    },
+    {
       "name": "record_sha256",
       "type": "string",
       "nullable": false,
@@ -96,6 +126,7 @@
   ],
   "known_trap_ids": [],
   "sample_record": {
+    "schema": "exam_bench.v1",
     "bench_id": "crc_bench_0001",
     "eval_track": "crc_clinical_exam",
     "question_type": "multiple_choice_doctor_baseline",
@@ -113,6 +144,24 @@
       "zh:直肠癌",
       "zh:肠癌"
     ],
-    "record_sha256": "cd86df28cf88570671eb93eb8be3913d1097cdb45b9257e895a82c18a90588a3"
-  }
+    "norm_syndromes": [],
+    "ctcae_keys": [],
+    "record_sha256": "2164ffc8420681535398a069eed812ed0dd2bf42206727370d23d596fba790e3"
+  },
+  "schema_ref": "schemas/exam_bench.schema.json",
+  "sqlite_columns": [
+    "bench_id",
+    "eval_track",
+    "question_type",
+    "question",
+    "options_json",
+    "answer",
+    "explanation",
+    "human_doctor_acc",
+    "split",
+    "source_dataset",
+    "source_id",
+    "source_license",
+    "funnel_tier"
+  ]
 }

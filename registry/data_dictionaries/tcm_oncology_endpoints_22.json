@@ -31,5 +31,11 @@
   "sample_record": {
     "endpoint_zh": "安全性/不良反应",
     "pubmed_corpus_mentions": 2254
-  }
+  },
+  "schema_ref": null,
+  "json_records_key": "endpoints",
+  "sqlite_columns": [
+    "endpoint_zh",
+    "pubmed_corpus_mentions"
+  ]
 }

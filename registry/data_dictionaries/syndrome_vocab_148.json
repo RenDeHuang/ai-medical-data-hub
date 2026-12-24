@@ -33,5 +33,7 @@
       "湿热蕴结证",
       "湿热蕴毒证"
     ]
-  }
+  },
+  "schema_ref": null,
+  "sqlite_columns": []
 }

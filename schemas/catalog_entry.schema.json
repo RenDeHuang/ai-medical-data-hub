@@ -1,11 +1,14 @@
 {
-  "$id": "urn:ai-medical-data-hub:schema:catalog-entry:v2.1",
-  "title": "AI Medical Data Hub Catalog Entry",
+  "$id": "urn:ai-medical-data-hub:schema:catalog-entry:v3.2",
+  "title": "AI Medical Data Hub Flat Catalog Entry (catalog_tcm.jsonl)",
   "type": "object",
+  "additionalProperties": false,
   "required": [
     "id",
     "medical_system",
     "name",
+    "crc_tier",
+    "resource_pillar",
     "primary_url",
     "domain",
     "data_type",
@@ -24,11 +27,33 @@
     },
     "medical_system": {
       "type": "string",
-      "const": "tcm"
+      "enum": [
+        "tcm",
+        "tcm-integrative"
+      ]
     },
     "name": {
       "type": "string",
       "minLength": 1
+    },
+    "crc_tier": {
+      "type": "string",
+      "enum": [
+        "L0-CRC-Core",
+        "L1-CRC-Adjacent",
+        "L2-TCM-Foundation"
+      ]
+    },
+    "resource_pillar": {
+      "type": "string",
+      "enum": [
+        "clinical-datasets",
+        "training-and-models",
+        "classics-and-knowledge",
+        "guidelines-and-standards",
+        "exams-and-benchmarks",
+        "pharmacology-and-omics"
+      ]
     },
     "primary_url": {
       "type": "string",
@@ -54,6 +79,8 @@
         "Multimodal-Vision-Signal",
         "Evaluation-Benchmark-QA",
         "Ontology-Terminology-Standard",
+        "Clinical-Guideline-Standard",
+        "Open-Model-Weights",
         "Portal-Index-Meta"
       ]
     },
@@ -65,8 +92,10 @@
         "enum": [
           "CPT",
           "SFT",
+          "Model-Backbone",
           "RAG-KG",
           "Agent-EHR",
+          "Guideline-Anchor",
           "VLM",
           "Eval"
         ]

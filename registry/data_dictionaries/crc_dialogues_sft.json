@@ -8,7 +8,7 @@
   "encoding": "utf-8",
   "license": "Apache-2.0",
   "row_count": 345,
-  "sha256": "1751817d0933597da2b8adba8a688297480120944c5d614c05a10ec4ef27637e",
+  "sha256": "429609ff22f8d6275f2ae0a6a76373cd62a6deb299d638d64fc178c08623c1d2",
   "primary_key": "id",
   "join_keys": {
     "norm_syndromes": "db/ontology/syndromes_1027.jsonl#Name",
@@ -64,6 +64,12 @@
       "desc": "OpenAI/LLaMA-Factory 标准 role/content 消息数组"
     },
     {
+      "name": "license",
+      "type": "string",
+      "nullable": false,
+      "desc": "单条记录上游开源/学术许可协议声明"
+    },
+    {
       "name": "source_dataset",
       "type": "string",
       "nullable": false,
@@ -94,6 +100,18 @@
       "desc": "命中的结直肠癌病名/方案锚点"
     },
     {
+      "name": "norm_syndromes",
+      "type": "array[string]",
+      "nullable": false,
+      "desc": "L3 漏斗对齐的 GB/T 16751 / TCM-SD 标准中医证候列表（无命中时为空数组 []）"
+    },
+    {
+      "name": "ctcae_keys",
+      "type": "array[string]",
+      "nullable": false,
+      "desc": "L3 漏斗识别的 NCI CTCAE v5.0 化疗毒性锚点列表（oipn/cid/hfs/wbc/plt/alt，无命中时为空数组 []）"
+    },
+    {
       "name": "record_sha256",
       "type": "string",
       "nullable": false,
@@ -107,6 +125,7 @@
     "dataset": "cmtmedqa",
     "task_type": "multi_turn_tcm_consultation",
     "department": "男科",
+    "split": "train",
     "turn_count": 3,
     "messages": [
       {
@@ -135,7 +154,6 @@
       }
     ],
     "license": "Apache-2.0",
-    "split": "train",
     "source_dataset": "cmtmedqa",
     "source_id": "CMtMedQA:j2116",
     "source_license": "Apache-2.0",
@@ -144,6 +162,23 @@
       "zh:直肠癌",
       "zh:肠癌"
     ],
+    "norm_syndromes": [],
+    "ctcae_keys": [],
     "record_sha256": "7af930bbaa021292c00bcd1aee993771faaf65d0b6746e3bc8f95a7c51347e34"
-  }
+  },
+  "schema_ref": "schemas/sft_messages.schema.json",
+  "sqlite_columns": [
+    "id",
+    "dataset",
+    "task_type",
+    "department",
+    "split",
+    "turn_count",
+    "messages_json",
+    "source_dataset",
+    "source_id",
+    "source_license",
+    "funnel_tier",
+    "matched_anchors_csv"
+  ]
 }

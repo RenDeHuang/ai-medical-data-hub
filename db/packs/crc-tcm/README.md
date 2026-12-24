@@ -1,41 +1,40 @@
-# `db/packs/crc-tcm` — 结直肠癌中西医结合开源 AI 数据包 (TCM-CRC Open AI Pack)
+# `db/packs/crc-tcm` & `db/ontology` — 结直肠癌中西医结合开源 AI 核心数据包 (TCM-CRC Open AI Core Pack)
 
-> 全网首个面向 **临床辨证智能体（Clinical Agent）、检索增强生成（RAG）、指令微调（SFT）与中西医安全审方评测** 的结直肠癌（Colorectal Cancer, CRC）开源中医基准数据包。全部文件已统一清洗为无乱码 `UTF-8`（LF 换行）的 `.jsonl` / `.tsv` / `.json` 格式，克隆即用。
+> AUTO-GENERATED VIEW — DO NOT EDIT MANUALLY. Compiled deterministically by `python3 etl/compile_db.py` from SSOT (`contracts/` + `registry/`).
 
-## 数据包组成与精确规模
+> 全网首个面向 **临床辨证智能体（Clinical Agent）、检索增强生成（RAG）、指令微调（SFT）、药理菌群图谱与中西医安全审方评测** 的结直肠癌（Colorectal Cancer, CRC）开源中医基准数据包。全部 16 份已物化 L0 数据表均统一为无乱码 `UTF-8`（LF 换行），逐行通过 JSON Schema、数据字典列集合与 SHA-256 确定性校验。
 
-| 子目录 / 文件 | 记录规模 | AI 适用任务 | 许可证 | 字段与用途说明 |
-| :--- | :--- | :--- | :--- | :--- |
-| `clinical_cases/tcm_sd_crc_292.jsonl` (及 `.tsv`) | **292 例**真实脱敏住院病历 | `Agent-EHR`, `SFT`, `Eval` | `CC BY-NC-SA 4.0` | 从 `TCM-SD` 54,152 例病历精准筛出的结直肠癌患者记录，含 `chief_complaint`（主诉）、`description`（手术病理/免疫组化/现病史）、`detection`（中医望闻问切与舌脉）、`norm_syndrome`（标准证型） |
-| `clinical_cases/syndrome_vocab_148.txt` | **148 项**标准证候 | `Agent-EHR`, `Eval` | `CC BY-NC-SA 4.0` | 分类器与多智能体辨证空间闭合词表 |
-| `clinical_cases/syndrome_knowledge_1027.jsonl` | **1027 条**证候定义 | `RAG-KG`, `SFT` | `CC BY-NC-SA 4.0` | 标准证候名称、病机定义与典型四诊表现（直接喂入 RAG 向量库） |
-| `literature_corpus/pubmed_tcm_crc_3642.tsv` | **3642 篇** PubMed 文献标签 | `RAG-KG`, `CPT`, `Eval` | `CC BY 4.0` | 中医药治疗结直肠癌全景文献题录（PMID/DOI/MeSH）+ 结构化标注（`study_type`、`modalities`、`question`、`is_human_clinical`），已剥离隐私邮箱与全文 |
-| `literature_corpus/tcm_crc_if10_questions_727.jsonl` | **727 条**高水平科学问题 | `RAG-KG`, `SFT` | `CC BY 4.0` | 高影响因子（IF≥10）中医药×结直肠癌研究的核心机制/临床问题结构化抽取 |
-| `clinical_standards/ctcae_v5_crc_core.tsv` (及 `.json`) | **6 类 / 24 级**核心化疗毒性 | `Agent-EHR`, `RAG-KG` | `Public Domain` | 结直肠癌常见化疗毒副反应（奥沙利铂神经毒性 OIPN、腹泻 CID、手足综合征 HFS、白细胞/血小板减少、ALT 升高）NCI CTCAE v5.0 1–5 级客观判定标准（带 NCIt / MedDRA 编码） |
-| `clinical_standards/tcm_colloquial_symptom_mapping.tsv` | **68 条**口语→标准术语 | `Agent-EHR`, `SFT` | `CC BY 4.0` | 患者口语自述（如“拉水”“扣不上纽扣”“大便黏马桶”）到 `GB/T 16751` 标准中医四诊症状术语的确定性映射 |
-| `clinical_standards/tcm_oncology_endpoints_22.json` | **22 类**中医肿瘤临床终点 | `Eval`, `RAG-KG` | `CC BY 4.0` | 基于 12,799 篇中医药肿瘤研究 PRISMA 语料归纳的标准临床结局终点与频次分布 |
-| `pharmacology_links/crc_pharmacology_query_anchors.json` | **6 大库**标准检索锚点 | `RAG-KG` | `CC BY 4.0` | 结直肠癌 `MeSH`/`UMLS`/`ICD-11`/12 种常用肠癌细胞系锚点，对接 `CancerHSP v1.3`、`TCMIO`、`ITCM`、`HERB 2.0`、`SymMap 2.0` 与 `GMrepo v3` |
+## 一、已物化 L0 数据表与机器契约总表（16 份数据字典 / 15 张 SQLite 实表）
 
-## 5 行 Python 快速加载示例
+| 字典 ID (`dictionary_id`) | 磁盘文件 (`file_path`) | SQLite 表名 | 记录数 | 字段数 | JSON Schema 契约 | 许可证 |
+| :--- | :--- | :--- | ---: | ---: | :--- | :--- |
+| `ctcae_v5_oncology` | `db/ontology/ctcae_v5_oncology.tsv` | `ctcae_grades` | **24** | 8 | *(字典列契约)* | `Public Domain (US NCI)` |
+| `symptom_mapping_gbt` | `db/ontology/symptom_mapping_gbt.tsv` | `symptom_mappings` | **68** | 2 | *(字典列契约)* | `CC BY 4.0` |
+| `syndrome_vocab_148` | `db/ontology/syndrome_vocab_148.txt` | *(词表文件)* | **148** | 1 | *(字典列契约)* | `CC BY-NC-SA 4.0` |
+| `syndromes_1027` | `db/ontology/syndromes_1027.jsonl` | `syndromes` | **1027** | 5 | *(字典列契约)* | `CC BY-NC-SA 4.0` |
+| `tcm_oncology_endpoints_22` | `db/ontology/tcm_oncology_endpoints_22.json` | `tcm_oncology_endpoints` | **22** | 2 | *(字典列契约)* | `CC BY 4.0` |
+| `crc_classics_rag` | `db/packs/crc-tcm/classics_rag/crc_classics_rag.jsonl` | `crc_classics_rag` | **41** | 19 | `schemas/classical_passage.schema.json` | `Apache-2.0 (Classical Text Public Domain)` |
+| `crc_master_cases` | `db/packs/crc-tcm/clinical_cases/crc_master_cases.jsonl` | `crc_master_cases` | **5** | 24 | `schemas/clinical_case.schema.json` | `Academic-Open (TCM-Symptom-NER)` |
+| `tcm_sd_crc_292` | `db/packs/crc-tcm/clinical_cases/tcm_sd_crc_292.jsonl` | `crc_clinical_cases` | **292** | 9 | *(字典列契约)* | `CC BY-NC-SA 4.0` |
+| `crc_guideline_anchors` | `db/packs/crc-tcm/clinical_standards/crc_guideline_anchors.jsonl` | `crc_guideline_anchors` | **12** | 12 | `schemas/guideline_anchor.schema.json` | `CC BY 4.0 (Strictly non-copyrighted structured clinical ontology & metadata; zero guideline PDF/prose)` |
+| `crc_dialogues_sft` | `db/packs/crc-tcm/dialogues_sft/crc_dialogues_sft.jsonl` | `crc_dialogues_sft` | **345** | 17 | `schemas/sft_messages.schema.json` | `Apache-2.0` |
+| `crc_exam_bench` | `db/packs/crc-tcm/exam_bench/crc_exam_bench.jsonl` | `crc_exam_bench` | **150** | 18 | `schemas/exam_bench.schema.json` | `Mixed Open Academic/Permissive (Apache-2.0 / CC BY 4.0 / Academic-Open per source_license)` |
+| `pubmed_tcm_crc_3642` | `db/packs/crc-tcm/literature_corpus/pubmed_tcm_crc_3642.tsv` | `crc_literature` | **3642** | 11 | *(字典列契约)* | `CC BY 4.0` |
+| `tcm_crc_if10_questions_727` | `db/packs/crc-tcm/literature_corpus/tcm_crc_if10_questions_727.jsonl` | `crc_if10_questions` | **727** | 4 | *(字典列契约)* | `CC BY 4.0` |
+| `crc_microbiome_kg` | `db/packs/crc-tcm/pharmacology_links/crc_microbiome_kg.tsv` | `crc_microbiome_kg` | **114** | 11 | `schemas/kg_triple.schema.json` | `CC BY 4.0 (PMID/DOI-anchored to GMrepo v3 D015179 & gutMGene v2.0)` |
+| `crc_pharmacology_kg` | `db/packs/crc-tcm/pharmacology_links/crc_pharmacology_kg.tsv` | `crc_pharmacology_kg` | **19651** | 11 | `schemas/kg_triple.schema.json` | `Academic-Open (SymMap 2.0 / CancerHSP v1.3 / TCMIO attribution)` |
+| `crc_pharmacology_query_anchors` | `db/packs/crc-tcm/pharmacology_links/crc_pharmacology_query_anchors.json` | `crc_pharmacology_bridges` | **6** | 4 | *(字典列契约)* | `CC BY 4.0` |
+
+## 二、5 行 Python 快速加载与 SQLite 零网络查询示例
 
 ```python
-import json, pandas as pd
+import json, sqlite3
 
-# 1. 读取 292 例结直肠癌中医真实脱敏住院病案
-crc_cases = pd.read_csv("db/packs/crc-tcm/clinical_cases/tcm_sd_crc_292.tsv", sep="\t")
-print(crc_cases[["user_id", "chief_complaint", "norm_syndrome"]].head(3))
-
-# 2. 读取 3,642 篇 PubMed 中医结直肠癌分类证据表
-lit_df = pd.read_csv("db/packs/crc-tcm/literature_corpus/pubmed_tcm_crc_3642.tsv", sep="\t")
-print(lit_df["question"].value_counts().head(5))
+conn = sqlite3.connect('db/tcm_ai_hub.sqlite')
+print(conn.execute('SELECT norm_syndrome, COUNT(*) FROM crc_clinical_cases GROUP BY 1 ORDER BY 2 DESC LIMIT 5').fetchall())
+print(conn.execute('SELECT head, relation, tail FROM crc_pharmacology_kg LIMIT 5').fetchall())
 ```
 
-## 完整性校验
+## 三、确定性完整性与字段契约校验
 
-在仓库根目录运行以下命令即可校验全部文件 SHA-256 与记录完整性：
-
-```bash
-python3 interfaces/cli.py verify
-```
-
-许可证与上游引用要求请务必查阅同目录下的 [`LICENSE_DATA.md`](LICENSE_DATA.md)。
+在仓库根目录运行 `bash scripts/verify.sh`（或 `python3 interfaces/cli.py verify`）即可一键验证 SHA-256、逐行字段一致性、JSON Schema 与 SQLite 列对齐。上游引用与许可证隔离条款详见同目录 [`LICENSE_DATA.md`](LICENSE_DATA.md)。

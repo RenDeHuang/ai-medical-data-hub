@@ -107,5 +107,18 @@
     "is_human_clinical": "False",
     "title": "Chemoprevention of colonic aberrant crypt foci by an inducible nitric oxide synthase-selective inhibitor.",
     "mesh": "D000818:Animals|D016588:Anticarcinogenic Agents|D001397:Azoxymethane|D002273:Carcinogens|D003108:Colonic Diseases|D003110:Colonic Neoplasms|D003474:Curcumin|D051546:Cyclooxygenase 2|D004791:Enzyme Inhibitors|D007413:Intestinal Mucosa|D007527:Isoenzymes|D008297:Male|D019001:Nitric Oxide Synthase|D052247:Nitric Oxide Synthase Type II|D011230:Precancerous Conditions|D011451:Prostaglandin-Endoperoxide Synthases|D011453:Prostaglandins|D051381:Rats|D011916:Rats, Inbred F344|D013890:Thiourea"
-  }
+  },
+  "schema_ref": null,
+  "sqlite_columns": [
+    "pmid",
+    "doi",
+    "year",
+    "journal",
+    "study_type",
+    "modalities",
+    "question",
+    "is_human_clinical",
+    "title",
+    "mesh"
+  ]
 }

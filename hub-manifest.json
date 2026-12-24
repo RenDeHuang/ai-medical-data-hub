@@ -2,7 +2,7 @@
   "schema_version": "tcm-crc-hub.manifest.v3",
   "id": "ai-medical-data-hub",
   "display_name": "TCM-CRC AI Data Hub (中医结直肠癌专属 AI 数据库)",
-  "version": "3.2.1",
+  "version": "3.2.2",
   "license_code": "MIT",
   "license_data_policy": "contracts/storage_compliance_policy.json",
   "primary_language": "zh-CN",
@@ -51,7 +51,8 @@
     "data_dictionaries_dir": "registry/data_dictionaries/",
     "known_traps": "registry/known_traps.json",
     "ontology_dir": "db/ontology/",
-    "core_pack_dir": "db/packs/crc-tcm/"
+    "core_pack_dir": "db/packs/crc-tcm/",
+    "schemas_dir": "schemas/"
   },
   "compiled_outputs": {
     "sqlite_db": "db/tcm_ai_hub.sqlite",
