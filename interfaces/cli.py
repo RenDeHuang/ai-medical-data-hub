@@ -444,8 +444,8 @@ def cmd_pull_cloud(args: argparse.Namespace) -> None:
     conn = get_conn()
     manifest = json.loads((ROOT / "hub-manifest.json").read_text(encoding="utf-8"))
 
-    if args.target in ("open-crc-tcm", "RenDeHuang/Open-CRC-TCM"):
-        repo_id = "RenDeHuang/Open-CRC-TCM"
+    if args.target in ("open-crc-tcm", "huangrende/Open-CRC-TCM"):
+        repo_id = "huangrende/Open-CRC-TCM"
         license_str = "Layered Open Academic (see LICENSE_DATA.md)"
     else:
         row = conn.execute("SELECT contract_json FROM catalog WHERE id = ?", (args.target,)).fetchone()

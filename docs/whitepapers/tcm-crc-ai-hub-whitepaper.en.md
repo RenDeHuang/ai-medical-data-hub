@@ -2,7 +2,7 @@
 
 - **Repository Version**: `v3.2.0`
 - **Primary Hub**: `https://github.com/RenDeHuang/ai-medical-data-hub`
-- **Cloud Extended Parquet Dataset**: `https://huggingface.co/datasets/RenDeHuang/Open-CRC-TCM` (Mainland China Mirror: `https://hf-mirror.com/datasets/RenDeHuang/Open-CRC-TCM`)
+- **Cloud Extended Parquet Dataset**: `https://huggingface.co/datasets/huangrende/Open-CRC-TCM` (Mainland China Mirror: `https://hf-mirror.com/datasets/huangrende/Open-CRC-TCM`)
 - **Live Inventory Command**: `python3 interfaces/cli.py stats --json` (see also [`docs/generated/CATALOG_SUMMARY.md`](../generated/CATALOG_SUMMARY.md))
 
 ## Abstract

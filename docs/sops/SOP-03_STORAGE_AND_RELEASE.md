@@ -10,7 +10,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **Node 1** | 本地工作站 / 实验室集群（`.gitignore`） | 10–100 GB+ | 上游全量 Raw Lake（`data_lake/`）、模型权重缓存（`models/`）、受 IRB/DUA 约束的院内私有队列 | 永不提交至 Git；仓内代码禁止硬编码个人绝对路径 |
 | **Node 2** | GitHub 本仓库 | `< 35 MB`（`db/` 总计） | `contracts/`、`registry/`、`docs/`、`etl/`、`interfaces/`、`skills/`、`scripts/`、编译版 `tcm_ai_hub.sqlite` 与轻量化 L0 肠癌核心包 | 每次发版前必须通过 `bash scripts/verify.sh` 全量校验 |
-| **Node 3** | HuggingFace Datasets（如 `RenDeHuang/Open-CRC-TCM`） | 300 GB+ 免费不限流 | 扩展版全模态肠癌 Parquet（舌象图像、转录组/菌群矩阵、大体积 SFT 肠癌子集） | 注册表 `acquisition.mirror_url` 必须同时给出 `hf-mirror.com` 国内镜像命令 |
+| **Node 3** | HuggingFace Datasets（如 `huangrende/Open-CRC-TCM`） | 300 GB+ 免费不限流 | 扩展版全模态肠癌 Parquet（舌象图像、转录组/菌群矩阵、大体积 SFT 肠癌子集） | 注册表 `acquisition.mirror_url` 必须同时给出 `hf-mirror.com` 国内镜像命令 |
 | **Node 4** | ScienceDB + Zenodo | 单版本 ≤ 50 GB 免费 | 冻结发布包（`.tar.zst`/`.zip`），用于期刊同行评审（*Scientific Data*）与课题结题验收 | 自动获取永久 **DOI** 与 **CSTR**，回填至 `hub-manifest.json` 与 `CITATION.cff` |
 
 ## 2. 标准发版流程（SemVer）

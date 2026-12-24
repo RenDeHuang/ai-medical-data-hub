@@ -17,7 +17,7 @@
     },
     {
       "tier": "Node-3-HuggingFace-Large-Datasets",
-      "location": "https://huggingface.co/datasets/RenDeHuang/Open-CRC-TCM (CN mirror: hf-mirror.com)",
+      "location": "https://huggingface.co/datasets/huangrende/Open-CRC-TCM (CN mirror: hf-mirror.com)",
       "size_budget": "Up to 300 GB+ free",
       "contents": "GB-scale Parquet subsets, multimodal tongue/herb image packs, pharmacotranscriptomic matrices, and derived CRC corpora.",
       "rule": "CLI download plans must provide both global HF and CN hf-mirror.com endpoints."
