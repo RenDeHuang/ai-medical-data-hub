@@ -1,0 +1,51 @@
+# TCM-CRC AI Data Hub & Open-CRC-TCM: An AI-First Single-Source-of-Truth Infrastructure and Multimodal Benchmark for Traditional Chinese Medicine in Colorectal Cancer (v2.0)
+
+- **Repository Version**: `v3.2.0`
+- **Primary Hub**: `https://github.com/RenDeHuang/ai-medical-data-hub`
+- **Cloud Extended Parquet Dataset**: `https://huggingface.co/datasets/RenDeHuang/Open-CRC-TCM` (Mainland China Mirror: `https://hf-mirror.com/datasets/RenDeHuang/Open-CRC-TCM`)
+- **Live Inventory Command**: `python3 interfaces/cli.py stats --json` (see also [`docs/generated/CATALOG_SUMMARY.md`](../generated/CATALOG_SUMMARY.md))
+
+## Abstract
+
+Integrative Traditional Chinese Medicine (TCM) plays an extensive clinical role across the colorectal cancer (CRC) care continuum, spanning postoperative gastrointestinal recovery, mitigation of oxaliplatin-induced peripheral neuropathy (OIPN) and irinotecan-induced delayed diarrhea (CID), gut microbiome-mediated immunotherapy sensitization, and survival support in metastatic disease. However, computational research and medical AI agent development in TCM oncology suffer from severe resource fragmentation, unverified "demo-only" repositories, corrupted upstream schemas, patient-level data leakage, and the absence of cross-modal ontological anchors connecting classical TCM syndromes to modern oncology standards. Here we present **TCM-CRC AI Data Hub (`v3.2.0`)** and its materialized core dataset **`Open-CRC-TCM`**, an AI-first Single-Source-of-Truth (SSOT) database governed by machine-readable four-part contracts, deterministic zero-token CI auditing, and a four-tier free storage architecture. The hub indexes 191 verified resources across three concentric specificity rings (`L0-CRC-Core`, `L1-CRC-Adjacent`, `L2-TCM-Foundation`) and six resource pillars, while materializing **15 turnkey SQLite/FTS5 relational tables** (bound to 16 SHA-256 data dictionaries within a compact sub-35 MB core footprint) and a **14-configuration, 94,697-row HuggingFace Parquet cloud bundle**.
+
+## 1. Background & Summary
+
+Colorectal neoplasms (`ICD-10 C18–C20`, `ICD-11 2B90–2B92`, `MeSH D015179`, `UMLS C0009402`) represent one of the leading causes of global cancer morbidity and mortality. Despite rapid progress in large language models (LLMs), retrieval-augmented generation (RAG), and multi-agent clinical decision support, existing open TCM data collections exhibit four systemic bottlenecks:
+
+1. **Fragmented Multi-Modal Silos**: Clinical EHR records, multi-turn physician-patient consultations, classical TCM canons (*Changxun*, *Suogangzhi*, *Zangdu*), authoritative clinical guidelines, national licensing examinations, herbal systems pharmacology, and gut metagenomic markers reside across incompatible portals.
+2. **Fake-Open Repositories & Silent Data Corruption**: Empirical row-level audits reveal widespread upstream defects, including benchmark repositories containing only 4 demo rows per task (`TRAP-002`), CSV summaries using `#` in place of JSON commas alongside inverted tongue/pulse fields (`TRAP-003`), dead legacy servers (`TRAP-007`, `TRAP-011`, `TRAP-012`), and repeat hospitalizations across identical patients (`292` admissions across `290` unique `user_id`s in `TCM-SD`, `TRAP-001`).
+3. **Lack of Disease-Specific Cross-System Join Keys**: Generic TCM lists lack deterministic join bridges linking colloquial patient complaints to `GB/T 16751` four-diagnostic terms, `NCI CTCAE v5.0` toxicity grades, `12` standard CRC cell lines, and `12` core CRC driver/immuno-oncology targets (`PDCD1`, `CD274`, `CTLA4`, `VEGFA`, `EGFR`, `KRAS`, `BRAF`, `STAT3`, `TP53`, `APC`, `CTNNB1`, `PTGS2`).
+4. **Prose-Centric Documentation Unusable by Autonomous Agents**: Narrative Markdown lists cannot deterministically answer the four operational questions required by AI research agents: *Where to download? What data exists? What is it useful or unsuitable for? What is its exact schema?*
+
+**TCM-CRC AI Data Hub** resolves these bottlenecks by enforcing an authoritative machine-readable SSOT (`hub-manifest.json`, `contracts/*.json`, `registry/*.jsonl`) that compiles unidirectionally into a single-file `SQLite + FTS5` engine (`db/tcm_ai_hub.sqlite`), a deterministic JSON CLI (`interfaces/cli.py`), an 11-tool zero-dependency stdio Model Context Protocol server (`interfaces/mcp_server.py`), and generated human views.
+
+## 2. Methods
+
+### 2.1 Authority Hierarchy & Four-Part Dataset Contract
+Every registered asset in `registry/catalog_tcm_crc.jsonl` is validated against `contracts/dataset_contract.schema.json`, requiring structured fields across four sections: (1) `acquisition` (method, URLs, domestic `hf-mirror.com` mirror command, authentication, SPDX/academic license, and CRC extraction rule); (2) `inventory` (scale, modality, in-repo materialization flag, and explicit `limitations`); (3) `research_utility` (AI task tags, CRC research tracks, recommended and unsuitable use cases); and (4) `structure` (format, JSON Schema reference, L0 `dictionary_ref`, primary/join keys, and `known_trap_ids`).
+
+### 2.2 Three-Layer CRC Semantic Funnel & Heterogeneous Schema Repair
+To materialize clean L0 CRC tables from multi-gigabyte raw lakes without committing raw upstream dumps to Git, we implemented `etl/crc_funnel.py` and `etl/parsers/`:
+- **Layer 1 (`L1-Direct-CRC`)**: Matches Simplified and Traditional Chinese CRC diagnoses (with negative lookbehind guards excluding small-intestine/duodenal malignancies such as `十二指肠癌`/`回肠癌`), `ICD-10 C18–C20`, `MeSH D015179`, `UMLS C0009402`, 12 CRC cell lines, and classical TCM equivalents (`锁肛痔`, `盘肛痈`, `肛门岩`, `肠蕈`, `肠覃`, `脏毒`) protected by lexical boundary guards (preventing `脾脏毒热` eye-ulcer collisions) and benign anorectal/dysentery exclusions.
+- **Layer 2 (`L2-Peri-Treatment-CRC`)**: Captures standard CRC regimens (`FOLFOX`, `FOLFIRI`, `CAPEOX`, `XELOX`, oxaliplatin, irinotecan, capecitabine, regorafenib, fruquintinib, cetuximab, and post-LAR syndrome `LARS`) co-occurring with intestinal oncology context or core `CTCAE v5.0` toxicities while excluding other primary tumors.
+- **Layer 3 (`L3-Normalization & Provenance`)**: Aligns syndromes to the 148/1,027 standard syndrome ontology, maps colloquial symptoms to `GB/T 16751`, tags `CTCAE` keys (`oipn`, `cid`, `hfs`, `wbc`, `plt`, `alt`), and injects mandatory provenance (`source_dataset`, `source_id`, `source_license`, `funnel_tier`, `matched_anchors`, `record_sha256`).
+
+### 2.3 Physical Train–Evaluation Isolation & Orphan-Node Graph Pruning
+All evaluation items in `crc_exam_bench.jsonl` are tagged `split: "eval_only"` and normalized into 240-character alphanumeric/CJK stems; any SFT consultation turn matching an evaluation stem is excluded (`train_eval_overlap = 0`). In `crc_pharmacology_kg.tsv`, predicted molecule-target edges from `TCMIO` are retained strictly when the parent compound is grounded in a CRC-associated herb or cross-verified via IUPAC `InChIKey` against experimental CRC cell-line `IC50` records in `CancerHSP v1.3`, ensuring unbroken `Formula -> Herb -> Compound -> Target / CellLine -> CRC` therapeutic paths.
+
+## 3. Data Records (15 Materialized L0 Tables & 14-Config Cloud Bundle)
+
+1. **Clinical Cases & Consultations**: `crc_clinical_cases` (`292` de-identified CRC inpatient admissions across `290` unique `user_id`s, `CC BY-NC-SA 4.0`), `crc_master_cases` (`5` repaired structured physician cases), and `crc_dialogues_sft` (`345` multi-turn CRC consultations, `Apache-2.0`).
+2. **Classical Canons & Isolated Exam Benchmark**: `crc_classics_rag` (`41` chapter-traced passages from 81 classical TCM canons) and `crc_exam_bench` (`150` items spanning 102-physician human baseline questions, Traditional Chinese Taiwan national licensing exam CRC items, `MTCMB`, `TCM-Ladder`, and `TCMEval-PA` oncology prescription safety audits).
+3. **Pharmacology & Gut Microbiome Knowledge Graphs**: `crc_pharmacology_kg` (`19,651` deduplicated triples integrating `SymMap 2.0`, `CancerHSP v1.3` experimental CRC cell-line `IC50`s, and `TCMIO` 12 core immuno-oncology targets & Pharmacopoeia formulas) and `crc_microbiome_kg` (`114` multi-PMID aggregated triples linking TCM formulas/compounds, gut taxa such as *Fusobacterium nucleatum* and *Akkermansia muciniphila*, SCFAs/butyrate/bile acids, and host CRC pathways).
+4. **Literature, Non-Copyrighted Guideline Anchors & Ontologies**: `crc_literature` (`3,642` classified PubMed studies), `crc_if10_questions` (`727` high-impact mechanistic/clinical questions), `crc_guideline_anchors` (`12` non-copyrighted stage/syndrome/formula/biomarker anchors covering `dMMR/MSI-H`, `pMMR/MSS`, `KRAS/NRAS`, `BRAF V600E`, `HER2`, `NTRK`, `POLE/POLD1`, and primary sidedness), `syndromes` (`1,027`), `symptom_mappings` (`68`), `ctcae_grades` (`24`), `tcm_oncology_endpoints` (`22`), and `crc_pharmacology_bridges` (`6`).
+5. **Cloud Extended Parquet Bundle (`Open-CRC-TCM`)**: `etl/export_hf_dataset.py` exports 14 zstd-compressed Parquet configurations (`94,697` rows total, adding the `68,599`-edge `extended_omics_network` cloud slice) for HuggingFace Datasets and `hf-mirror.com`.
+
+## 4. Technical Validation
+
+Every pull request must pass the 7-stage zero-LLM-token deterministic audit gate (`bash scripts/verify.sh`) in local pre-commit and GitHub Actions CI (`deterministic-audit`): (1) unidirectional SSOT compilation into SQLite/FTS5 and Markdown views; (2) `MANIFEST.sha256` verification across all `19/19` pack files; (3) exact row-count and SHA-256 verification across all `16/16` L0 data dictionaries; (4) presence check across 25 mandatory governance, contract, SOP, Skill, and whitepaper files; (5) privacy, personal workstation path, and copyrighted-PDF leak scanning; (6) automated unit testing of the 3-layer CRC funnel, dirty-schema parsers, and cloud mirror routing; and (7) CLI and 11-tool MCP JSON-RPC 2.0 end-to-end smoke tests.
+
+## 5. Usage Notes, Four-Node Storage & Archival Citation
+
+Code and schemas are licensed under `MIT`; materialized data subsets strictly preserve their upstream licenses as documented in `db/packs/crc-tcm/LICENSE_DATA.md`. Frozen milestone releases (`v3.2.0`) are packaged via `scripts/build_whitepaper_and_release.py` with compliant `.zenodo.json` and `sciencedb_metadata.json` descriptors for permanent **DOI** (Zenodo) and **CSTR** (CAS ScienceDB) archival.

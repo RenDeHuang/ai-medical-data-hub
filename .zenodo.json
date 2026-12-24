@@ -1,0 +1,25 @@
+{
+  "title": "TCM-CRC AI Data Hub & Open-CRC-TCM: An AI-First Single-Source-of-Truth Database and Multimodal Benchmark for Traditional Chinese Medicine in Colorectal Cancer",
+  "version": "3.2.0",
+  "upload_type": "dataset",
+  "publication_date": "2026-12-23",
+  "description": "AI-First Single-Source-of-Truth (SSOT) infrastructure and turnkey multimodal Colorectal Cancer (CRC) x Traditional Chinese Medicine (TCM) dataset (191 verified resources, 16 SHA-256 data dictionaries, 15 SQLite/FTS5 L0 tables covering EHR, multi-turn dialogues, classical canons, licensing exams, herbal pharmacology IC50/immuno-oncology KGs, gut microbiome KGs, and non-copyrighted guideline anchors).",
+  "creators": [
+    {
+      "name": "Huang, Rende",
+      "affiliation": "Nanjing University of Chinese Medicine / One Person Lab"
+    }
+  ],
+  "access_right": "open",
+  "license": "other-open",
+  "keywords": [
+    "Traditional Chinese Medicine",
+    "Colorectal Cancer",
+    "Medical Large Language Models",
+    "Clinical Electronic Health Records",
+    "Systems Pharmacology",
+    "Gut Microbiome",
+    "Model Context Protocol"
+  ],
+  "notes": "Repository code & contracts: MIT License. Materialized data subsets preserve upstream open academic licenses (CC BY-NC-SA 4.0, Apache-2.0, CC BY 4.0, U.S. NCI Public Domain) as detailed in db/packs/crc-tcm/LICENSE_DATA.md."
+}

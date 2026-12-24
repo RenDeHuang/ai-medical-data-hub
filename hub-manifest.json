@@ -2,7 +2,7 @@
   "schema_version": "tcm-crc-hub.manifest.v3",
   "id": "ai-medical-data-hub",
   "display_name": "TCM-CRC AI Data Hub (中医结直肠癌专属 AI 数据库)",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "license_code": "MIT",
   "license_data_policy": "contracts/storage_compliance_policy.json",
   "primary_language": "zh-CN",
@@ -65,7 +65,11 @@
     "compiler": "etl/compile_db.py",
     "research_skill": "skills/tcm-crc-research/SKILL.md",
     "verification_gate": "scripts/verify.sh",
-    "whitepaper": "docs/whitepapers/tcm-crc-ai-hub-whitepaper.md"
+    "whitepaper": "docs/whitepapers/tcm-crc-ai-hub-whitepaper.md",
+    "whitepaper_en": "docs/whitepapers/tcm-crc-ai-hub-whitepaper.en.md",
+    "whitepaper_html": "docs/whitepapers/build/index.html",
+    "whitepaper_pdf": "docs/whitepapers/build/tcm-crc-ai-hub-whitepaper-v3.2.0.pdf",
+    "archival_builder": "scripts/build_whitepaper_and_release.py"
   },
   "storage_endpoints": {
     "tier_a_github_repo": "https://github.com/RenDeHuang/ai-medical-data-hub",
@@ -75,5 +79,12 @@
       "Zenodo",
       "ScienceDB"
     ]
+  },
+  "archival_identifiers": {
+    "release_version": "3.2.0",
+    "github_release_tag": "v3.2.0",
+    "zenodo_metadata_file": ".zenodo.json",
+    "zenodo_doi": "pending-zenodo-webhook-mint-on-v3.2.0",
+    "sciencedb_cstr": "pending-sciencedb-deposit-on-v3.2.0"
   }
 }

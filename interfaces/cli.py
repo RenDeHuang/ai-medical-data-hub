@@ -39,7 +39,7 @@ def _print_json(obj: object) -> None:
 def cmd_stats(args: argparse.Namespace) -> None:
     conn = get_conn()
     summary = {
-        "hub_version": "3.1.0",
+        "hub_version": "3.2.0",
         "total_verified_resources": conn.execute("SELECT COUNT(*) FROM catalog").fetchone()[0],
         "by_crc_tier": dict(conn.execute("SELECT crc_tier, COUNT(*) FROM catalog GROUP BY crc_tier ORDER BY crc_tier").fetchall()),
         "by_resource_pillar": dict(conn.execute("SELECT resource_pillar, COUNT(*) FROM catalog GROUP BY resource_pillar ORDER BY COUNT(*) DESC").fetchall()),
@@ -71,7 +71,7 @@ def cmd_stats(args: argparse.Namespace) -> None:
     if args.json:
         _print_json(summary)
         return
-    print("=== TCM-CRC AI Data Hub (v3.1.0) — Live Database Stats ===")
+    print("=== TCM-CRC AI Data Hub (v3.2.0) — Live Database Stats ===")
     print(f"Total Verified Resources : {summary['total_verified_resources']}")
     print("CRC Tiers                :", json.dumps(summary["by_crc_tier"], ensure_ascii=False))
     print("Resource Pillars         :", json.dumps(summary["by_resource_pillar"], ensure_ascii=False))
