@@ -39,7 +39,7 @@ def _print_json(obj: object) -> None:
 def cmd_stats(args: argparse.Namespace) -> None:
     conn = get_conn()
     summary = {
-        "hub_version": "3.2.0",
+        "hub_version": "3.2.1",
         "total_verified_resources": conn.execute("SELECT COUNT(*) FROM catalog").fetchone()[0],
         "by_crc_tier": dict(conn.execute("SELECT crc_tier, COUNT(*) FROM catalog GROUP BY crc_tier ORDER BY crc_tier").fetchall()),
         "by_resource_pillar": dict(conn.execute("SELECT resource_pillar, COUNT(*) FROM catalog GROUP BY resource_pillar ORDER BY COUNT(*) DESC").fetchall()),
@@ -71,7 +71,7 @@ def cmd_stats(args: argparse.Namespace) -> None:
     if args.json:
         _print_json(summary)
         return
-    print("=== TCM-CRC AI Data Hub (v3.2.0) — Live Database Stats ===")
+    print("=== TCM-CRC AI Data Hub (v3.2.1) — Live Database Stats ===")
     print(f"Total Verified Resources : {summary['total_verified_resources']}")
     print("CRC Tiers                :", json.dumps(summary["by_crc_tier"], ensure_ascii=False))
     print("Resource Pillars         :", json.dumps(summary["by_resource_pillar"], ensure_ascii=False))
@@ -266,7 +266,9 @@ def cmd_download_plan(args: argparse.Namespace) -> None:
         for did in seen:
             r = conn.execute("SELECT contract_json FROM catalog WHERE id = ?", (did,)).fetchone()
             if r:
-                items.append(_build_download_item(json.loads(r["contract_json"]), args.mirror))
+                ct_obj = json.loads(r["contract_json"])
+                if ct_obj["hosting_tier"] != "Tier-D-BrokenOrDemo":
+                    items.append(_build_download_item(ct_obj, args.mirror))
         out = {"playbook_id": pb["id"], "title": pb["title_zh"], "mirror": args.mirror, "resources": items}
         _print_json(out) if args.json else print(json.dumps(out, ensure_ascii=False, indent=2))
         return
@@ -300,6 +302,19 @@ def cmd_traps(args: argparse.Namespace) -> None:
     for t in rows:
         print(f"- [{t['severity'].upper()}] {t['trap_id']} ({', '.join(t['dataset_ids'])}): {t['title']}")
         print(f"    Mitigation: {t['mitigation']}")
+
+
+
+def _collect_live_l0_evidence(conn: sqlite3.Connection) -> dict[str, int]:
+    """Returns live materialized row counts across all 15 built-in L0 tables for zero-hallucination topic grounding."""
+    tables = [
+        "crc_clinical_cases", "crc_master_cases", "crc_dialogues_sft",
+        "crc_classics_rag", "crc_exam_bench", "crc_pharmacology_kg",
+        "crc_microbiome_kg", "crc_guideline_anchors", "crc_literature",
+        "crc_if10_questions", "syndromes", "symptom_mappings",
+        "ctcae_grades", "tcm_oncology_endpoints",
+    ]
+    return {t: conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in tables}
 
 
 def cmd_match_topic(args: argparse.Namespace) -> None:
@@ -338,12 +353,16 @@ def cmd_match_topic(args: argparse.Namespace) -> None:
                     rec_ids.append(did)
 
     resources = []
+    skipped_tier_d = []
     for did in rec_ids:
         r = conn.execute("SELECT contract_json FROM catalog WHERE id = ?", (did,)).fetchone()
         if r:
             c = json.loads(r["contract_json"])
             for tid in c["structure"].get("known_trap_ids", []):
                 trap_ids.add(tid)
+            if c["hosting_tier"] == "Tier-D-BrokenOrDemo":
+                skipped_tier_d.append(c["id"])
+                continue
             resources.append({
                 "id": c["id"],
                 "name": c["name"],
@@ -379,7 +398,9 @@ def cmd_match_topic(args: argparse.Namespace) -> None:
             }
             for sc, kws, pb in top_pbs
         ],
+        "live_l0_materialized_inventory": _collect_live_l0_evidence(conn),
         "recommended_resources": resources,
+        "quarantined_tier_d_excluded": skipped_tier_d,
         "applicable_traps": traps,
         "next_commands": [
             f"python3 interfaces/cli.py download-plan {top_pbs[0][2]['id']} --mirror cn --json",

@@ -279,7 +279,7 @@ def call_tool(name: str, args: dict) -> object:
                         rec_ids.append(did)
         res = []
         for did in rec_ids:
-            r = c.execute("SELECT id, name, crc_tier, resource_pillar, hosting_tier, primary_url, download_cmd FROM catalog WHERE id = ?", (did,)).fetchone()
+            r = c.execute("SELECT id, name, crc_tier, resource_pillar, hosting_tier, primary_url, download_cmd FROM catalog WHERE id = ? AND hosting_tier != 'Tier-D-BrokenOrDemo'", (did,)).fetchone()
             if r:
                 res.append(dict(r))
         return {"query": args["query"], "matched_playbooks": chosen, "recommended_resources": res}
@@ -367,7 +367,7 @@ def main() -> None:
                 "result": {
                     "protocolVersion": "2024-11-05",
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "tcm-crc-ai-data-hub", "version": "3.2.0"},
+                    "serverInfo": {"name": "tcm-crc-ai-data-hub", "version": "3.2.1"},
                 },
             }
         elif method == "notifications/initialized":
