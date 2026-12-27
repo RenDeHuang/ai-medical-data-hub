@@ -1,13 +1,15 @@
-# L0 结直肠癌专病核心资产全表（共 26 项）
+# L0 结直肠癌专病核心资产全表（共 28 项）
 
 > AUTO-GENERATED VIEW — DO NOT EDIT MANUALLY. Compiled deterministically by `python3 etl/compile_db.py` from SSOT (`contracts/` + `registry/`).
 
 | 质检 | ID | 名称 | 支柱 | 获取方式 | 规模与内容 | 协议 | 入口 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 🟢 AI-Ready | `tcm-crc-ai` | **TCM-CRC 结直肠癌中西医结合开源 AI 数据包** | `clinical-datasets` | `in_repo` | 292 例肠癌住院病案 + 5 例名家肠癌医案 + 345 条肠癌多轮问诊 + 41 条古籍病证条文 + 150 题肠癌医考与处方安全评测集 + 19,651 条抗肠癌药理三元组 + 114 条肠道菌群互作三元组 + 12 项指南分期/分子标志物锚点 + 3,642 篇 PubMed 分类题录 + 727 条 IF>=10 问题 + CTCAE/证候/口语本体 | 分层：CC BY-NC-SA 4.0 / Public Domain / CC BY 4.0 | [仓内直达](../../db/packs/crc-tcm/) |
-| 🟢 AI-Ready | `guide-gbt-16751` | **GB/T 16751 中医临床诊疗术语国家标准（病/证/治法 + 仓内肠癌口语映射）** | `guidelines-and-standards` | `in_repo` | GB/T 16751.1/2/3 国家标准官方入口 + 仓内 68 条肠癌口语四诊标准映射表 | CC BY 4.0（仓内映射表）；国标原文见国家标准全文公开系统 | [仓内直达](../../db/ontology/symptom_mapping_gbt.tsv) |
+| ✅ 仓内已物化公开文献种子规则卡（review_status=pending_clinician） | `crc-master-rule-cards-v1` | **结直肠癌名老中医辨证与随证加减 IF-THEN 规则卡种子库（待临床专家勾选审定）** | `clinical-datasets` | `in_repo` | 28 条结构化结直肠癌 IF-THEN 随证加减规则卡（全部标注 pending_clinician 待名医勾选审定） | CC BY 4.0 | [仓内直达](../../db/packs/crc-tcm/clinical_standards/crc_master_rule_cards.jsonl) |
+| 🟢 AI-Ready | `guide-gbt-16751` | **GB/T 16751 中医临床诊疗术语国家标准（病/证/治法 + 仓内肠癌口语映射）** | `guidelines-and-standards` | `in_repo` | GB/T 16751.1/2/3 国家标准官方入口 + 仓内 198 条肠癌口语四诊标准映射表 | CC BY 4.0（仓内映射表）；国标原文见国家标准全文公开系统 | [仓内直达](../../db/ontology/symptom_mapping_gbt.tsv) |
 | 🟢 AI-Ready | `guide-ctcae-v5-crc` | **NCI CTCAE v5.0 结直肠癌核心化疗毒副反应分级标准（仓内已物化）** | `guidelines-and-standards` | `in_repo` | 6 类肠癌核心化疗毒副反应 × 24 条官方 CTCAE v5.0 分级判定标准 + NCIt/MedDRA 编码 | Public Domain (US NCI) | [仓内直达](../../db/ontology/ctcae_v5_oncology.tsv) |
 | ✅ 仓内已物化非版权结构化指南锚点 | `guide-cacm-crc-tcm` | **中华中医药学会 / 中国中西医结合学会 结直肠癌诊疗指南与专家共识（官方元数据索引）** | `guidelines-and-standards` | `in_repo` | 12 项非版权结直肠癌分期/围治疗期–标准证型–经方/中成药–分子标志物结构化锚点（严守零版权 PDF 红线） | Copyrighted — Metadata & Official Index Only | [官方入口](https://www.cacm.org.cn/) |
+| ✅ 仓内已物化双向安全与协同知识表（含炮制与途径解耦） | `tcm-safety-interactions-v1` | **泛中医与结直肠癌双向用药安全及协同交互知识库（十八反十九畏/极量/途径解耦/中西药交互）** | `guidelines-and-standards` | `in_repo` | 65 条结构化中药配伍/极量/检验红线与中西药双向交互（附 WHO ATC / UniProt / CTCAE NCIt 分子锚点） | CC BY 4.0 | [仓内直达](../../db/packs/crc-tcm/clinical_standards/tcm_safety_interactions.jsonl) |
 | 🟢 AI-Ready | `dongyuan` | **DongYuan 东垣中西医结合脾胃病诊疗框架** | `clinical-datasets` | `git_clone` | 面向脾胃/消化系统疾病的中西医双模型知识推理数据与代码 | 未标注 | [官方入口](https://github.com/DYJG-research/DongYuan) |
 | 🟢 AI-Ready | `sciencedb` | **ScienceDB 中西医结合结直肠癌预后因果分析代码集** | `clinical-datasets` | `sciencedb_cstr` | 吉林省中西医结合医院肛肠/肿瘤团队 COADREAD 遗传因果与预后分析配套数据代码 | 见 ScienceDB | [官方入口](https://doi.org/10.57760/sciencedb.0140t) |
 | 🟢 AI-Ready | `symmap-2-0-umls` | **SymMap 2.0（症状–UMLS 肠癌映射）** | `clinical-datasets` | `web_portal_manual` | SymMap v2.0 官方开放表与结直肠癌网络（SMDE07348 D015179 / SMDE07339 D003110：257 味中药、719 靶基因、2,108 分子；核心链路已物化入 crc_pharmacology_kg.tsv） | 学术使用 | [官方入口](http://www.symmap.org/download/) |

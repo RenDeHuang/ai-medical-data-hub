@@ -1,0 +1,220 @@
+{
+  "dictionary_id": "crc_master_rule_cards",
+  "dataset_id": "crc-master-rule-cards-v1",
+  "title": "结直肠癌名老中医辨证与随证加减 IF-THEN 规则卡种子字典",
+  "file_path": "db/packs/crc-tcm/clinical_standards/crc_master_rule_cards.jsonl",
+  "sqlite_table": "crc_master_rule_cards",
+  "format": "jsonl",
+  "encoding": "utf-8",
+  "license": "CC BY 4.0",
+  "primary_key": "rule_id",
+  "join_keys": {
+    "syndrome": "syndromes.name / crc_guideline_anchors.tcm_syndromes_csv",
+    "molecular_refs": "WHO ATC / UniProt / NCBI TaxID / NCI CTCAE v5.0 NCIt"
+  },
+  "fields": [
+    {
+      "name": "schema",
+      "type": "const(master_rule_card.v1)",
+      "nullable": false,
+      "desc": "遵循 schemas/master_rule_card.schema.json"
+    },
+    {
+      "name": "rule_id",
+      "type": "string",
+      "nullable": false,
+      "desc": "名医规则卡唯一主键"
+    },
+    {
+      "name": "physician",
+      "type": "string",
+      "nullable": false,
+      "desc": "名医/指南专家组出处"
+    },
+    {
+      "name": "source_ref",
+      "type": "string",
+      "nullable": false,
+      "desc": "公开指南或文献出处"
+    },
+    {
+      "name": "disease_stage",
+      "type": "string",
+      "nullable": false,
+      "desc": "适用肿瘤分期"
+    },
+    {
+      "name": "treatment_phase",
+      "type": "string",
+      "nullable": false,
+      "desc": "围治疗期阶段（术后/化疗/放疗/靶向/维持）"
+    },
+    {
+      "name": "syndrome",
+      "type": "string",
+      "nullable": false,
+      "desc": "目标证候或合并状态"
+    },
+    {
+      "name": "if_symptoms",
+      "type": "array<string>",
+      "nullable": false,
+      "desc": "IF 触发阳性症状条件"
+    },
+    {
+      "name": "if_tongue",
+      "type": "array<string>",
+      "nullable": false,
+      "desc": "IF 触发舌象条件"
+    },
+    {
+      "name": "if_pulse",
+      "type": "array<string>",
+      "nullable": false,
+      "desc": "IF 触发脉象条件"
+    },
+    {
+      "name": "if_labs",
+      "type": "string",
+      "nullable": false,
+      "desc": "IF 触发检验或 CTCAE 条件"
+    },
+    {
+      "name": "then_formula",
+      "type": "string",
+      "nullable": false,
+      "desc": "THEN 推荐基础方或治法方案"
+    },
+    {
+      "name": "add_herbs",
+      "type": "array<string>",
+      "nullable": false,
+      "desc": "加药及参考克重列表"
+    },
+    {
+      "name": "remove_herbs",
+      "type": "array<string>",
+      "nullable": false,
+      "desc": "减药/禁用剔除列表"
+    },
+    {
+      "name": "dose_change",
+      "type": "string",
+      "nullable": false,
+      "desc": "剂量微调与煎服要点"
+    },
+    {
+      "name": "contraindications",
+      "type": "string",
+      "nullable": false,
+      "desc": "临床禁忌与红线提示"
+    },
+    {
+      "name": "evidence_level",
+      "type": "enum(A|B|C|D)",
+      "nullable": false,
+      "desc": "证据分级"
+    },
+    {
+      "name": "review_status",
+      "type": "enum(pending_clinician|clinician_approved|clinician_revised|deprecated)",
+      "nullable": false,
+      "desc": "临床专家审定状态"
+    },
+    {
+      "name": "provenance",
+      "type": "string",
+      "nullable": false,
+      "desc": "数据来源溯源标记"
+    },
+    {
+      "name": "molecular_refs",
+      "type": "object",
+      "nullable": false,
+      "desc": "预留 NAR 六码外键对象"
+    },
+    {
+      "name": "license",
+      "type": "const(CC BY 4.0)",
+      "nullable": false,
+      "desc": "开源许可"
+    }
+  ],
+  "known_trap_ids": [
+    "TRAP-009"
+  ],
+  "schema_ref": "schemas/master_rule_card.schema.json",
+  "sqlite_columns": [
+    "rule_id",
+    "physician",
+    "source_ref",
+    "disease_stage",
+    "treatment_phase",
+    "syndrome",
+    "if_symptoms_csv",
+    "if_tongue_csv",
+    "if_pulse_csv",
+    "if_labs",
+    "then_formula",
+    "add_herbs_csv",
+    "remove_herbs_csv",
+    "dose_change",
+    "contraindications",
+    "evidence_level",
+    "review_status",
+    "provenance",
+    "molecular_refs_json"
+  ],
+  "row_count": 28,
+  "sha256": "38e5d809303a897bbe1003b4a8edaf5ac62b990895f7ee1ef0a051c4943c2934",
+  "sample_record": {
+    "schema": "master_rule_card.v1",
+    "rule_id": "MRC-CRC-001",
+    "physician": "结直肠癌指南共识组",
+    "source_ref": "《Ⅰ~Ⅲ期结直肠癌西医常规治疗后中医干预指南》(中国实验方剂学杂志 2023)",
+    "disease_stage": "Ⅰ-Ⅲ期",
+    "treatment_phase": "术后康复/辅助化疗期",
+    "syndrome": "脾虚证",
+    "if_symptoms": [
+      "神疲乏力",
+      "纳呆食少",
+      "便溏"
+    ],
+    "if_tongue": [
+      "舌淡胖",
+      "边有齿痕",
+      "苔白腻"
+    ],
+    "if_pulse": [
+      "脉濡缓",
+      "脉细弱"
+    ],
+    "if_labs": "无危急异常",
+    "then_formula": "六君安胃汤加减",
+    "add_herbs": [
+      "太子参30g",
+      "白术10g",
+      "茯苓10g",
+      "薏苡仁20g",
+      "黄芪15g",
+      "陈皮6g",
+      "姜半夏10g",
+      "炙甘草6g"
+    ],
+    "remove_herbs": [],
+    "dose_change": "脾虚明显者黄芪可加至30g",
+    "contraindications": "外感高热或实热内盛者慎用",
+    "evidence_level": "B",
+    "review_status": "pending_clinician",
+    "provenance": "published_literature_seed",
+    "molecular_refs": {
+      "chp_herb_ids": [],
+      "inchikeys": [],
+      "who_atc_codes": [],
+      "uniprot_ids": [],
+      "ncbi_taxids": [],
+      "ctcae_ncit_codes": []
+    },
+    "license": "CC BY 4.0"
+  }
+}

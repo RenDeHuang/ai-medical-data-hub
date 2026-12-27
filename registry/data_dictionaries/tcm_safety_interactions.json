@@ -1,0 +1,192 @@
+{
+  "dictionary_id": "tcm_safety_interactions",
+  "dataset_id": "tcm-safety-interactions-v1",
+  "title": "泛中医与结直肠癌双向安全及协同交互知识表（含炮制变体、给药途径与分子锚点）",
+  "file_path": "db/packs/crc-tcm/clinical_standards/tcm_safety_interactions.jsonl",
+  "sqlite_table": "tcm_safety_interactions",
+  "format": "jsonl",
+  "encoding": "utf-8",
+  "license": "CC BY 4.0",
+  "primary_key": "interaction_id",
+  "join_keys": {
+    "tcm_canonical": "crc_pharmacology_kg.head / safety_rules.json",
+    "molecular_refs": "WHO ATC / UniProt / NCBI TaxID / NCI CTCAE v5.0 NCIt"
+  },
+  "fields": [
+    {
+      "name": "schema",
+      "type": "const(safety_interaction.v1)",
+      "nullable": false,
+      "desc": "遵循 schemas/safety_interaction.schema.json"
+    },
+    {
+      "name": "interaction_id",
+      "type": "string",
+      "nullable": false,
+      "desc": "安全交互唯一主键"
+    },
+    {
+      "name": "interaction_category",
+      "type": "enum",
+      "nullable": false,
+      "desc": "交互类别（十八反/十九畏/极量/检验红线/中西药禁忌/协同减毒）"
+    },
+    {
+      "name": "tcm_entity",
+      "type": "string",
+      "nullable": false,
+      "desc": "中药或复方实体名称"
+    },
+    {
+      "name": "tcm_canonical",
+      "type": "string",
+      "nullable": false,
+      "desc": "炮制规范化母药名称"
+    },
+    {
+      "name": "tcm_processing_variants",
+      "type": "array<string>",
+      "nullable": false,
+      "desc": "覆盖的炮制品与别名列表"
+    },
+    {
+      "name": "partner_entity",
+      "type": "string",
+      "nullable": false,
+      "desc": "配伍药味、西药/化疗方案、检验阈值或极量对象"
+    },
+    {
+      "name": "partner_type",
+      "type": "enum",
+      "nullable": false,
+      "desc": "对象类别"
+    },
+    {
+      "name": "route",
+      "type": "enum(oral|external|oral_and_external|systemic)",
+      "nullable": false,
+      "desc": "适用给药途径"
+    },
+    {
+      "name": "polarity",
+      "type": "enum(contraindication|risk_caution|synergy_attenuation)",
+      "nullable": false,
+      "desc": "双向极性（禁忌/慎用/减毒增效）"
+    },
+    {
+      "name": "severity",
+      "type": "enum(CRITICAL|HIGH|MEDIUM|LOW|BENEFICIAL)",
+      "nullable": false,
+      "desc": "严重度或获益等级"
+    },
+    {
+      "name": "action",
+      "type": "enum(BLOCK|WARN|INFO|RECOMMEND_ADJUNCT)",
+      "nullable": false,
+      "desc": "智能体默认执行动作"
+    },
+    {
+      "name": "mechanism_summary",
+      "type": "string",
+      "nullable": false,
+      "desc": "药理/代谢酶(CYP/UGT/P-gp)/菌群或毒性机制说明"
+    },
+    {
+      "name": "clinical_management",
+      "type": "string",
+      "nullable": false,
+      "desc": "临床处置与替代建议"
+    },
+    {
+      "name": "evidence_level",
+      "type": "enum(A|B|C|D)",
+      "nullable": false,
+      "desc": "证据分级（A 药典/FDA/RCT，B 指南/队列，C 专家共识，D 体外预测）"
+    },
+    {
+      "name": "source_ref",
+      "type": "string",
+      "nullable": false,
+      "desc": "公开权威文献或药典出处"
+    },
+    {
+      "name": "disease_scope",
+      "type": "string",
+      "nullable": false,
+      "desc": "适用病种范围（Pan-TCM / CRC / Pan-Oncology）"
+    },
+    {
+      "name": "molecular_refs",
+      "type": "object",
+      "nullable": false,
+      "desc": "NAR 六码外键对象（chp_herb_ids/inchikeys/who_atc_codes/uniprot_ids/ncbi_taxids/ctcae_ncit_codes）"
+    },
+    {
+      "name": "license",
+      "type": "const(CC BY 4.0)",
+      "nullable": false,
+      "desc": "开源许可"
+    }
+  ],
+  "known_trap_ids": [
+    "TRAP-013"
+  ],
+  "schema_ref": "schemas/safety_interaction.schema.json",
+  "sqlite_columns": [
+    "interaction_id",
+    "interaction_category",
+    "tcm_entity",
+    "tcm_canonical",
+    "tcm_processing_variants_csv",
+    "partner_entity",
+    "partner_type",
+    "route",
+    "polarity",
+    "severity",
+    "action",
+    "mechanism_summary",
+    "clinical_management",
+    "evidence_level",
+    "source_ref",
+    "disease_scope",
+    "molecular_refs_json"
+  ],
+  "row_count": 65,
+  "sha256": "027c805321c9f6071ef5a161945ae3df204af067977015dc72ad9fdac3bca13c",
+  "sample_record": {
+    "schema": "safety_interaction.v1",
+    "interaction_id": "TSI-0001",
+    "interaction_category": "eighteen_incompatibilities",
+    "tcm_entity": "甘草",
+    "tcm_canonical": "甘草",
+    "tcm_processing_variants": [
+      "生甘草",
+      "炙甘草",
+      "粉甘草",
+      "蜜甘草"
+    ],
+    "partner_entity": "甘遂",
+    "partner_type": "tcm_herb",
+    "route": "oral",
+    "polarity": "contraindication",
+    "severity": "CRITICAL",
+    "action": "BLOCK",
+    "mechanism_summary": "甘草与甘遂配伍可致剧烈泻下与电解质/肝肾毒性叠加风险",
+    "clinical_management": "内服汤剂严禁 甘草（含各炮制品）与 甘遂 同用；审方引擎须执行炮制规范化穿透拦截。",
+    "evidence_level": "A",
+    "source_ref": "《中华人民共和国药典》（2020/2025年版一部）配伍禁忌规范（十八反/十九畏）",
+    "disease_scope": "Pan-TCM",
+    "molecular_refs": {
+      "chp_herb_ids": [
+        "CHP-GC",
+        "CHP-GS"
+      ],
+      "inchikeys": [],
+      "who_atc_codes": [],
+      "uniprot_ids": [],
+      "ncbi_taxids": [],
+      "ctcae_ncit_codes": []
+    },
+    "license": "CC BY 4.0"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "$id": "urn:ai-medical-data-hub:schema:safety-interaction:v1",
+  "title": "Pan-TCM Herb/Formula x Herb/Modern-Drug/Lab Bidirectional Safety & Synergy Record (safety_interaction.v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "interaction_id",
+    "interaction_category",
+    "tcm_entity",
+    "tcm_canonical",
+    "tcm_processing_variants",
+    "partner_entity",
+    "partner_type",
+    "route",
+    "polarity",
+    "severity",
+    "action",
+    "mechanism_summary",
+    "clinical_management",
+    "evidence_level",
+    "source_ref",
+    "disease_scope",
+    "molecular_refs",
+    "license"
+  ],
+  "properties": {
+    "schema": { "type": "string", "const": "safety_interaction.v1" },
+    "interaction_id": { "type": "string" },
+    "interaction_category": {
+      "type": "string",
+      "enum": [
+        "eighteen_incompatibilities",
+        "nineteen_counteractions",
+        "toxic_herb_dose_limit",
+        "lab_redline_contraindication",
+        "herb_drug_contraindication",
+        "herb_drug_synergy_attenuation"
+      ]
+    },
+    "tcm_entity": { "type": "string" },
+    "tcm_canonical": { "type": "string" },
+    "tcm_processing_variants": { "type": "array", "items": { "type": "string" } },
+    "partner_entity": { "type": "string" },
+    "partner_type": { "type": "string", "enum": ["tcm_herb", "western_drug", "chemo_regimen", "lab_threshold", "oral_dosage_cap"] },
+    "route": { "type": "string", "enum": ["oral", "external", "oral_and_external", "systemic"] },
+    "polarity": { "type": "string", "enum": ["contraindication", "risk_caution", "synergy_attenuation"] },
+    "severity": { "type": "string", "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW", "BENEFICIAL"] },
+    "action": { "type": "string", "enum": ["BLOCK", "WARN", "INFO", "RECOMMEND_ADJUNCT"] },
+    "mechanism_summary": { "type": "string" },
+    "clinical_management": { "type": "string" },
+    "evidence_level": { "type": "string", "enum": ["A", "B", "C", "D"] },
+    "source_ref": { "type": "string" },
+    "disease_scope": { "type": "string" },
+    "molecular_refs": { "type": "object" },
+    "license": { "type": "string" }
+  }
+}

@@ -59,7 +59,8 @@ for idx, ln in enumerate((ROOT / "db/catalog_tcm.jsonl").read_text(encoding="utf
     if ln.strip():
         check_schema_row(json.loads(ln), cat_schema, f"catalog_tcm.jsonl:{idx}")
 
-for p in sorted(Path("registry/data_dictionaries").glob("*.json")):
+dict_files = sorted(Path("registry/data_dictionaries").glob("*.json"))
+for p in dict_files:
     d = json.loads(p.read_text(encoding="utf-8"))
     did = d["dictionary_id"]
     target = ROOT / d["file_path"]
@@ -114,7 +115,7 @@ for p in sorted(Path("registry/data_dictionaries").glob("*.json")):
         assert sq_cnt == d["row_count"], f"{did} SQLite row count drift on {tbl}: {sq_cnt} != {d['row_count']}"
 
 conn.close()
-print("[PASS] All 16 L0 dictionaries verified (SHA-256 + row count + 100% row-level field parity + JSON Schemas + SQLite columns).")
+print(f"[PASS] All {len(dict_files)} L0 dictionaries verified (SHA-256 + row count + 100% row-level field parity + JSON Schemas + SQLite columns).")
 PY
 
 echo "=== [4/7] Verify Governance Docs, SOPs, Whitepaper & Skill Presence ==="

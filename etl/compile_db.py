@@ -461,6 +461,58 @@ def build_sqlite(
         guideline_sources_csv TEXT NOT NULL,
         evidence_note TEXT
     );
+
+    CREATE TABLE tcm_safety_interactions (
+        interaction_id TEXT PRIMARY KEY,
+        interaction_category TEXT NOT NULL,
+        tcm_entity TEXT NOT NULL,
+        tcm_canonical TEXT NOT NULL,
+        tcm_processing_variants_csv TEXT NOT NULL,
+        partner_entity TEXT NOT NULL,
+        partner_type TEXT NOT NULL,
+        route TEXT NOT NULL,
+        polarity TEXT NOT NULL,
+        severity TEXT NOT NULL,
+        action TEXT NOT NULL,
+        mechanism_summary TEXT NOT NULL,
+        clinical_management TEXT NOT NULL,
+        evidence_level TEXT NOT NULL,
+        source_ref TEXT NOT NULL,
+        disease_scope TEXT NOT NULL,
+        molecular_refs_json TEXT NOT NULL
+    );
+    CREATE VIRTUAL TABLE tcm_safety_interactions_fts USING fts5(
+        interaction_id, interaction_category, tcm_entity, tcm_canonical, tcm_processing_variants_csv,
+        partner_entity, polarity, mechanism_summary, clinical_management, disease_scope,
+        content='tcm_safety_interactions', content_rowid='rowid'
+    );
+
+    CREATE TABLE crc_master_rule_cards (
+        rule_id TEXT PRIMARY KEY,
+        physician TEXT NOT NULL,
+        source_ref TEXT NOT NULL,
+        disease_stage TEXT NOT NULL,
+        treatment_phase TEXT NOT NULL,
+        syndrome TEXT NOT NULL,
+        if_symptoms_csv TEXT NOT NULL,
+        if_tongue_csv TEXT NOT NULL,
+        if_pulse_csv TEXT NOT NULL,
+        if_labs TEXT NOT NULL,
+        then_formula TEXT NOT NULL,
+        add_herbs_csv TEXT NOT NULL,
+        remove_herbs_csv TEXT NOT NULL,
+        dose_change TEXT NOT NULL,
+        contraindications TEXT NOT NULL,
+        evidence_level TEXT NOT NULL,
+        review_status TEXT NOT NULL,
+        provenance TEXT NOT NULL,
+        molecular_refs_json TEXT NOT NULL
+    );
+    CREATE VIRTUAL TABLE crc_master_rule_cards_fts USING fts5(
+        rule_id, physician, disease_stage, treatment_phase, syndrome,
+        if_symptoms_csv, if_labs, then_formula, add_herbs_csv, contraindications,
+        content='crc_master_rule_cards', content_rowid='rowid'
+    );
     """)
 
     for it in items:
@@ -548,12 +600,14 @@ def build_sqlite(
         )
     cur.execute("INSERT INTO syndromes_fts(syndromes_fts) VALUES('rebuild')")
 
+    sym_map_cnt = 0
     with (DB_DIR / "ontology" / "symptom_mapping_gbt.tsv").open("r", encoding="utf-8") as f:
         for row in csv.DictReader(f, delimiter="\t"):
             cur.execute(
                 "INSERT OR REPLACE INTO symptom_mappings VALUES (?,?)",
                 (row["colloquial_expression"], row["standard_tcm_symptom"]),
             )
+            sym_map_cnt += 1
 
     with (DB_DIR / "ontology" / "ctcae_v5_oncology.tsv").open("r", encoding="utf-8") as f:
         for row in csv.DictReader(f, delimiter="\t"):
@@ -718,6 +772,41 @@ def build_sqlite(
             ),
         )
 
+    si_file = DB_DIR / "packs" / "crc-tcm" / "clinical_standards" / "tcm_safety_interactions.jsonl"
+    si_rows = load_jsonl(si_file) if si_file.exists() else []
+    for r in si_rows:
+        cur.execute(
+            "INSERT INTO tcm_safety_interactions VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                r["interaction_id"], r["interaction_category"], r["tcm_entity"],
+                r["tcm_canonical"], ",".join(r.get("tcm_processing_variants", [])),
+                r["partner_entity"], r["partner_type"], r["route"], r["polarity"],
+                r["severity"], r["action"], r["mechanism_summary"], r["clinical_management"],
+                r["evidence_level"], r["source_ref"], r["disease_scope"],
+                json.dumps(r.get("molecular_refs") or {}, ensure_ascii=False),
+            ),
+        )
+    if si_rows:
+        cur.execute("INSERT INTO tcm_safety_interactions_fts(tcm_safety_interactions_fts) VALUES('rebuild')")
+
+    rc_file = DB_DIR / "packs" / "crc-tcm" / "clinical_standards" / "crc_master_rule_cards.jsonl"
+    rc_rows = load_jsonl(rc_file) if rc_file.exists() else []
+    for r in rc_rows:
+        cur.execute(
+            "INSERT INTO crc_master_rule_cards VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                r["rule_id"], r["physician"], r["source_ref"], r["disease_stage"],
+                r["treatment_phase"], r["syndrome"], ",".join(r.get("if_symptoms", [])),
+                ",".join(r.get("if_tongue", [])), ",".join(r.get("if_pulse", [])),
+                r["if_labs"], r["then_formula"], ",".join(r.get("add_herbs", [])),
+                ",".join(r.get("remove_herbs", [])), r["dose_change"], r["contraindications"],
+                r["evidence_level"], r["review_status"], r["provenance"],
+                json.dumps(r.get("molecular_refs") or {}, ensure_ascii=False),
+            ),
+        )
+    if rc_rows:
+        cur.execute("INSERT INTO crc_master_rule_cards_fts(crc_master_rule_cards_fts) VALUES('rebuild')")
+
     conn.commit()
     conn.close()
     return {
@@ -726,6 +815,7 @@ def build_sqlite(
         "research_playbooks": len(playbooks),
         "known_traps": len(traps),
         "syndromes": len(syn_rows),
+        "symptom_mappings": sym_map_cnt,
         "crc_cases": len(crc_cases),
         "crc_literature": lit_cnt,
         "crc_if10_questions": len(if10_rows),
@@ -738,6 +828,8 @@ def build_sqlite(
         "crc_pharmacology_kg": pharm_kg_cnt,
         "crc_microbiome_kg": micro_kg_cnt,
         "crc_guideline_anchors": len(ga_rows),
+        "tcm_safety_interactions": len(si_rows),
+        "crc_master_rule_cards": len(rc_rows),
     }
 
 
@@ -792,7 +884,7 @@ def render_docs(
         f"| `Tier-C-WebOrDUA` | **{by_host.get('Tier-C-WebOrDUA', 0)}** | 网页检索 / API / DUA 申请 / 版权指南官方元数据入口 |",
         f"| `Tier-D-BrokenOrDemo` | **{by_host.get('Tier-D-BrokenOrDemo', 0)}** | 已核验失效或仅含 Demo 的黑名单条目（防 AI 踩坑） |",
         "",
-        "## 四、仓内 SQLite (`db/tcm_ai_hub.sqlite`) 零网络直查核心表（15 张专病/本体实表 + 4 张治理元数据表 + 10 张 FTS5 索引表）",
+        "## 四、仓内 SQLite (`db/tcm_ai_hub.sqlite`) 零网络直查核心表（17 张专病/本体实表 + 4 张治理元数据表 + 12 张 FTS5 索引表）",
         "",
         "| SQLite 表名 | 记录数 | 说明 |",
         "| :--- | ---: | :--- |",
@@ -804,10 +896,12 @@ def render_docs(
         f"| `crc_pharmacology_kg` | **{counts['crc_pharmacology_kg']}** | 结直肠癌中药–成分–免疫肿瘤靶点–12 株肠癌细胞系 IC50 药理知识图谱（`kg_triple.v1`） |",
         f"| `crc_microbiome_kg` | **{counts['crc_microbiome_kg']}** | 结直肠癌标志肠道菌群–微生物代谢物–宿主靶点–中药干预知识图谱（`kg_triple.v1`） |",
         f"| `crc_guideline_anchors` | **{counts['crc_guideline_anchors']}** | 结直肠癌分期–常见证型–经方/中成药–分子标志物非版权结构化锚点（`guideline_anchor.v1`） |",
+        f"| `tcm_safety_interactions` | **{counts['tcm_safety_interactions']}** | 泛中医与结直肠癌双向安全/协同知识表（十八反十九畏炮制变体、途径解耦、中西药交互与六码分子锚点，`safety_interaction.v1`） |",
+        f"| `crc_master_rule_cards` | **{counts['crc_master_rule_cards']}** | 结直肠癌名医 IF-THEN 随证加减规则卡种子库（待临床专家勾选审定，`master_rule_card.v1`） |",
         f"| `crc_literature` | **{counts['crc_literature']}** | PubMed 中医药治疗结直肠癌分类循证文献题录 |",
         f"| `crc_if10_questions` | **{counts['crc_if10_questions']}** | IF≥10 结直肠癌中医药精细机制与临床科学问题集 |",
         f"| `syndromes` | **{counts['syndromes']}** | 标准中医证候定义与典型四诊表现知识库 |",
-        "| `symptom_mappings` | **68** | 结直肠癌患者口语主诉 -> GB/T 16751 标准四诊术语映射 |",
+        f"| `symptom_mappings` | **{counts['symptom_mappings']}** | 结直肠癌患者口语主诉 -> GB/T 16751 标准四诊术语映射 |",
         "| `ctcae_grades` | **24** | NCI CTCAE v5.0 结直肠癌核心化疗毒副反应 1–5 级客观标准 |",
         f"| `tcm_oncology_endpoints` | **{counts['tcm_oncology_endpoints']}** | PRISMA 12,799 篇中医肿瘤文献归类核心结局指标（COS） |",
         f"| `crc_pharmacology_bridges` | **{counts['crc_pharmacology_bridges']}** | CancerHSP/TCMIO/ITCM/HERB/SymMap/GMrepo 肠癌跨库检索桥接表 |",
@@ -994,14 +1088,15 @@ def render_docs(
     (DOCS_DIR / "TCM_ACCESS_AND_EHR_INDEX.md").write_text("\n".join(acc_lines) + "\n", encoding="utf-8")
 
     # Auto-compile db/packs/crc-tcm/README.md from registry/data_dictionaries/*.json (zero drift)
+    sq_tbl_cnt = sum(1 for d in dicts if d.get("sqlite_table"))
     pack_lines = [
         "# `db/packs/crc-tcm` & `db/ontology` — 结直肠癌中西医结合开源 AI 核心数据包 (TCM-CRC Open AI Core Pack)",
         "",
         header_banner,
         "",
-        "> 全网首个面向 **临床辨证智能体（Clinical Agent）、检索增强生成（RAG）、指令微调（SFT）、药理菌群图谱与中西医安全审方评测** 的结直肠癌（Colorectal Cancer, CRC）开源中医基准数据包。全部 16 份已物化 L0 数据表均统一为无乱码 `UTF-8`（LF 换行），逐行通过 JSON Schema、数据字典列集合与 SHA-256 确定性校验。",
+        f"> 全网首个面向 **临床辨证智能体（Clinical Agent）、检索增强生成（RAG）、指令微调（SFT）、药理菌群图谱与中西医双向安全审方评测** 的结直肠癌（Colorectal Cancer, CRC）开源中医基准数据包。全部 {len(dicts)} 份已物化 L0 数据表均统一为无乱码 `UTF-8`（LF 换行），逐行通过 JSON Schema、数据字典列集合与 SHA-256 确定性校验。",
         "",
-        "## 一、已物化 L0 数据表与机器契约总表（16 份数据字典 / 15 张 SQLite 实表）",
+        f"## 一、已物化 L0 数据表与机器契约总表（{len(dicts)} 份数据字典 / {sq_tbl_cnt} 张 SQLite 实表）",
         "",
         "| 字典 ID (`dictionary_id`) | 磁盘文件 (`file_path`) | SQLite 表名 | 记录数 | 字段数 | JSON Schema 契约 | 许可证 |",
         "| :--- | :--- | :--- | ---: | ---: | :--- | :--- |",

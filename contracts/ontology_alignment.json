@@ -174,6 +174,18 @@
       "left": "crc_exam_bench (split='eval_only', 150 items)",
       "right": "crc_dialogues_sft / crc_clinical_cases (train/dev/test, stem overlap = 0)",
       "purpose": "严格物理隔离评测集与微调训练集，支持零泄漏肠癌执业考题与十八反/十九畏审方安全基准测试"
+    },
+    {
+      "bridge_id": "safety_interactions_to_nar_six_keys",
+      "left": "tcm_safety_interactions (tcm_canonical, route, polarity, molecular_refs)",
+      "right": "crc_pharmacology_kg + crc_microbiome_kg + ctcae_grades (ChP / InChIKey / WHO ATC / UniProt / NCBI TaxID / CTCAE NCIt)",
+      "purpose": "打通泛中医及结直肠癌双向安全与减毒增效知识表至六码国际分子/菌群/毒性外键，直接赋能任务 1.4 审方门禁与 NAR 分子桥接"
+    },
+    {
+      "bridge_id": "master_rule_cards_to_agent_modification",
+      "left": "crc_master_rule_cards (IF symptoms/tongue/pulse/labs -> THEN formula/add/remove)",
+      "right": "syndromes + crc_guideline_anchors + ctcae_grades",
+      "purpose": "将名医随证加减规则卡种子库与临床专家勾选审校表直连至多智能体动态调方引擎"
     }
   ],
   "materialized_l0_tables": [
@@ -318,6 +330,26 @@
       "pillar": "pharmacology-and-omics",
       "primary_join_keys": [
         "slug"
+      ]
+    },
+    {
+      "sqlite_table": "tcm_safety_interactions",
+      "dictionary_id": "tcm_safety_interactions",
+      "pillar": "guidelines-and-standards",
+      "primary_join_keys": [
+        "interaction_id",
+        "tcm_canonical",
+        "partner_entity"
+      ]
+    },
+    {
+      "sqlite_table": "crc_master_rule_cards",
+      "dictionary_id": "crc_master_rule_cards",
+      "pillar": "clinical-datasets",
+      "primary_join_keys": [
+        "rule_id",
+        "syndrome",
+        "then_formula"
       ]
     }
   ]

@@ -36,10 +36,18 @@ def _print_json(obj: object) -> None:
     print(json.dumps(obj, ensure_ascii=False, indent=2))
 
 
+def _get_hub_version() -> str:
+    mp = ROOT / "hub-manifest.json"
+    if mp.is_file():
+        return str(json.loads(mp.read_text(encoding="utf-8")).get("version") or "3.3.0")
+    return "3.3.0"
+
+
 def cmd_stats(args: argparse.Namespace) -> None:
     conn = get_conn()
+    hub_ver = _get_hub_version()
     summary = {
-        "hub_version": "3.2.1",
+        "hub_version": hub_ver,
         "total_verified_resources": conn.execute("SELECT COUNT(*) FROM catalog").fetchone()[0],
         "by_crc_tier": dict(conn.execute("SELECT crc_tier, COUNT(*) FROM catalog GROUP BY crc_tier ORDER BY crc_tier").fetchall()),
         "by_resource_pillar": dict(conn.execute("SELECT resource_pillar, COUNT(*) FROM catalog GROUP BY resource_pillar ORDER BY COUNT(*) DESC").fetchall()),
@@ -66,12 +74,14 @@ def cmd_stats(args: argparse.Namespace) -> None:
             "crc_pharmacology_kg": conn.execute("SELECT COUNT(*) FROM crc_pharmacology_kg").fetchone()[0],
             "crc_microbiome_kg": conn.execute("SELECT COUNT(*) FROM crc_microbiome_kg").fetchone()[0],
             "crc_guideline_anchors": conn.execute("SELECT COUNT(*) FROM crc_guideline_anchors").fetchone()[0],
+            "tcm_safety_interactions": conn.execute("SELECT COUNT(*) FROM tcm_safety_interactions").fetchone()[0],
+            "crc_master_rule_cards": conn.execute("SELECT COUNT(*) FROM crc_master_rule_cards").fetchone()[0],
         },
     }
     if args.json:
         _print_json(summary)
         return
-    print("=== TCM-CRC AI Data Hub (v3.2.1) — Live Database Stats ===")
+    print(f"=== TCM-CRC AI Data Hub (v{hub_ver}) — Live Database Stats ===")
     print(f"Total Verified Resources : {summary['total_verified_resources']}")
     print("CRC Tiers                :", json.dumps(summary["by_crc_tier"], ensure_ascii=False))
     print("Resource Pillars         :", json.dumps(summary["by_resource_pillar"], ensure_ascii=False))
@@ -306,11 +316,12 @@ def cmd_traps(args: argparse.Namespace) -> None:
 
 
 def _collect_live_l0_evidence(conn: sqlite3.Connection) -> dict[str, int]:
-    """Returns live materialized row counts across all 15 built-in L0 tables for zero-hallucination topic grounding."""
+    """Returns live materialized row counts across built-in L0 tables for zero-hallucination topic grounding."""
     tables = [
         "crc_clinical_cases", "crc_master_cases", "crc_dialogues_sft",
         "crc_classics_rag", "crc_exam_bench", "crc_pharmacology_kg",
-        "crc_microbiome_kg", "crc_guideline_anchors", "crc_literature",
+        "crc_microbiome_kg", "crc_guideline_anchors", "tcm_safety_interactions",
+        "crc_master_rule_cards", "crc_literature",
         "crc_if10_questions", "syndromes", "symptom_mappings",
         "ctcae_grades", "tcm_oncology_endpoints",
     ]

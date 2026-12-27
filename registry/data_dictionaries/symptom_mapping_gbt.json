@@ -8,8 +8,8 @@
   "format": "tsv",
   "encoding": "utf-8",
   "license": "CC BY 4.0",
-  "row_count": 68,
-  "sha256": "f14741f414acea7d11f5808d24af18d980e8fa9175f9d3abeba4f83ff720071d",
+  "row_count": 198,
+  "sha256": "dfbd89cead03520163b2b652cd13ac1c6bf2c103ac0c52360ab1200302e72c52",
   "primary_key": "colloquial_expression",
   "join_keys": {
     "standard_tcm_symptom": "GB/T 16751.2-2021 / syndromes.typical_manifestations"

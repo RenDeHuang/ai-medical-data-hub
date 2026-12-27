@@ -1,13 +1,13 @@
 {
   "meta": {
-    "name": "Colorectal Cancer TCM Colloquial-to-Standard Symptom Mapping",
+    "name": "Colorectal Cancer TCM Colloquial-to-Standard Symptom Mapping (v3.3 Expanded)",
     "standard_references": [
       "GB/T 16751.2-2021 中医临床诊疗术语 第2部分：证候",
       "GB/T 16751.3-2023 中医临床诊疗术语 第3部分：治法",
       "ISO/TS 19465 Traditional Chinese Medicine Language System (TCMLS)",
       "NCI CTCAE v5.0 Supportive Care Symptom Anchors"
     ],
-    "mapping_count": 68,
+    "mapping_count": 198,
     "license": "CC BY 4.0"
   },
   "mappings": [
@@ -282,6 +282,526 @@
     {
       "raw": "手心发红起泡",
       "standard": "手足红斑脱屑"
+    },
+    {
+      "raw": "腹泻",
+      "standard": "便溏"
+    },
+    {
+      "raw": "大便次数多",
+      "standard": "便溏"
+    },
+    {
+      "raw": "一天拉好几次",
+      "standard": "便溏"
+    },
+    {
+      "raw": "拉稀水",
+      "standard": "水样泄泻"
+    },
+    {
+      "raw": "水样大便",
+      "standard": "水样泄泻"
+    },
+    {
+      "raw": "拉水样便",
+      "standard": "水样泄泻"
+    },
+    {
+      "raw": "大便像水一样",
+      "standard": "水样泄泻"
+    },
+    {
+      "raw": "早上起来拉肚子",
+      "standard": "五更泄泻"
+    },
+    {
+      "raw": "黎明前腹泻",
+      "standard": "五更泄泻"
+    },
+    {
+      "raw": "总想大便拉不出来",
+      "standard": "里急后重"
+    },
+    {
+      "raw": "老有便意",
+      "standard": "里急后重"
+    },
+    {
+      "raw": "肛门下坠",
+      "standard": "里急后重"
+    },
+    {
+      "raw": "肛门坠胀",
+      "standard": "里急后重"
+    },
+    {
+      "raw": "解不干净",
+      "standard": "里急后重"
+    },
+    {
+      "raw": "大便发黏",
+      "standard": "大便黏腻"
+    },
+    {
+      "raw": "冲不干净",
+      "standard": "大便黏腻"
+    },
+    {
+      "raw": "肛门烧灼",
+      "standard": "肛门灼热"
+    },
+    {
+      "raw": "肛门痛",
+      "standard": "肛门灼热"
+    },
+    {
+      "raw": "大便有血",
+      "standard": "便血"
+    },
+    {
+      "raw": "鲜血便",
+      "standard": "便血"
+    },
+    {
+      "raw": "大便带血丝",
+      "standard": "便血"
+    },
+    {
+      "raw": "大便发黑",
+      "standard": "便血"
+    },
+    {
+      "raw": "柏油样便",
+      "standard": "便血"
+    },
+    {
+      "raw": "脓血便",
+      "standard": "黏液脓血便"
+    },
+    {
+      "raw": "黏液便",
+      "standard": "黏液脓血便"
+    },
+    {
+      "raw": "拉粘液",
+      "standard": "黏液脓血便"
+    },
+    {
+      "raw": "排便困难",
+      "standard": "大便干结"
+    },
+    {
+      "raw": "拉不出来",
+      "standard": "大便干结"
+    },
+    {
+      "raw": "几天不排便",
+      "standard": "大便干结"
+    },
+    {
+      "raw": "大便干硬",
+      "standard": "大便干结"
+    },
+    {
+      "raw": "大便像羊屎",
+      "standard": "大便干结"
+    },
+    {
+      "raw": "大便变细",
+      "standard": "大便变细"
+    },
+    {
+      "raw": "恶心",
+      "standard": "恶心呕吐"
+    },
+    {
+      "raw": "想吐",
+      "standard": "恶心呕吐"
+    },
+    {
+      "raw": "反胃",
+      "standard": "恶心呕吐"
+    },
+    {
+      "raw": "呕吐",
+      "standard": "恶心呕吐"
+    },
+    {
+      "raw": "干呕",
+      "standard": "恶心呕吐"
+    },
+    {
+      "raw": "吐酸水",
+      "standard": "泛酸"
+    },
+    {
+      "raw": "反酸",
+      "standard": "泛酸"
+    },
+    {
+      "raw": "烧心",
+      "standard": "泛酸"
+    },
+    {
+      "raw": "打嗝",
+      "standard": "呃逆"
+    },
+    {
+      "raw": "老打嗝",
+      "standard": "呃逆"
+    },
+    {
+      "raw": "嗳气",
+      "standard": "嗳气"
+    },
+    {
+      "raw": "食欲不振",
+      "standard": "纳呆食少"
+    },
+    {
+      "raw": "吃不下饭",
+      "standard": "纳呆食少"
+    },
+    {
+      "raw": "没胃口",
+      "standard": "纳呆食少"
+    },
+    {
+      "raw": "不想吃东西",
+      "standard": "纳呆食少"
+    },
+    {
+      "raw": "饭量少",
+      "standard": "纳呆食少"
+    },
+    {
+      "raw": "胃胀",
+      "standard": "食后脘闷"
+    },
+    {
+      "raw": "胃里堵得慌",
+      "standard": "食后脘闷"
+    },
+    {
+      "raw": "肚子发胀",
+      "standard": "腹胀"
+    },
+    {
+      "raw": "腹部胀满",
+      "standard": "腹胀"
+    },
+    {
+      "raw": "胀痛",
+      "standard": "腹痛"
+    },
+    {
+      "raw": "肚子疼",
+      "standard": "腹痛"
+    },
+    {
+      "raw": "肚子隐隐作痛",
+      "standard": "腹痛"
+    },
+    {
+      "raw": "肚子绞着痛",
+      "standard": "腹痛"
+    },
+    {
+      "raw": "小肚子痛",
+      "standard": "腹痛"
+    },
+    {
+      "raw": "按肚子更疼",
+      "standard": "腹痛拒按"
+    },
+    {
+      "raw": "肚子咕咕叫",
+      "standard": "肠鸣"
+    },
+    {
+      "raw": "没精神",
+      "standard": "神疲乏力"
+    },
+    {
+      "raw": "提不起劲",
+      "standard": "神疲乏力"
+    },
+    {
+      "raw": "容易累",
+      "standard": "神疲乏力"
+    },
+    {
+      "raw": "全身乏力",
+      "standard": "神疲乏力"
+    },
+    {
+      "raw": "四肢无力",
+      "standard": "神疲乏力"
+    },
+    {
+      "raw": "气短",
+      "standard": "气短乏力"
+    },
+    {
+      "raw": "喘不上气",
+      "standard": "气短乏力"
+    },
+    {
+      "raw": "动一下就喘",
+      "standard": "气短乏力"
+    },
+    {
+      "raw": "消瘦",
+      "standard": "形体消瘦"
+    },
+    {
+      "raw": "体重下降",
+      "standard": "形体消瘦"
+    },
+    {
+      "raw": "瘦了很多",
+      "standard": "形体消瘦"
+    },
+    {
+      "raw": "头晕",
+      "standard": "头晕目眩"
+    },
+    {
+      "raw": "头昏眼花",
+      "standard": "头晕目眩"
+    },
+    {
+      "raw": "站起来眼前发黑",
+      "standard": "头晕目眩"
+    },
+    {
+      "raw": "心慌",
+      "standard": "心悸"
+    },
+    {
+      "raw": "心跳快",
+      "standard": "心悸"
+    },
+    {
+      "raw": "手脚冰冷",
+      "standard": "畏寒肢冷"
+    },
+    {
+      "raw": "畏寒",
+      "standard": "畏寒肢冷"
+    },
+    {
+      "raw": "身上发冷",
+      "standard": "畏寒肢冷"
+    },
+    {
+      "raw": "腰膝发软",
+      "standard": "腰膝酸软"
+    },
+    {
+      "raw": "腿软无力",
+      "standard": "腰膝酸软"
+    },
+    {
+      "raw": "低烧",
+      "standard": "潮热盗汗"
+    },
+    {
+      "raw": "发热",
+      "standard": "发热"
+    },
+    {
+      "raw": "发烧",
+      "standard": "发热"
+    },
+    {
+      "raw": "下午发低烧",
+      "standard": "潮热盗汗"
+    },
+    {
+      "raw": "晚上出汗",
+      "standard": "盗汗"
+    },
+    {
+      "raw": "睡着出汗",
+      "standard": "盗汗"
+    },
+    {
+      "raw": "出虚汗",
+      "standard": "自汗"
+    },
+    {
+      "raw": "动不动就出汗",
+      "standard": "自汗"
+    },
+    {
+      "raw": "口干",
+      "standard": "口干咽燥"
+    },
+    {
+      "raw": "口渴",
+      "standard": "口干咽燥"
+    },
+    {
+      "raw": "嗓子干",
+      "standard": "口干咽燥"
+    },
+    {
+      "raw": "嘴里发苦",
+      "standard": "口苦口黏"
+    },
+    {
+      "raw": "嘴里发黏",
+      "standard": "口苦口黏"
+    },
+    {
+      "raw": "口臭",
+      "standard": "口苦口黏"
+    },
+    {
+      "raw": "手心发烫",
+      "standard": "五心烦热"
+    },
+    {
+      "raw": "脚心发热",
+      "standard": "五心烦热"
+    },
+    {
+      "raw": "失眠",
+      "standard": "失眠多梦"
+    },
+    {
+      "raw": "整宿睡不着",
+      "standard": "失眠多梦"
+    },
+    {
+      "raw": "睡不踏实",
+      "standard": "失眠多梦"
+    },
+    {
+      "raw": "半夜老醒",
+      "standard": "失眠多梦"
+    },
+    {
+      "raw": "多梦",
+      "standard": "失眠多梦"
+    },
+    {
+      "raw": "焦虑",
+      "standard": "烦躁易怒"
+    },
+    {
+      "raw": "心里发烦",
+      "standard": "烦躁易怒"
+    },
+    {
+      "raw": "情绪低落",
+      "standard": "情绪抑郁"
+    },
+    {
+      "raw": "手麻脚麻",
+      "standard": "手足麻木"
+    },
+    {
+      "raw": "手指发麻",
+      "standard": "手足麻木"
+    },
+    {
+      "raw": "脚底麻",
+      "standard": "手足麻木"
+    },
+    {
+      "raw": "脚趾头麻",
+      "standard": "手足麻木"
+    },
+    {
+      "raw": "刺痛",
+      "standard": "肢端冷痛"
+    },
+    {
+      "raw": "像针扎一样麻痛",
+      "standard": "肢端冷痛"
+    },
+    {
+      "raw": "摸凉的刺痛",
+      "standard": "遇冷加重"
+    },
+    {
+      "raw": "一吹冷风就麻痛",
+      "standard": "遇冷加重"
+    },
+    {
+      "raw": "拧不开瓶盖",
+      "standard": "扣纽扣困难"
+    },
+    {
+      "raw": "拿不住筷子",
+      "standard": "扣纽扣困难"
+    },
+    {
+      "raw": "系不了扣子",
+      "standard": "扣纽扣困难"
+    },
+    {
+      "raw": "脚底像踩棉花",
+      "standard": "走路不稳"
+    },
+    {
+      "raw": "手心脚心发红",
+      "standard": "手足红斑脱屑"
+    },
+    {
+      "raw": "手脚起泡",
+      "standard": "水疱疼痛"
+    },
+    {
+      "raw": "手脚开裂",
+      "standard": "水疱疼痛"
+    },
+    {
+      "raw": "脚底磨得疼",
+      "standard": "水疱疼痛"
+    },
+    {
+      "raw": "口腔溃疡",
+      "standard": "口舌生疮"
+    },
+    {
+      "raw": "嘴里烂",
+      "standard": "口舌生疮"
+    },
+    {
+      "raw": "皮疹",
+      "standard": "皮肤斑疹"
+    },
+    {
+      "raw": "皮肤瘙痒",
+      "standard": "皮肤瘙痒"
+    },
+    {
+      "raw": "腿肿",
+      "standard": "下肢浮肿"
+    },
+    {
+      "raw": "脚肿",
+      "standard": "下肢浮肿"
+    },
+    {
+      "raw": "小便黄",
+      "standard": "小便短赤"
+    },
+    {
+      "raw": "夜尿多",
+      "standard": "夜尿频多"
+    },
+    {
+      "raw": "牙龈出血",
+      "standard": "齿衄"
+    },
+    {
+      "raw": "皮肤淤青",
+      "standard": "肌肤瘀斑"
     }
   ]
 }

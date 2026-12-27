@@ -14,15 +14,20 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class TestStrictSSOTSchemaParity(unittest.TestCase):
-    def test_all_eight_schemas_exist_and_use_urn_ids(self) -> None:
+    def test_all_thirteen_schemas_exist_and_use_urn_ids(self) -> None:
         expected = {
             "catalog_entry.schema.json",
             "classical_passage.schema.json",
             "clinical_case.schema.json",
             "exam_bench.schema.json",
+            "followup_event.schema.json",
             "guideline_anchor.schema.json",
             "kg_triple.schema.json",
+            "longitudinal_case.schema.json",
+            "master_rule_card.schema.json",
+            "molecular_mechanism.schema.json",
             "pretrain_corpus.schema.json",
+            "safety_interaction.schema.json",
             "sft_messages.schema.json",
         }
         found = {p.name for p in (ROOT / "schemas").glob("*.json")}
@@ -52,7 +57,7 @@ class TestStrictSSOTSchemaParity(unittest.TestCase):
         conn = sqlite3.connect(str(ROOT / "db/tcm_ai_hub.sqlite"))
         try:
             dicts = sorted((ROOT / "registry/data_dictionaries").glob("*.json"))
-            self.assertEqual(len(dicts), 16)
+            self.assertEqual(len(dicts), 18)
             for dp in dicts:
                 d = json.loads(dp.read_text(encoding="utf-8"))
                 field_names = [f["name"] for f in d["fields"]]
@@ -82,10 +87,10 @@ class TestStrictSSOTSchemaParity(unittest.TestCase):
         finally:
             conn.close()
 
-    def test_ontology_alignment_covers_all_15_materialized_sqlite_tables(self) -> None:
+    def test_ontology_alignment_covers_all_17_materialized_sqlite_tables(self) -> None:
         ont = json.loads((ROOT / "contracts/ontology_alignment.json").read_text(encoding="utf-8"))
         listed = {t["sqlite_table"] for t in ont["materialized_l0_tables"]}
-        self.assertEqual(len(listed), 15)
+        self.assertEqual(len(listed), 17)
         conn = sqlite3.connect(str(ROOT / "db/tcm_ai_hub.sqlite"))
         try:
             existing = {

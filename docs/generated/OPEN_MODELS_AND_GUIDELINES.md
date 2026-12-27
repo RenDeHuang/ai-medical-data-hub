@@ -14,7 +14,7 @@
 | `model-bentsao` | **BenTsao / BenCao 本草（原华驼）知识图谱增强医疗大模型** | `L2-TCM-Foundation` | 哈工大 SCIR 实验室开源医学知识图谱指令微调框架与 LoRA 权重 | [官方入口](https://github.com/SCIR-HI/Huatuo-Llama-Med-Chinese) |
 | `model-shennong-tcm` | **ShenNong-TCM-LLM 神农开源中医药大模型** | `L2-TCM-Foundation` | 面向中医药传承、方剂与辨证问答的 LoRA 开源中医大模型 | [官方入口](https://github.com/michael-wzhu/ShenNong-TCM-LLM) |
 
-## 二、结直肠癌中西医诊疗指南、临床标准与 AI 报告规范（8 项）
+## 二、结直肠癌中西医诊疗指南、临床标准与 AI 报告规范（9 项）
 
 > **合规红线**：本仓严格遵守版权法规，仅仓内直读公共领域/CC-BY 标准表（CTCAE v5.0、GB/T 16751 口语映射），对商业/学会版权指南（CSCO/NCCN/CACM/CACA）仅保留官方检索索引与合规获取指引，绝不托管版权 PDF 全文。
 
@@ -28,3 +28,4 @@
 | 🔵 Web/API/DUA | `guide-nccn-crc` | **NCCN Colorectal Cancer Clinical Practice Guidelines 官方索引** | 免费注册账号官方下载（禁止再分发） | NCCN Proprietary — Official Portal Index Only | [官方入口](https://www.nccn.org/guidelines/category_1) |
 | 🔵 Web/API/DUA | `guide-nhc-crc` | **国家卫生健康委员会《中国结直肠癌诊疗规范》官方与 PubMed 索引** | 国家卫健委公开发布 / PubMed 检索 | Official Government Protocol — Metadata Index Only | [官方入口](https://pubmed.ncbi.nlm.nih.gov/?term=Chinese+Protocol+of+Diagnosis+and+Treatment+of+Colorectal+Cancer) |
 | 🟢 AI-Ready | `guide-equator-ai` | **EQUATOR 医学 AI 研究报告与偏倚评估规范套件（TRIPOD+AI / CONSORT-AI / SPIRIT-AI / PROBAST）** | 完全开放（Checklist 免费下载） | Open Access Reporting Checklists | [官方入口](https://www.equator-network.org/) |
+| ✅ 仓内已物化双向安全与协同知识表（含炮制与途径解耦） | `tcm-safety-interactions-v1` | **泛中医与结直肠癌双向用药安全及协同交互知识库（十八反十九畏/极量/途径解耦/中西药交互）** | 完全公开直读（零版权 PDF） | CC BY 4.0 | [仓内直达](../../db/packs/crc-tcm/clinical_standards/tcm_safety_interactions.jsonl) |

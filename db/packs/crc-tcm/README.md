@@ -2,14 +2,14 @@
 
 > AUTO-GENERATED VIEW — DO NOT EDIT MANUALLY. Compiled deterministically by `python3 etl/compile_db.py` from SSOT (`contracts/` + `registry/`).
 
-> 全网首个面向 **临床辨证智能体（Clinical Agent）、检索增强生成（RAG）、指令微调（SFT）、药理菌群图谱与中西医安全审方评测** 的结直肠癌（Colorectal Cancer, CRC）开源中医基准数据包。全部 16 份已物化 L0 数据表均统一为无乱码 `UTF-8`（LF 换行），逐行通过 JSON Schema、数据字典列集合与 SHA-256 确定性校验。
+> 全网首个面向 **临床辨证智能体（Clinical Agent）、检索增强生成（RAG）、指令微调（SFT）、药理菌群图谱与中西医双向安全审方评测** 的结直肠癌（Colorectal Cancer, CRC）开源中医基准数据包。全部 18 份已物化 L0 数据表均统一为无乱码 `UTF-8`（LF 换行），逐行通过 JSON Schema、数据字典列集合与 SHA-256 确定性校验。
 
-## 一、已物化 L0 数据表与机器契约总表（16 份数据字典 / 15 张 SQLite 实表）
+## 一、已物化 L0 数据表与机器契约总表（18 份数据字典 / 17 张 SQLite 实表）
 
 | 字典 ID (`dictionary_id`) | 磁盘文件 (`file_path`) | SQLite 表名 | 记录数 | 字段数 | JSON Schema 契约 | 许可证 |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
 | `ctcae_v5_oncology` | `db/ontology/ctcae_v5_oncology.tsv` | `ctcae_grades` | **24** | 8 | *(字典列契约)* | `Public Domain (US NCI)` |
-| `symptom_mapping_gbt` | `db/ontology/symptom_mapping_gbt.tsv` | `symptom_mappings` | **68** | 2 | *(字典列契约)* | `CC BY 4.0` |
+| `symptom_mapping_gbt` | `db/ontology/symptom_mapping_gbt.tsv` | `symptom_mappings` | **198** | 2 | *(字典列契约)* | `CC BY 4.0` |
 | `syndrome_vocab_148` | `db/ontology/syndrome_vocab_148.txt` | *(词表文件)* | **148** | 1 | *(字典列契约)* | `CC BY-NC-SA 4.0` |
 | `syndromes_1027` | `db/ontology/syndromes_1027.jsonl` | `syndromes` | **1027** | 5 | *(字典列契约)* | `CC BY-NC-SA 4.0` |
 | `tcm_oncology_endpoints_22` | `db/ontology/tcm_oncology_endpoints_22.json` | `tcm_oncology_endpoints` | **22** | 2 | *(字典列契约)* | `CC BY 4.0` |
@@ -17,6 +17,8 @@
 | `crc_master_cases` | `db/packs/crc-tcm/clinical_cases/crc_master_cases.jsonl` | `crc_master_cases` | **5** | 24 | `schemas/clinical_case.schema.json` | `Academic-Open (TCM-Symptom-NER)` |
 | `tcm_sd_crc_292` | `db/packs/crc-tcm/clinical_cases/tcm_sd_crc_292.jsonl` | `crc_clinical_cases` | **292** | 9 | *(字典列契约)* | `CC BY-NC-SA 4.0` |
 | `crc_guideline_anchors` | `db/packs/crc-tcm/clinical_standards/crc_guideline_anchors.jsonl` | `crc_guideline_anchors` | **12** | 12 | `schemas/guideline_anchor.schema.json` | `CC BY 4.0 (Strictly non-copyrighted structured clinical ontology & metadata; zero guideline PDF/prose)` |
+| `crc_master_rule_cards` | `db/packs/crc-tcm/clinical_standards/crc_master_rule_cards.jsonl` | `crc_master_rule_cards` | **28** | 21 | `schemas/master_rule_card.schema.json` | `CC BY 4.0` |
+| `tcm_safety_interactions` | `db/packs/crc-tcm/clinical_standards/tcm_safety_interactions.jsonl` | `tcm_safety_interactions` | **65** | 19 | `schemas/safety_interaction.schema.json` | `CC BY 4.0` |
 | `crc_dialogues_sft` | `db/packs/crc-tcm/dialogues_sft/crc_dialogues_sft.jsonl` | `crc_dialogues_sft` | **345** | 17 | `schemas/sft_messages.schema.json` | `Apache-2.0` |
 | `crc_exam_bench` | `db/packs/crc-tcm/exam_bench/crc_exam_bench.jsonl` | `crc_exam_bench` | **150** | 18 | `schemas/exam_bench.schema.json` | `Mixed Open Academic/Permissive (Apache-2.0 / CC BY 4.0 / Academic-Open per source_license)` |
 | `pubmed_tcm_crc_3642` | `db/packs/crc-tcm/literature_corpus/pubmed_tcm_crc_3642.tsv` | `crc_literature` | **3642** | 11 | *(字典列契约)* | `CC BY 4.0` |
