@@ -1,0 +1,126 @@
+{
+  "dictionary_id": "nci_pro_ctcae_zh_cn",
+  "dataset_id": "nci-pro-ctcae-zh-cn-v1",
+  "title": "NCI PRO-CTCAE v1.0 官方简体中文肿瘤患者自报告随访量表字典",
+  "file_path": "db/packs/crc-tcm/clinical_standards/nci_pro_ctcae_zh_cn.jsonl",
+  "sqlite_table": "nci_pro_ctcae_zh_cn",
+  "format": "jsonl",
+  "encoding": "utf-8",
+  "license": "Public Domain (US NCI)",
+  "primary_key": "pro_item_id",
+  "join_keys": {
+    "symptom_term_en": "nci_ctcae_v5_v6_full.ctcae_term",
+    "symptom_term_zh": "symptom_mappings.standard_tcm_symptom"
+  },
+  "fields": [
+    {
+      "name": "schema",
+      "type": "const(pro_ctcae_item.v1)",
+      "nullable": false,
+      "desc": "遵循 schemas/pro_ctcae_item.schema.json"
+    },
+    {
+      "name": "pro_item_id",
+      "type": "string",
+      "nullable": false,
+      "desc": "PRO-CTCAE 简体中文条目唯一主键"
+    },
+    {
+      "name": "item_number",
+      "type": "integer",
+      "nullable": false,
+      "desc": "NCI 官方症状组编号（1-80）"
+    },
+    {
+      "name": "symptom_term_en",
+      "type": "string",
+      "nullable": false,
+      "desc": "官方英文症状术语"
+    },
+    {
+      "name": "symptom_term_zh",
+      "type": "string",
+      "nullable": false,
+      "desc": "官方简体中文症状名称"
+    },
+    {
+      "name": "sub_id",
+      "type": "string",
+      "nullable": false,
+      "desc": "子问题编号（a/b/c）"
+    },
+    {
+      "name": "attribute_type",
+      "type": "enum(frequency|severity|interference|amount|presence|other)",
+      "nullable": false,
+      "desc": "评估维度（频次/严重度/生活干扰/有无）"
+    },
+    {
+      "name": "question_zh",
+      "type": "string",
+      "nullable": false,
+      "desc": "标准简体中文 7 天回顾随访问句"
+    },
+    {
+      "name": "options_zh",
+      "type": "array<string>",
+      "nullable": false,
+      "desc": "5 级或二分类官方中文选项列表"
+    },
+    {
+      "name": "is_crc_core",
+      "type": "boolean",
+      "nullable": false,
+      "desc": "是否为结直肠癌 30 项核心化疗随访症状组"
+    },
+    {
+      "name": "source_version",
+      "type": "string",
+      "nullable": false,
+      "desc": "官方发布版本"
+    },
+    {
+      "name": "license",
+      "type": "string",
+      "nullable": false,
+      "desc": "开源/公共领域协议"
+    }
+  ],
+  "known_trap_ids": [],
+  "schema_ref": "schemas/pro_ctcae_item.schema.json",
+  "sqlite_columns": [
+    "pro_item_id",
+    "item_number",
+    "symptom_term_en",
+    "symptom_term_zh",
+    "sub_id",
+    "attribute_type",
+    "question_zh",
+    "options_zh_json",
+    "is_crc_core",
+    "source_version",
+    "license"
+  ],
+  "row_count": 124,
+  "sha256": "894c5605353a0b29f53c0319adf5c8f7e3934baf15abfec5435a9420a855ccd4",
+  "sample_record": {
+    "schema": "pro_ctcae_item.v1",
+    "pro_item_id": "PROCTCAE-ZH-001-a",
+    "item_number": 1,
+    "symptom_term_en": "Dry mouth",
+    "symptom_term_zh": "口干",
+    "sub_id": "a",
+    "attribute_type": "severity",
+    "question_zh": "在过去的 7 天里，口干在最严重时的程度：",
+    "options_zh": [
+      "没有",
+      "轻微",
+      "中度",
+      "严重",
+      "很严重"
+    ],
+    "is_crc_core": true,
+    "source_version": "NCI PRO-CTCAE v1.0 Simplified Chinese (2025-02-24)",
+    "license": "Public Domain (US NCI)"
+  }
+}

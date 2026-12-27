@@ -1,0 +1,26 @@
+{
+  "$id": "urn:ai-medical-data-hub:schema:icd11-code:v1",
+  "title": "WHO ICD-11 MMS Chapter 26 Traditional Medicine (TM1) & Oncology Code Record (icd11_code.v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "icd11_code",
+    "description_en",
+    "chapter_group",
+    "is_tm1",
+    "is_crc",
+    "source_ref",
+    "license"
+  ],
+  "properties": {
+    "schema": { "type": "string", "const": "icd11_code.v1" },
+    "icd11_code": { "type": "string" },
+    "description_en": { "type": "string" },
+    "chapter_group": { "type": "string", "enum": ["TM1_DISORDER_OR_PATTERN", "TM1_HERBAL_HARM_PL01", "CRC_NEOPLASM_2B90"] },
+    "is_tm1": { "type": "boolean" },
+    "is_crc": { "type": "boolean" },
+    "source_ref": { "type": "string" },
+    "license": { "type": "string" }
+  }
+}

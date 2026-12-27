@@ -1,0 +1,42 @@
+{
+  "$id": "urn:ai-medical-data-hub:schema:ctcae-full-term:v1",
+  "title": "NCI CTCAE v5.0 & v6.0 Full Oncology Toxicity Term (ctcae_full_term.v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "term_id",
+    "ctcae_term",
+    "meddra_v5_code",
+    "meddra_v6_code",
+    "soc",
+    "grade_1",
+    "grade_2",
+    "grade_3",
+    "grade_4",
+    "grade_5",
+    "definition",
+    "in_v5",
+    "in_v6",
+    "is_crc_core",
+    "license"
+  ],
+  "properties": {
+    "schema": { "type": "string", "const": "ctcae_full_term.v1" },
+    "term_id": { "type": "string" },
+    "ctcae_term": { "type": "string" },
+    "meddra_v5_code": { "type": "string" },
+    "meddra_v6_code": { "type": "string" },
+    "soc": { "type": "string" },
+    "grade_1": { "type": "string" },
+    "grade_2": { "type": "string" },
+    "grade_3": { "type": "string" },
+    "grade_4": { "type": "string" },
+    "grade_5": { "type": "string" },
+    "definition": { "type": "string" },
+    "in_v5": { "type": "boolean" },
+    "in_v6": { "type": "boolean" },
+    "is_crc_core": { "type": "boolean" },
+    "license": { "type": "string" }
+  }
+}

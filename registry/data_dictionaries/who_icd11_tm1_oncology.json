@@ -1,0 +1,87 @@
+{
+  "dictionary_id": "who_icd11_tm1_oncology",
+  "dataset_id": "who-icd-11-26-tm1-tm2",
+  "title": "WHO ICD-11 第 26 章传统医学病证（TM1 478 码）与结直肠癌 2B90–2B93 编码字典",
+  "file_path": "db/packs/crc-tcm/clinical_standards/who_icd11_tm1_oncology.jsonl",
+  "sqlite_table": "who_icd11_tm1_oncology",
+  "format": "jsonl",
+  "encoding": "utf-8",
+  "license": "CC BY-ND 3.0 IGO (WHO ICD-11 Reference)",
+  "primary_key": "icd11_code",
+  "join_keys": {
+    "icd11_code": "ontology_alignment.disease_anchors.icd11_western / WHO ICD-11 TM1"
+  },
+  "fields": [
+    {
+      "name": "schema",
+      "type": "const(icd11_code.v1)",
+      "nullable": false,
+      "desc": "遵循 schemas/icd11_code.schema.json"
+    },
+    {
+      "name": "icd11_code",
+      "type": "string",
+      "nullable": false,
+      "desc": "WHO ICD-11 MMS 标准编码"
+    },
+    {
+      "name": "description_en",
+      "type": "string",
+      "nullable": false,
+      "desc": "官方英文编码描述"
+    },
+    {
+      "name": "chapter_group",
+      "type": "enum(TM1_DISORDER_OR_PATTERN|TM1_HERBAL_HARM_PL01|CRC_NEOPLASM_2B90)",
+      "nullable": false,
+      "desc": "编码章节归属（TM1 病证 / PL01 传统药物损伤 / 2B90 结直肠肿瘤）"
+    },
+    {
+      "name": "is_tm1",
+      "type": "boolean",
+      "nullable": false,
+      "desc": "是否属于第 26 章传统医学 TM1"
+    },
+    {
+      "name": "is_crc",
+      "type": "boolean",
+      "nullable": false,
+      "desc": "是否属于结直肠癌肿瘤编码"
+    },
+    {
+      "name": "source_ref",
+      "type": "string",
+      "nullable": false,
+      "desc": "WHO ICD-11 章节出处"
+    },
+    {
+      "name": "license",
+      "type": "string",
+      "nullable": false,
+      "desc": "WHO 协议声明"
+    }
+  ],
+  "known_trap_ids": [],
+  "schema_ref": "schemas/icd11_code.schema.json",
+  "sqlite_columns": [
+    "icd11_code",
+    "description_en",
+    "chapter_group",
+    "is_tm1",
+    "is_crc",
+    "source_ref",
+    "license"
+  ],
+  "row_count": 510,
+  "sha256": "6e9e76274252b2ac29d02799eb9a9c1be45a8519bbaf3ac132003cfa1275b774",
+  "sample_record": {
+    "schema": "icd11_code.v1",
+    "icd11_code": "PL01",
+    "description_en": "Complementary or traditional medicines associated with injury or harm in therapeutic use",
+    "chapter_group": "TM1_HERBAL_HARM_PL01",
+    "is_tm1": true,
+    "is_crc": false,
+    "source_ref": "WHO ICD-11 MMS Chapter 26 Traditional Medicine Module I (TM1)",
+    "license": "CC BY-ND 3.0 IGO (WHO ICD-11 Reference)"
+  }
+}

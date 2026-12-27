@@ -1,0 +1,28 @@
+{
+  "$id": "urn:ai-medical-data-hub:schema:classical-formula-item:v1",
+  "title": "Structured Classical Chinese Herbal Formula Ingredient with ChP Dosage & Jun-Chen-Zuo-Shi Role (classical_formula_item.v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "row_id",
+    "formula_name",
+    "herb_standard_name",
+    "verified_dose",
+    "dose_unit",
+    "jun_chen_zuo_shi",
+    "source_doi",
+    "license"
+  ],
+  "properties": {
+    "schema": { "type": "string", "const": "classical_formula_item.v1" },
+    "row_id": { "type": "string" },
+    "formula_name": { "type": "string" },
+    "herb_standard_name": { "type": "string" },
+    "verified_dose": { "type": "string" },
+    "dose_unit": { "type": "string" },
+    "jun_chen_zuo_shi": { "type": "string" },
+    "source_doi": { "type": "string" },
+    "license": { "type": "string" }
+  }
+}

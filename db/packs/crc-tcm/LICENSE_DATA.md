@@ -47,3 +47,26 @@
 
 - **`pharmacology_links/crc_pharmacology_kg.tsv`**：整合自公开学术数据库 **SymMap 2.0**（`SMDE07348` `MeSH:D015179` & `SMDE07339` `MeSH:D003110`）、**CancerHSP v1.3**（肠癌细胞系实测 `IC50/ED50` 活性）与 **TCMIO**（肿瘤免疫靶点与中国药典复方关联），遵循上游开放学术研究协议（`Academic-Open`，须引用各自原始数据库文献）。
 - **`pharmacology_links/crc_microbiome_kg.tsv`**：基于本包 3,642 篇 PubMed 公开题录与 727 条 `IF>=10` 机制问题，对齐 `MeSH:D015179`（`GMrepo v3` 表型锚点）与 `gutMGene v2.0` 肠道菌–代谢物–宿主通路轴构建，每条边绑定精确 `PMID/DOI`，遵循 **`CC BY 4.0`**。
+
+## 7. 肿瘤随访与不良事件全量官方标准（`nci_pro_ctcae_zh_cn.jsonl` & `nci_ctcae_v5_v6_full.jsonl`）— `Public Domain (US NCI)`
+
+- **`clinical_standards/nci_pro_ctcae_zh_cn.jsonl`**：解析自美国国家癌症研究所（US NCI）官方发布的 **PRO-CTCAE v1.0 Simplified Chinese (2025-02-24)** 肿瘤患者自报告随访量表（80 症状组 / 124 条官方问句，含 30 组结直肠癌核心随访标记），属美国联邦政府公共领域作品（`Public Domain`）。
+- **`clinical_standards/nci_ctcae_v5_v6_full.jsonl`**：合并自 US NCI 官方 **CTCAE v5.0**（837 项）与 **CTCAE v6.0**（850 项）全量肿瘤不良事件 1–5 级分级与 MedDRA 跨版本映射表（897 项），属公共领域作品（`Public Domain`）。
+
+## 8. 中药审方修复规则与 174 首经典名方（`tcm_rx_safety_repair_rules.jsonl` & `classical_formulas_174.jsonl`）— `CC BY 4.0`
+
+- **`clinical_standards/tcm_rx_safety_repair_rules.jsonl`**：编译自 Zenodo 开源项目 `10.5281/zenodo.25154944`（2026，中国药典 2020/2025 一部 115 条安全规则、30 条毒性剂量核验、155 条炮制别名毒变与 42 组同类功效替代修复组），遵循 **`CC BY 4.0`**，使用须保留原始 DOI 署名。
+- **`classics_rag/classical_formulas_174.jsonl`**：编译自 ScienceDB 开源数据集 `10.57760/sciencedb.25857`（2025，174 首经典名方 1,249 条规范药味、核对剂量与君臣佐使标注），遵循 **`CC BY 4.0`**。
+
+## 9. WHO ICD-11 传统医学与肿瘤编码（`who_icd11_tm1_oncology.jsonl`）— `CC BY-ND 3.0 IGO`
+
+- **`clinical_standards/who_icd11_tm1_oncology.jsonl`**：提取自世界卫生组织（WHO）官方 **ICD-11 MMS** 第 26 章传统医学模块 I（TM1 478 条病证与 `PL01` 传统药物不良事件码）及第 2 章结直肠恶性肿瘤编码（`2B90–2B93` 共 32 条），严格保留官方英文编码与原始描述，遵循 WHO **`CC BY-ND 3.0 IGO`** 参考规范（不得篡改官方编码定义）。
+
+## 10. 肿瘤药物安全/药物基因组学融合库与肠癌循证锚点（`oncology_drug_safety_pgx.jsonl` & `crc_clinical_evidence_anchors.jsonl`）— 逐记录分层授权
+
+- **`clinical_standards/oncology_drug_safety_pgx.jsonl`**：每条记录通过 `license` 字段精确声明上游协议：
+  - `openfda_label_atc`（16 药）、`nih_livertox_dili`（54 条）、`fda_dilirank_dilist`（14 条）：`Public Domain (US FDA / US NIH)`；
+  - `clinpgx_pgx`（733 条 CRC/CYP450 注释）：**`CC BY-SA 4.0`**（ClinPGx / PharmGKB，衍生再分发须保留相同共享条款与署名）；
+  - `ddinter2_major_ddi`（493 条 CRC 核心方案 Major DDI）：**`CC BY-NC 4.0 / Academic Open`**（仅限非商业学术研究并引用 DDInter 2.0）。
+- **`clinical_cases/crc_clinical_evidence_anchors.jsonl`**：包含 ClinicalTrials.gov 82 项注册试验（`Public Domain`）、PMC Open Access 203 篇结直肠癌中医药循证研究与 18 篇 `dev70` 病例报告锚点（`CC BY 4.0`，并硬性排除全部 12 篇 `eval30` 盲测病例，保证零数据泄漏）。
+

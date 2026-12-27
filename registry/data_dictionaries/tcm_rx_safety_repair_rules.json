@@ -1,0 +1,130 @@
+{
+  "dictionary_id": "tcm_rx_safety_repair_rules",
+  "dataset_id": "zenodo-2026-tcm-rx-safety-repair",
+  "title": "中国药典 115 条中药审方规则、毒性极量、155 炮制别名与 42 替代修复组字典",
+  "file_path": "db/packs/crc-tcm/clinical_standards/tcm_rx_safety_repair_rules.jsonl",
+  "sqlite_table": "tcm_rx_safety_repair_rules",
+  "format": "jsonl",
+  "encoding": "utf-8",
+  "license": "CC BY 4.0",
+  "primary_key": "record_id",
+  "join_keys": {
+    "subject_herb": "tcm_safety_interactions.tcm_canonical / classical_formulas_174.herb_standard_name",
+    "object_or_canonical": "tcm_safety_interactions.partner_entity"
+  },
+  "fields": [
+    {
+      "name": "schema",
+      "type": "const(tcm_rx_safety_repair.v1)",
+      "nullable": false,
+      "desc": "遵循 schemas/tcm_rx_safety_repair.schema.json"
+    },
+    {
+      "name": "record_id",
+      "type": "string",
+      "nullable": false,
+      "desc": "药典审方与修复记录唯一主键"
+    },
+    {
+      "name": "record_kind",
+      "type": "enum(safety_rule|dose_verification|herb_alias|substitution_group)",
+      "nullable": false,
+      "desc": "记录子类型（安全规则/剂量核验/炮制别名/功效替代组）"
+    },
+    {
+      "name": "rule_type",
+      "type": "string",
+      "nullable": false,
+      "desc": "细分规则类别"
+    },
+    {
+      "name": "subject_herb",
+      "type": "string",
+      "nullable": false,
+      "desc": "主体中药、别名或功效组名"
+    },
+    {
+      "name": "object_or_canonical",
+      "type": "string",
+      "nullable": false,
+      "desc": "配伍药、药典标准名或替代成员列表"
+    },
+    {
+      "name": "trigger_or_processing",
+      "type": "string",
+      "nullable": false,
+      "desc": "触发条件、药典剂量范围或炮制方式"
+    },
+    {
+      "name": "dose_max_g",
+      "type": "string",
+      "nullable": false,
+      "desc": "最大日剂量上限（克）"
+    },
+    {
+      "name": "action_or_strength",
+      "type": "string",
+      "nullable": false,
+      "desc": "审方处置动作、核验结论或替代强度"
+    },
+    {
+      "name": "risk_or_toxicity",
+      "type": "string",
+      "nullable": false,
+      "desc": "风险档位、毒性等级或炮制毒性增减标记"
+    },
+    {
+      "name": "evidence_text",
+      "type": "string",
+      "nullable": false,
+      "desc": "药典依据原文或替代机理说明"
+    },
+    {
+      "name": "source_ref",
+      "type": "string",
+      "nullable": false,
+      "desc": "中国药典页码与 Zenodo DOI 溯源"
+    },
+    {
+      "name": "license",
+      "type": "string",
+      "nullable": false,
+      "desc": "开源许可"
+    }
+  ],
+  "known_trap_ids": [
+    "TRAP-013"
+  ],
+  "schema_ref": "schemas/tcm_rx_safety_repair.schema.json",
+  "sqlite_columns": [
+    "record_id",
+    "record_kind",
+    "rule_type",
+    "subject_herb",
+    "object_or_canonical",
+    "trigger_or_processing",
+    "dose_max_g",
+    "action_or_strength",
+    "risk_or_toxicity",
+    "evidence_text",
+    "source_ref",
+    "license"
+  ],
+  "row_count": 342,
+  "sha256": "de9386ede6f9ce7b83f975448d32794e776ad4ea19133e8e3ec74e1cc3a8be2b",
+  "sample_record": {
+    "schema": "tcm_rx_safety_repair.v1",
+    "record_id": "ZSR-RULE-001",
+    "record_kind": "safety_rule",
+    "rule_type": "药药配伍",
+    "subject_herb": "甘草",
+    "object_or_canonical": "甘遂",
+    "trigger_or_processing": "同方共用",
+    "dose_max_g": "",
+    "action_or_strength": "禁用",
+    "risk_or_toxicity": "B_监护使用",
+    "evidence_text": "本草明言十八反 藻戟遂芫俱战草",
+    "source_ref": "中国药典2020一部 凡例 | Zenodo:10.5281/zenodo.25154944 (ChP 2020/2025 Rule-Based TCM Rx Repair)",
+    "license": "CC BY 4.0"
+  }
+}

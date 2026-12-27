@@ -1,0 +1,36 @@
+{
+  "$id": "urn:ai-medical-data-hub:schema:tcm-rx-safety-repair:v1",
+  "title": "Pan-TCM Pharmacopoeia Safety Rule, Processing Alias & Substitution Repair Record (tcm_rx_safety_repair.v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "record_id",
+    "record_kind",
+    "rule_type",
+    "subject_herb",
+    "object_or_canonical",
+    "trigger_or_processing",
+    "dose_max_g",
+    "action_or_strength",
+    "risk_or_toxicity",
+    "evidence_text",
+    "source_ref",
+    "license"
+  ],
+  "properties": {
+    "schema": { "type": "string", "const": "tcm_rx_safety_repair.v1" },
+    "record_id": { "type": "string" },
+    "record_kind": { "type": "string", "enum": ["safety_rule", "dose_verification", "herb_alias", "substitution_group"] },
+    "rule_type": { "type": "string" },
+    "subject_herb": { "type": "string" },
+    "object_or_canonical": { "type": "string" },
+    "trigger_or_processing": { "type": "string" },
+    "dose_max_g": { "type": "string" },
+    "action_or_strength": { "type": "string" },
+    "risk_or_toxicity": { "type": "string" },
+    "evidence_text": { "type": "string" },
+    "source_ref": { "type": "string" },
+    "license": { "type": "string" }
+  }
+}

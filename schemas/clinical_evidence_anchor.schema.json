@@ -1,0 +1,34 @@
+{
+  "$id": "urn:ai-medical-data-hub:schema:clinical-evidence-anchor:v1",
+  "title": "CRC + TCM Clinical Trial, Peer-Reviewed Study & Dev-Only Case Report Evidence Anchor (clinical_evidence_anchor.v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "evidence_id",
+    "evidence_type",
+    "registry_or_pmcid",
+    "pmid_or_status",
+    "year_or_start",
+    "title",
+    "interventions",
+    "outcomes_or_toxicities",
+    "split_guard",
+    "source_url",
+    "license"
+  ],
+  "properties": {
+    "schema": { "type": "string", "const": "clinical_evidence_anchor.v1" },
+    "evidence_id": { "type": "string" },
+    "evidence_type": { "type": "string", "enum": ["clinicaltrials_nct", "pmc_oa_study", "pmc_oa_case_dev70"] },
+    "registry_or_pmcid": { "type": "string" },
+    "pmid_or_status": { "type": "string" },
+    "year_or_start": { "type": "string" },
+    "title": { "type": "string" },
+    "interventions": { "type": "string" },
+    "outcomes_or_toxicities": { "type": "string" },
+    "split_guard": { "type": "string", "enum": ["open_registry", "open_evidence", "dev70_disjoint_from_eval30"] },
+    "source_url": { "type": "string" },
+    "license": { "type": "string" }
+  }
+}

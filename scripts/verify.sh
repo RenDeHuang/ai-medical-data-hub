@@ -144,13 +144,14 @@ for req in \
   docs/sops/SOP-01_DATA_INTAKE_AND_QA.md \
   docs/sops/SOP-02_CRC_TOPIC_ANALYSIS.md \
   docs/sops/SOP-03_STORAGE_AND_RELEASE.md \
-  docs/sops/SOP-04_COMPLIANCE_AND_PRIVACY.md; do
+  docs/sops/SOP-04_COMPLIANCE_AND_PRIVACY.md \
+  docs/sops/SOP-05_DATA_CURATION_AND_DUAL_COMPILATION.md; do
   if [ ! -f "$req" ]; then
     echo "[FAIL] Required governance/SSOT file missing: $req"
     exit 1
   fi
 done
-echo "[PASS] All 25 required SSOT, governance, SOP, Skill, and whitepaper files present."
+echo "[PASS] All 26 required SSOT, governance, SOP, Skill, and whitepaper files present."
 
 echo "=== [5/7] Privacy, Local-Path & Copyrighted-PDF Leak Scan ==="
 python3 - <<'PY'

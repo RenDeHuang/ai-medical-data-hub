@@ -186,6 +186,36 @@
       "left": "crc_master_rule_cards (IF symptoms/tongue/pulse/labs -> THEN formula/add/remove)",
       "right": "syndromes + crc_guideline_anchors + ctcae_grades",
       "purpose": "将名医随证加减规则卡种子库与临床专家勾选审校表直连至多智能体动态调方引擎"
+    },
+    {
+      "bridge_id": "pro_ctcae_zh_to_ctcae_v5_v6",
+      "left": "nci_pro_ctcae_zh_cn (symptom_term_en, symptom_term_zh, is_crc_core)",
+      "right": "nci_ctcae_v5_v6_full (ctcae_term, meddra_v5_code, meddra_v6_code) + ctcae_grades",
+      "purpose": "将 124 条官方简体中文患者自报告随访问句精准桥接至 CTCAE v5.0/v6.0 全量肿瘤不良事件临床分级与 MedDRA 编码"
+    },
+    {
+      "bridge_id": "rx_safety_repair_to_formulas_and_interactions",
+      "left": "tcm_rx_safety_repair_rules (subject_herb, object_or_canonical, record_kind)",
+      "right": "tcm_safety_interactions.tcm_canonical + classical_formulas_174.herb_standard_name",
+      "purpose": "打通 155 条饮片炮制别名毒变、115 条药典审方规则、42 组功效替代修复组与 174 首经典名方君臣佐使结构"
+    },
+    {
+      "bridge_id": "who_icd11_tm1_to_crc_syndromes",
+      "left": "who_icd11_tm1_oncology (icd11_code, chapter_group: TM1 / PL01 / 2B90-2B93)",
+      "right": "syndromes.name + ontology_alignment.disease_anchors",
+      "purpose": "提供国际论文与 NAR 数据库通用的 WHO ICD-11 中西医双重编码与 PL01 中药不良事件编码标准"
+    },
+    {
+      "bridge_id": "oncology_drug_safety_pgx_to_tcm_safety",
+      "left": "oncology_drug_safety_pgx (drug_or_herb, partner_or_gene, who_atc_codes, source_domain)",
+      "right": "tcm_safety_interactions (partner_entity, molecular_refs) + crc_pharmacology_kg",
+      "purpose": "将 OpenFDA 黑框警告/ATC、NIH LiverTox、FDA DILIrank、ClinPGx 药物基因组学(DPYD/UGT1A1/CYP450)与 DDInter2 Major DDI 接入中西药联合审方门禁"
+    },
+    {
+      "bridge_id": "clinical_evidence_anchors_eval30_isolation",
+      "left": "crc_clinical_evidence_anchors (split_guard: open_registry|open_evidence|dev70_disjoint_from_eval30)",
+      "right": "crc_literature.pmid + 04_eval_only/pmc_oa_crc_case_reports_eval30 (overlap = 0)",
+      "purpose": "为智能体 Linked Evidence 提供 303 条注册临床试验、PMC-OA 研究与 Dev70 病例引用，并硬性隔离 Eval30 盲测集"
     }
   ],
   "materialized_l0_tables": [
@@ -350,6 +380,77 @@
         "rule_id",
         "syndrome",
         "then_formula"
+      ]
+    },
+    {
+      "sqlite_table": "nci_pro_ctcae_zh_cn",
+      "dictionary_id": "nci_pro_ctcae_zh_cn",
+      "pillar": "guidelines-and-standards",
+      "primary_join_keys": [
+        "pro_item_id",
+        "symptom_term_en",
+        "symptom_term_zh"
+      ]
+    },
+    {
+      "sqlite_table": "nci_ctcae_v5_v6_full",
+      "dictionary_id": "nci_ctcae_v5_v6_full",
+      "pillar": "guidelines-and-standards",
+      "primary_join_keys": [
+        "term_id",
+        "ctcae_term",
+        "meddra_v5_code",
+        "meddra_v6_code"
+      ]
+    },
+    {
+      "sqlite_table": "tcm_rx_safety_repair_rules",
+      "dictionary_id": "tcm_rx_safety_repair_rules",
+      "pillar": "guidelines-and-standards",
+      "primary_join_keys": [
+        "record_id",
+        "subject_herb",
+        "object_or_canonical"
+      ]
+    },
+    {
+      "sqlite_table": "classical_formulas_174",
+      "dictionary_id": "classical_formulas_174",
+      "pillar": "classics-and-knowledge",
+      "primary_join_keys": [
+        "row_id",
+        "formula_name",
+        "herb_standard_name"
+      ]
+    },
+    {
+      "sqlite_table": "who_icd11_tm1_oncology",
+      "dictionary_id": "who_icd11_tm1_oncology",
+      "pillar": "guidelines-and-standards",
+      "primary_join_keys": [
+        "icd11_code",
+        "chapter_group"
+      ]
+    },
+    {
+      "sqlite_table": "oncology_drug_safety_pgx",
+      "dictionary_id": "oncology_drug_safety_pgx",
+      "pillar": "pharmacology-and-omics",
+      "primary_join_keys": [
+        "safety_record_id",
+        "drug_or_herb",
+        "partner_or_gene",
+        "who_atc_codes"
+      ]
+    },
+    {
+      "sqlite_table": "crc_clinical_evidence_anchors",
+      "dictionary_id": "crc_clinical_evidence_anchors",
+      "pillar": "clinical-datasets",
+      "primary_join_keys": [
+        "evidence_id",
+        "registry_or_pmcid",
+        "split_guard"
       ]
     }
   ]

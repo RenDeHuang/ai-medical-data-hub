@@ -1,0 +1,153 @@
+{
+  "dictionary_id": "nci_ctcae_v5_v6_full",
+  "dataset_id": "nci-ctcae-v5-v6-full",
+  "title": "NCI CTCAE v5.0 & v6.0 全量肿瘤不良事件分级与 MedDRA 编码字典",
+  "file_path": "db/packs/crc-tcm/clinical_standards/nci_ctcae_v5_v6_full.jsonl",
+  "sqlite_table": "nci_ctcae_v5_v6_full",
+  "format": "jsonl",
+  "encoding": "utf-8",
+  "license": "Public Domain (US NCI)",
+  "primary_key": "term_id",
+  "join_keys": {
+    "ctcae_term": "ctcae_grades.ctcae_term / nci_pro_ctcae_zh_cn.symptom_term_en",
+    "meddra_v5_code": "MedDRA v20.1 LLT",
+    "meddra_v6_code": "MedDRA v28.0 LLT"
+  },
+  "fields": [
+    {
+      "name": "schema",
+      "type": "const(ctcae_full_term.v1)",
+      "nullable": false,
+      "desc": "遵循 schemas/ctcae_full_term.schema.json"
+    },
+    {
+      "name": "term_id",
+      "type": "string",
+      "nullable": false,
+      "desc": "CTCAE 合并术语唯一主键"
+    },
+    {
+      "name": "ctcae_term",
+      "type": "string",
+      "nullable": false,
+      "desc": "CTCAE 标准英文不良事件名称"
+    },
+    {
+      "name": "meddra_v5_code",
+      "type": "string",
+      "nullable": false,
+      "desc": "CTCAE v5.0 对应 MedDRA v20.1 编码"
+    },
+    {
+      "name": "meddra_v6_code",
+      "type": "string",
+      "nullable": false,
+      "desc": "CTCAE v6.0 对应 MedDRA v28.0 编码"
+    },
+    {
+      "name": "soc",
+      "type": "string",
+      "nullable": false,
+      "desc": "系统器官分类 (MedDRA SOC)"
+    },
+    {
+      "name": "grade_1",
+      "type": "string",
+      "nullable": false,
+      "desc": "1 级轻度标准"
+    },
+    {
+      "name": "grade_2",
+      "type": "string",
+      "nullable": false,
+      "desc": "2 级中度标准"
+    },
+    {
+      "name": "grade_3",
+      "type": "string",
+      "nullable": false,
+      "desc": "3 级重度标准"
+    },
+    {
+      "name": "grade_4",
+      "type": "string",
+      "nullable": false,
+      "desc": "4 级危及生命标准"
+    },
+    {
+      "name": "grade_5",
+      "type": "string",
+      "nullable": false,
+      "desc": "5 级死亡标准"
+    },
+    {
+      "name": "definition",
+      "type": "string",
+      "nullable": false,
+      "desc": "官方临床定义"
+    },
+    {
+      "name": "in_v5",
+      "type": "boolean",
+      "nullable": false,
+      "desc": "是否收录于 CTCAE v5.0"
+    },
+    {
+      "name": "in_v6",
+      "type": "boolean",
+      "nullable": false,
+      "desc": "是否收录于 CTCAE v6.0"
+    },
+    {
+      "name": "is_crc_core",
+      "type": "boolean",
+      "nullable": false,
+      "desc": "是否为结直肠癌 28 项高频核心毒副反应"
+    },
+    {
+      "name": "license",
+      "type": "string",
+      "nullable": false,
+      "desc": "公共领域协议"
+    }
+  ],
+  "known_trap_ids": [],
+  "schema_ref": "schemas/ctcae_full_term.schema.json",
+  "sqlite_columns": [
+    "term_id",
+    "ctcae_term",
+    "meddra_v5_code",
+    "meddra_v6_code",
+    "soc",
+    "grade_1",
+    "grade_2",
+    "grade_3",
+    "grade_4",
+    "grade_5",
+    "definition",
+    "in_v5",
+    "in_v6",
+    "is_crc_core",
+    "license"
+  ],
+  "row_count": 897,
+  "sha256": "bc0ee634acbfdb1f62e6e36801c5734dcd6ffcf7dcd68dc5ef1b9cc24b2d537b",
+  "sample_record": {
+    "schema": "ctcae_full_term.v1",
+    "term_id": "CTCAE-0001",
+    "ctcae_term": "Abdominal distension",
+    "meddra_v5_code": "10000060",
+    "meddra_v6_code": "10000060",
+    "soc": "Gastrointestinal disorders",
+    "grade_1": "Asymptomatic; clinical or diagnostic observations only; intervention not indicated",
+    "grade_2": "Symptomatic; limiting instrumental ADL or mild/moderate impact on age-appropriate normal daily activity (pediatric)",
+    "grade_3": "Severe discomfort; limiting self-care ADL or severe impact on age-appropriate normal daily activity (pediatric)",
+    "grade_4": "-",
+    "grade_5": "-",
+    "definition": "A disorder characterized by swelling of the abdomen.",
+    "in_v5": true,
+    "in_v6": true,
+    "is_crc_core": false,
+    "license": "Public Domain (US NCI)"
+  }
+}

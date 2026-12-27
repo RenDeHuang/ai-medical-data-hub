@@ -1,0 +1,34 @@
+{
+  "$id": "urn:ai-medical-data-hub:schema:pro-ctcae-item:v1",
+  "title": "NCI PRO-CTCAE v1.0 Simplified Chinese Patient Follow-up Item (pro_ctcae_item.v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "pro_item_id",
+    "item_number",
+    "symptom_term_en",
+    "symptom_term_zh",
+    "sub_id",
+    "attribute_type",
+    "question_zh",
+    "options_zh",
+    "is_crc_core",
+    "source_version",
+    "license"
+  ],
+  "properties": {
+    "schema": { "type": "string", "const": "pro_ctcae_item.v1" },
+    "pro_item_id": { "type": "string" },
+    "item_number": { "type": "integer" },
+    "symptom_term_en": { "type": "string" },
+    "symptom_term_zh": { "type": "string" },
+    "sub_id": { "type": "string" },
+    "attribute_type": { "type": "string", "enum": ["frequency", "severity", "interference", "amount", "presence", "other"] },
+    "question_zh": { "type": "string" },
+    "options_zh": { "type": "array", "items": { "type": "string" } },
+    "is_crc_core": { "type": "boolean" },
+    "source_version": { "type": "string" },
+    "license": { "type": "string" }
+  }
+}

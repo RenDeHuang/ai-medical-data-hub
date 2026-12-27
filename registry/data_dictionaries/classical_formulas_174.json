@@ -1,0 +1,96 @@
+{
+  "dictionary_id": "classical_formulas_174",
+  "dataset_id": "174",
+  "title": "174 首经典名方规范化药味、药典核对剂量与君臣佐使配伍字典",
+  "file_path": "db/packs/crc-tcm/classics_rag/classical_formulas_174.jsonl",
+  "sqlite_table": "classical_formulas_174",
+  "format": "jsonl",
+  "encoding": "utf-8",
+  "license": "CC BY 4.0",
+  "primary_key": "row_id",
+  "join_keys": {
+    "formula_name": "crc_guideline_anchors.classical_formulas_csv / crc_master_rule_cards.then_formula",
+    "herb_standard_name": "tcm_rx_safety_repair_rules.subject_herb / crc_pharmacology_kg.head"
+  },
+  "fields": [
+    {
+      "name": "schema",
+      "type": "const(classical_formula_item.v1)",
+      "nullable": false,
+      "desc": "遵循 schemas/classical_formula_item.schema.json"
+    },
+    {
+      "name": "row_id",
+      "type": "string",
+      "nullable": false,
+      "desc": "名方药味行唯一主键"
+    },
+    {
+      "name": "formula_name",
+      "type": "string",
+      "nullable": false,
+      "desc": "经典名方标准名称"
+    },
+    {
+      "name": "herb_standard_name",
+      "type": "string",
+      "nullable": false,
+      "desc": "规范化中药标准名"
+    },
+    {
+      "name": "verified_dose",
+      "type": "string",
+      "nullable": false,
+      "desc": "核对后的中药剂量数值"
+    },
+    {
+      "name": "dose_unit",
+      "type": "string",
+      "nullable": false,
+      "desc": "核对后的剂量单位（克/枚/毫升等）"
+    },
+    {
+      "name": "jun_chen_zuo_shi",
+      "type": "string",
+      "nullable": false,
+      "desc": "方剂配伍地位（君/臣/佐/使）"
+    },
+    {
+      "name": "source_doi",
+      "type": "string",
+      "nullable": false,
+      "desc": "ScienceDB DOI (10.57760/sciencedb.25857)"
+    },
+    {
+      "name": "license",
+      "type": "string",
+      "nullable": false,
+      "desc": "开源许可"
+    }
+  ],
+  "known_trap_ids": [],
+  "schema_ref": "schemas/classical_formula_item.schema.json",
+  "sqlite_columns": [
+    "row_id",
+    "formula_name",
+    "herb_standard_name",
+    "verified_dose",
+    "dose_unit",
+    "jun_chen_zuo_shi",
+    "source_doi",
+    "license"
+  ],
+  "row_count": 1249,
+  "sha256": "ea22c6cc38ed14af45457f1ec6253df5f3a30f3bca3068db9005b9d7d2144b43",
+  "sample_record": {
+    "schema": "classical_formula_item.v1",
+    "row_id": "CF174-0011",
+    "formula_name": "安宫牛黄丸",
+    "herb_standard_name": "蜂蜜",
+    "verified_dose": "",
+    "dose_unit": "",
+    "jun_chen_zuo_shi": "使",
+    "source_doi": "10.57760/sciencedb.25857",
+    "license": "CC BY 4.0"
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""compile_db.py — v3.0 SSOT Compiler for TCM-CRC AI Data Hub.
+"""compile_db.py — v3.4.0 SSOT Compiler for TCM-CRC AI Data Hub.
 
 Reads SSOT strictly from:
   - hub-manifest.json
@@ -11,8 +11,8 @@ Reads SSOT strictly from:
   - db/packs/crc-tcm/*
 
 Outputs (deterministic, compiled, read-only):
-  - db/tcm_ai_hub.sqlite (19 relational tables + 10 FTS5 virtual tables)
-  - db/packs/crc-tcm/README.md (compiled L0 table & schema manifest)
+  - db/tcm_ai_hub.sqlite (24 materialized core tables + 4 governance tables + 19 FTS5 virtual tables)
+  - db/packs/crc-tcm/README.md (compiled L0/L1/L2 table & schema manifest)
   - db/catalog_tcm.jsonl (backwards-compatible flat view)
   - docs/generated/*.md
   - docs/AI_TASKS_INDEX.md, docs/DATA_TAXONOMY.md, docs/TCM_ACCESS_AND_EHR_INDEX.md
@@ -320,7 +320,7 @@ def build_sqlite(
     );
     CREATE VIRTUAL TABLE crc_lit_fts USING fts5(
         pmid, study_type, modalities, question, title, mesh,
-        content='crc_literature', content_rowid='rowid'
+        content='crc_literature', content_rowid='rowid', detail='column'
     );
 
     CREATE TABLE crc_if10_questions (
@@ -428,7 +428,7 @@ def build_sqlite(
     );
     CREATE VIRTUAL TABLE crc_pharmacology_kg_fts USING fts5(
         triple_id, head, head_type, relation, tail, tail_type, evidence, crc_anchor, source,
-        content='crc_pharmacology_kg', content_rowid='rowid'
+        content='crc_pharmacology_kg', content_rowid='rowid', detail='column'
     );
 
     CREATE TABLE crc_microbiome_kg (
@@ -512,6 +512,130 @@ def build_sqlite(
         rule_id, physician, disease_stage, treatment_phase, syndrome,
         if_symptoms_csv, if_labs, then_formula, add_herbs_csv, contraindications,
         content='crc_master_rule_cards', content_rowid='rowid'
+    );
+
+    CREATE TABLE nci_pro_ctcae_zh_cn (
+        pro_item_id TEXT PRIMARY KEY,
+        item_number INTEGER NOT NULL,
+        symptom_term_en TEXT NOT NULL,
+        symptom_term_zh TEXT NOT NULL,
+        sub_id TEXT NOT NULL,
+        attribute_type TEXT NOT NULL,
+        question_zh TEXT NOT NULL,
+        options_zh_json TEXT NOT NULL,
+        is_crc_core INTEGER NOT NULL,
+        source_version TEXT NOT NULL,
+        license TEXT NOT NULL
+    );
+    CREATE VIRTUAL TABLE nci_pro_ctcae_fts USING fts5(
+        pro_item_id, symptom_term_en, symptom_term_zh, question_zh,
+        content='nci_pro_ctcae_zh_cn', content_rowid='rowid'
+    );
+
+    CREATE TABLE nci_ctcae_v5_v6_full (
+        term_id TEXT PRIMARY KEY,
+        ctcae_term TEXT NOT NULL,
+        meddra_v5_code TEXT NOT NULL,
+        meddra_v6_code TEXT NOT NULL,
+        soc TEXT NOT NULL,
+        grade_1 TEXT NOT NULL,
+        grade_2 TEXT NOT NULL,
+        grade_3 TEXT NOT NULL,
+        grade_4 TEXT NOT NULL,
+        grade_5 TEXT NOT NULL,
+        definition TEXT NOT NULL,
+        in_v5 INTEGER NOT NULL,
+        in_v6 INTEGER NOT NULL,
+        is_crc_core INTEGER NOT NULL,
+        license TEXT NOT NULL
+    );
+    CREATE VIRTUAL TABLE nci_ctcae_full_fts USING fts5(
+        term_id, ctcae_term, soc, definition,
+        content='nci_ctcae_v5_v6_full', content_rowid='rowid'
+    );
+
+    CREATE TABLE tcm_rx_safety_repair_rules (
+        record_id TEXT PRIMARY KEY,
+        record_kind TEXT NOT NULL,
+        rule_type TEXT NOT NULL,
+        subject_herb TEXT NOT NULL,
+        object_or_canonical TEXT NOT NULL,
+        trigger_or_processing TEXT NOT NULL,
+        dose_max_g TEXT NOT NULL,
+        action_or_strength TEXT NOT NULL,
+        risk_or_toxicity TEXT NOT NULL,
+        evidence_text TEXT NOT NULL,
+        source_ref TEXT NOT NULL,
+        license TEXT NOT NULL
+    );
+    CREATE VIRTUAL TABLE tcm_rx_safety_repair_fts USING fts5(
+        record_id, record_kind, rule_type, subject_herb, object_or_canonical, evidence_text,
+        content='tcm_rx_safety_repair_rules', content_rowid='rowid'
+    );
+
+    CREATE TABLE classical_formulas_174 (
+        row_id TEXT PRIMARY KEY,
+        formula_name TEXT NOT NULL,
+        herb_standard_name TEXT NOT NULL,
+        verified_dose TEXT NOT NULL,
+        dose_unit TEXT NOT NULL,
+        jun_chen_zuo_shi TEXT NOT NULL,
+        source_doi TEXT NOT NULL,
+        license TEXT NOT NULL
+    );
+    CREATE VIRTUAL TABLE classical_formulas_174_fts USING fts5(
+        row_id, formula_name, herb_standard_name, jun_chen_zuo_shi,
+        content='classical_formulas_174', content_rowid='rowid'
+    );
+
+    CREATE TABLE who_icd11_tm1_oncology (
+        icd11_code TEXT PRIMARY KEY,
+        description_en TEXT NOT NULL,
+        chapter_group TEXT NOT NULL,
+        is_tm1 INTEGER NOT NULL,
+        is_crc INTEGER NOT NULL,
+        source_ref TEXT NOT NULL,
+        license TEXT NOT NULL
+    );
+    CREATE VIRTUAL TABLE who_icd11_fts USING fts5(
+        icd11_code, description_en, chapter_group,
+        content='who_icd11_tm1_oncology', content_rowid='rowid'
+    );
+
+    CREATE TABLE oncology_drug_safety_pgx (
+        safety_record_id TEXT PRIMARY KEY,
+        source_domain TEXT NOT NULL,
+        drug_or_herb TEXT NOT NULL,
+        partner_or_gene TEXT NOT NULL,
+        who_atc_codes TEXT NOT NULL,
+        severity_or_grade TEXT NOT NULL,
+        evidence_tier TEXT NOT NULL,
+        summary TEXT NOT NULL,
+        source_dataset TEXT NOT NULL,
+        source_url TEXT NOT NULL,
+        license TEXT NOT NULL
+    );
+    CREATE VIRTUAL TABLE oncology_drug_safety_fts USING fts5(
+        safety_record_id, source_domain, drug_or_herb, partner_or_gene, who_atc_codes, severity_or_grade, summary,
+        content='oncology_drug_safety_pgx', content_rowid='rowid'
+    );
+
+    CREATE TABLE crc_clinical_evidence_anchors (
+        evidence_id TEXT PRIMARY KEY,
+        evidence_type TEXT NOT NULL,
+        registry_or_pmcid TEXT NOT NULL,
+        pmid_or_status TEXT NOT NULL,
+        year_or_start TEXT NOT NULL,
+        title TEXT NOT NULL,
+        interventions TEXT NOT NULL,
+        outcomes_or_toxicities TEXT NOT NULL,
+        split_guard TEXT NOT NULL,
+        source_url TEXT NOT NULL,
+        license TEXT NOT NULL
+    );
+    CREATE VIRTUAL TABLE crc_clinical_evidence_fts USING fts5(
+        evidence_id, evidence_type, registry_or_pmcid, title, interventions, outcomes_or_toxicities,
+        content='crc_clinical_evidence_anchors', content_rowid='rowid'
     );
     """)
 
@@ -807,7 +931,108 @@ def build_sqlite(
     if rc_rows:
         cur.execute("INSERT INTO crc_master_rule_cards_fts(crc_master_rule_cards_fts) VALUES('rebuild')")
 
+    pro_file = DB_DIR / "packs" / "crc-tcm" / "clinical_standards" / "nci_pro_ctcae_zh_cn.jsonl"
+    pro_rows = load_jsonl(pro_file) if pro_file.exists() else []
+    for r in pro_rows:
+        cur.execute(
+            "INSERT INTO nci_pro_ctcae_zh_cn VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                r["pro_item_id"], int(r["item_number"]), r["symptom_term_en"], r["symptom_term_zh"],
+                r["sub_id"], r["attribute_type"], r["question_zh"],
+                json.dumps(r.get("options_zh") or [], ensure_ascii=False),
+                1 if r.get("is_crc_core") else 0, r["source_version"], r["license"],
+            ),
+        )
+    if pro_rows:
+        cur.execute("INSERT INTO nci_pro_ctcae_fts(nci_pro_ctcae_fts) VALUES('rebuild')")
+
+    ct_file = DB_DIR / "packs" / "crc-tcm" / "clinical_standards" / "nci_ctcae_v5_v6_full.jsonl"
+    ct_rows = load_jsonl(ct_file) if ct_file.exists() else []
+    for r in ct_rows:
+        cur.execute(
+            "INSERT INTO nci_ctcae_v5_v6_full VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                r["term_id"], r["ctcae_term"], r["meddra_v5_code"], r["meddra_v6_code"],
+                r["soc"], r["grade_1"], r["grade_2"], r["grade_3"], r["grade_4"], r["grade_5"],
+                r["definition"], 1 if r.get("in_v5") else 0, 1 if r.get("in_v6") else 0,
+                1 if r.get("is_crc_core") else 0, r["license"],
+            ),
+        )
+    if ct_rows:
+        cur.execute("INSERT INTO nci_ctcae_full_fts(nci_ctcae_full_fts) VALUES('rebuild')")
+
+    zsr_file = DB_DIR / "packs" / "crc-tcm" / "clinical_standards" / "tcm_rx_safety_repair_rules.jsonl"
+    zsr_rows = load_jsonl(zsr_file) if zsr_file.exists() else []
+    for r in zsr_rows:
+        cur.execute(
+            "INSERT INTO tcm_rx_safety_repair_rules VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                r["record_id"], r["record_kind"], r["rule_type"], r["subject_herb"],
+                r["object_or_canonical"], r["trigger_or_processing"], r["dose_max_g"],
+                r["action_or_strength"], r["risk_or_toxicity"], r["evidence_text"],
+                r["source_ref"], r["license"],
+            ),
+        )
+    if zsr_rows:
+        cur.execute("INSERT INTO tcm_rx_safety_repair_fts(tcm_rx_safety_repair_fts) VALUES('rebuild')")
+
+    cf_file = DB_DIR / "packs" / "crc-tcm" / "classics_rag" / "classical_formulas_174.jsonl"
+    cf_rows = load_jsonl(cf_file) if cf_file.exists() else []
+    for r in cf_rows:
+        cur.execute(
+            "INSERT INTO classical_formulas_174 VALUES (?,?,?,?,?,?,?,?)",
+            (
+                r["row_id"], r["formula_name"], r["herb_standard_name"], r["verified_dose"],
+                r["dose_unit"], r["jun_chen_zuo_shi"], r["source_doi"], r["license"],
+            ),
+        )
+    if cf_rows:
+        cur.execute("INSERT INTO classical_formulas_174_fts(classical_formulas_174_fts) VALUES('rebuild')")
+
+    icd_file = DB_DIR / "packs" / "crc-tcm" / "clinical_standards" / "who_icd11_tm1_oncology.jsonl"
+    icd_rows = load_jsonl(icd_file) if icd_file.exists() else []
+    for r in icd_rows:
+        cur.execute(
+            "INSERT INTO who_icd11_tm1_oncology VALUES (?,?,?,?,?,?,?)",
+            (
+                r["icd11_code"], r["description_en"], r["chapter_group"],
+                1 if r.get("is_tm1") else 0, 1 if r.get("is_crc") else 0,
+                r["source_ref"], r["license"],
+            ),
+        )
+    if icd_rows:
+        cur.execute("INSERT INTO who_icd11_fts(who_icd11_fts) VALUES('rebuild')")
+
+    ods_file = DB_DIR / "packs" / "crc-tcm" / "clinical_standards" / "oncology_drug_safety_pgx.jsonl"
+    ods_rows = load_jsonl(ods_file) if ods_file.exists() else []
+    for r in ods_rows:
+        cur.execute(
+            "INSERT INTO oncology_drug_safety_pgx VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                r["safety_record_id"], r["source_domain"], r["drug_or_herb"], r["partner_or_gene"],
+                r["who_atc_codes"], r["severity_or_grade"], r["evidence_tier"], r["summary"],
+                r["source_dataset"], r["source_url"], r["license"],
+            ),
+        )
+    if ods_rows:
+        cur.execute("INSERT INTO oncology_drug_safety_fts(oncology_drug_safety_fts) VALUES('rebuild')")
+
+    cea_file = DB_DIR / "packs" / "crc-tcm" / "clinical_cases" / "crc_clinical_evidence_anchors.jsonl"
+    cea_rows = load_jsonl(cea_file) if cea_file.exists() else []
+    for r in cea_rows:
+        cur.execute(
+            "INSERT INTO crc_clinical_evidence_anchors VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                r["evidence_id"], r["evidence_type"], r["registry_or_pmcid"], r["pmid_or_status"],
+                r["year_or_start"], r["title"], r["interventions"], r["outcomes_or_toxicities"],
+                r["split_guard"], r["source_url"], r["license"],
+            ),
+        )
+    if cea_rows:
+        cur.execute("INSERT INTO crc_clinical_evidence_fts(crc_clinical_evidence_fts) VALUES('rebuild')")
+
     conn.commit()
+    conn.execute("VACUUM")
     conn.close()
     return {
         "catalog_total": len(items),
@@ -830,6 +1055,13 @@ def build_sqlite(
         "crc_guideline_anchors": len(ga_rows),
         "tcm_safety_interactions": len(si_rows),
         "crc_master_rule_cards": len(rc_rows),
+        "nci_pro_ctcae_zh_cn": len(pro_rows),
+        "nci_ctcae_v5_v6_full": len(ct_rows),
+        "tcm_rx_safety_repair_rules": len(zsr_rows),
+        "classical_formulas_174": len(cf_rows),
+        "who_icd11_tm1_oncology": len(icd_rows),
+        "oncology_drug_safety_pgx": len(ods_rows),
+        "crc_clinical_evidence_anchors": len(cea_rows),
     }
 
 
@@ -853,7 +1085,7 @@ def render_docs(
         header_banner,
         "",
         f"- **SSOT 总收录核验资源**：**{len(items)}** 项（零重复，全部通过 `contracts/dataset_contract.schema.json` 四段式契约校验）",
-        f"- **仓内已物化 L0 数据字典**：**{counts['data_dictionaries']}** 份（SHA-256 绑定）",
+        f"- **仓内已物化 L0/L1/L2 数据字典**：**{counts['data_dictionaries']}** 份（SHA-256 绑定）",
         f"- **结直肠癌科研课题 Playbooks**：**{counts['research_playbooks']}** 套",
         f"- **已记录避坑与排雷条款**：**{counts['known_traps']}** 条",
         "",
@@ -884,7 +1116,7 @@ def render_docs(
         f"| `Tier-C-WebOrDUA` | **{by_host.get('Tier-C-WebOrDUA', 0)}** | 网页检索 / API / DUA 申请 / 版权指南官方元数据入口 |",
         f"| `Tier-D-BrokenOrDemo` | **{by_host.get('Tier-D-BrokenOrDemo', 0)}** | 已核验失效或仅含 Demo 的黑名单条目（防 AI 踩坑） |",
         "",
-        "## 四、仓内 SQLite (`db/tcm_ai_hub.sqlite`) 零网络直查核心表（17 张专病/本体实表 + 4 张治理元数据表 + 12 张 FTS5 索引表）",
+        "## 四、仓内 SQLite (`db/tcm_ai_hub.sqlite`) 零网络直查核心表（24 张专病/泛中医/泛肿瘤实表 + 4 张治理元数据表 + 19 张 FTS5 索引表）",
         "",
         "| SQLite 表名 | 记录数 | 说明 |",
         "| :--- | ---: | :--- |",
@@ -898,6 +1130,13 @@ def render_docs(
         f"| `crc_guideline_anchors` | **{counts['crc_guideline_anchors']}** | 结直肠癌分期–常见证型–经方/中成药–分子标志物非版权结构化锚点（`guideline_anchor.v1`） |",
         f"| `tcm_safety_interactions` | **{counts['tcm_safety_interactions']}** | 泛中医与结直肠癌双向安全/协同知识表（十八反十九畏炮制变体、途径解耦、中西药交互与六码分子锚点，`safety_interaction.v1`） |",
         f"| `crc_master_rule_cards` | **{counts['crc_master_rule_cards']}** | 结直肠癌名医 IF-THEN 随证加减规则卡种子库（待临床专家勾选审定，`master_rule_card.v1`） |",
+        f"| `nci_pro_ctcae_zh_cn` | **{counts['nci_pro_ctcae_zh_cn']}** | NCI PRO-CTCAE v1.0 官方简体中文肿瘤患者自报告随访量表（80 症状组 / 30 肠癌核心组，`pro_ctcae_item.v1`） |",
+        f"| `nci_ctcae_v5_v6_full` | **{counts['nci_ctcae_v5_v6_full']}** | NCI CTCAE v5.0 & v6.0 全瘤种不良事件 1–5 级标准与 MedDRA 跨版本映射（`ctcae_full_term.v1`） |",
+        f"| `tcm_rx_safety_repair_rules` | **{counts['tcm_rx_safety_repair_rules']}** | 中国药典 115 审方安全规则、30 毒性极量核验、155 饮片炮制别名毒变与 42 替代修复组（`tcm_rx_safety_repair.v1`） |",
+        f"| `classical_formulas_174` | **{counts['classical_formulas_174']}** | 174 首经典名方规范药味、药典核对剂量与君臣佐使角色标注（`classical_formula_item.v1`） |",
+        f"| `who_icd11_tm1_oncology` | **{counts['who_icd11_tm1_oncology']}** | WHO ICD-11 第 26 章传统医学 TM1（478 码含 PL01 中药损伤码）与结直肠癌 2B90–2B93 编码（`icd11_code.v1`） |",
+        f"| `oncology_drug_safety_pgx` | **{counts['oncology_drug_safety_pgx']}** | OpenFDA 说明书/ATC + NIH LiverTox + FDA DILIrank/DILIst + ClinPGx PGx + DDInter2 Major DDI 融合安全库（`oncology_drug_safety.v1`） |",
+        f"| `crc_clinical_evidence_anchors` | **{counts['crc_clinical_evidence_anchors']}** | 结直肠癌中医药注册试验(82)、PMC-OA 循证文献(203)与 Dev70 病例锚点（硬隔离 0 Eval30 泄漏，`clinical_evidence_anchor.v1`） |",
         f"| `crc_literature` | **{counts['crc_literature']}** | PubMed 中医药治疗结直肠癌分类循证文献题录 |",
         f"| `crc_if10_questions` | **{counts['crc_if10_questions']}** | IF≥10 结直肠癌中医药精细机制与临床科学问题集 |",
         f"| `syndromes` | **{counts['syndromes']}** | 标准中医证候定义与典型四诊表现知识库 |",
@@ -1136,7 +1375,7 @@ def main() -> None:
     sync_legacy_catalog(items)
     counts = build_sqlite(items, dicts, playbooks, traps)
     render_docs(items, dicts, playbooks, traps, counts)
-    print(f"[OK] Compiled v3.0 TCM-CRC AI Hub SQLite & generated docs: {json.dumps(counts, ensure_ascii=False)}")
+    print(f"[OK] Compiled v3.4.0 TCM-CRC AI Hub SQLite & generated docs: {json.dumps(counts, ensure_ascii=False)}")
 
 
 if __name__ == "__main__":

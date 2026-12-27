@@ -1,0 +1,121 @@
+{
+  "dictionary_id": "oncology_drug_safety_pgx",
+  "dataset_id": "oncology-drug-safety-pgx-v1",
+  "title": "肿瘤药物安全（OpenFDA/ATC）、肝毒性（LiverTox/DILIrank）、药物基因组学（ClinPGx）与 Major DDI 融合字典",
+  "file_path": "db/packs/crc-tcm/clinical_standards/oncology_drug_safety_pgx.jsonl",
+  "sqlite_table": "oncology_drug_safety_pgx",
+  "format": "jsonl",
+  "encoding": "utf-8",
+  "license": "Layered Open (US Public Domain / CC BY-SA 4.0 / CC BY-NC 4.0)",
+  "primary_key": "safety_record_id",
+  "join_keys": {
+    "drug_or_herb": "tcm_safety_interactions.partner_entity / tcm_safety_interactions.tcm_canonical",
+    "who_atc_codes": "WHO ATC",
+    "partner_or_gene": "UniProt / HGNC Gene Symbol"
+  },
+  "fields": [
+    {
+      "name": "schema",
+      "type": "const(oncology_drug_safety.v1)",
+      "nullable": false,
+      "desc": "遵循 schemas/oncology_drug_safety.schema.json"
+    },
+    {
+      "name": "safety_record_id",
+      "type": "string",
+      "nullable": false,
+      "desc": "肿瘤药物安全记录唯一主键"
+    },
+    {
+      "name": "source_domain",
+      "type": "enum(openfda_label_atc|nih_livertox_dili|fda_dilirank_dilist|clinpgx_pgx|ddinter2_major_ddi)",
+      "nullable": false,
+      "desc": "来源子域"
+    },
+    {
+      "name": "drug_or_herb",
+      "type": "string",
+      "nullable": false,
+      "desc": "主体西药或草药/补充剂名称"
+    },
+    {
+      "name": "partner_or_gene",
+      "type": "string",
+      "nullable": false,
+      "desc": "相互作用药物、PGx 代谢酶基因位点或类别标签"
+    },
+    {
+      "name": "who_atc_codes",
+      "type": "string",
+      "nullable": false,
+      "desc": "WHO ATC 解剖治疗化学分类码"
+    },
+    {
+      "name": "severity_or_grade",
+      "type": "string",
+      "nullable": false,
+      "desc": "黑框警告、LiverTox A-E、DILIrank 或 Major DDI 分级"
+    },
+    {
+      "name": "evidence_tier",
+      "type": "enum(L1_REGULATORY|L2_CLINICAL_PGX|L2_CURATED_DDI)",
+      "nullable": false,
+      "desc": "统一循证分级"
+    },
+    {
+      "name": "summary",
+      "type": "string",
+      "nullable": false,
+      "desc": "结构化安全摘要与机制要点"
+    },
+    {
+      "name": "source_dataset",
+      "type": "string",
+      "nullable": false,
+      "desc": "上游数据湖模块名"
+    },
+    {
+      "name": "source_url",
+      "type": "string",
+      "nullable": false,
+      "desc": "官方溯源 URL"
+    },
+    {
+      "name": "license",
+      "type": "string",
+      "nullable": false,
+      "desc": "记录级上游开源协议"
+    }
+  ],
+  "known_trap_ids": [],
+  "schema_ref": "schemas/oncology_drug_safety.schema.json",
+  "sqlite_columns": [
+    "safety_record_id",
+    "source_domain",
+    "drug_or_herb",
+    "partner_or_gene",
+    "who_atc_codes",
+    "severity_or_grade",
+    "evidence_tier",
+    "summary",
+    "source_dataset",
+    "source_url",
+    "license"
+  ],
+  "row_count": 1310,
+  "sha256": "7818e819b3ec338b0e3cbb230bb4ba4178aea569fa50895c260a1a41f00420bb",
+  "sample_record": {
+    "schema": "oncology_drug_safety.v1",
+    "safety_record_id": "ODS-FDA-0001",
+    "source_domain": "openfda_label_atc",
+    "drug_or_herb": "oxaliplatin",
+    "partner_or_gene": "effective:20241003",
+    "who_atc_codes": "L01XA(Platinum compounds)",
+    "severity_or_grade": "BOXED_WARNING",
+    "evidence_tier": "L1_REGULATORY",
+    "summary": "BoxedWarning: WARNING: HYPERSENSITIVITY REACTIONS, INCLUDING ANAPHYLAXIS Serious and fatal hypersensitivity adverse reactions, including anaphylaxis, can occur with oxaliplatin within minutes of administration and during any cycle.... | DDI: 7 DRUG INTERACTIONS 7.1 Drugs that Prolong the QT Interval QT interval prolongation and ventricular arrhythmias can occur with oxaliplatin [see Warnings and Precautions ( 5.7 )] . Avoid coadministration of oxaliplatin...",
+    "source_dataset": "openfda_crc_drug_labels_and_atc",
+    "source_url": "https://open.fda.gov/apis/drug/label/",
+    "license": "Public Domain (US FDA / NLM RxNav)"
+  }
+}

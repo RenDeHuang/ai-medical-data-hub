@@ -76,6 +76,13 @@ def cmd_stats(args: argparse.Namespace) -> None:
             "crc_guideline_anchors": conn.execute("SELECT COUNT(*) FROM crc_guideline_anchors").fetchone()[0],
             "tcm_safety_interactions": conn.execute("SELECT COUNT(*) FROM tcm_safety_interactions").fetchone()[0],
             "crc_master_rule_cards": conn.execute("SELECT COUNT(*) FROM crc_master_rule_cards").fetchone()[0],
+            "nci_pro_ctcae_zh_cn": conn.execute("SELECT COUNT(*) FROM nci_pro_ctcae_zh_cn").fetchone()[0],
+            "nci_ctcae_v5_v6_full": conn.execute("SELECT COUNT(*) FROM nci_ctcae_v5_v6_full").fetchone()[0],
+            "tcm_rx_safety_repair_rules": conn.execute("SELECT COUNT(*) FROM tcm_rx_safety_repair_rules").fetchone()[0],
+            "classical_formulas_174": conn.execute("SELECT COUNT(*) FROM classical_formulas_174").fetchone()[0],
+            "who_icd11_tm1_oncology": conn.execute("SELECT COUNT(*) FROM who_icd11_tm1_oncology").fetchone()[0],
+            "oncology_drug_safety_pgx": conn.execute("SELECT COUNT(*) FROM oncology_drug_safety_pgx").fetchone()[0],
+            "crc_clinical_evidence_anchors": conn.execute("SELECT COUNT(*) FROM crc_clinical_evidence_anchors").fetchone()[0],
         },
     }
     if args.json:
@@ -316,14 +323,17 @@ def cmd_traps(args: argparse.Namespace) -> None:
 
 
 def _collect_live_l0_evidence(conn: sqlite3.Connection) -> dict[str, int]:
-    """Returns live materialized row counts across built-in L0 tables for zero-hallucination topic grounding."""
+    """Returns live materialized row counts across built-in core tables for zero-hallucination topic grounding."""
     tables = [
         "crc_clinical_cases", "crc_master_cases", "crc_dialogues_sft",
         "crc_classics_rag", "crc_exam_bench", "crc_pharmacology_kg",
         "crc_microbiome_kg", "crc_guideline_anchors", "tcm_safety_interactions",
-        "crc_master_rule_cards", "crc_literature",
+        "crc_master_rule_cards", "nci_pro_ctcae_zh_cn", "nci_ctcae_v5_v6_full",
+        "tcm_rx_safety_repair_rules", "classical_formulas_174",
+        "who_icd11_tm1_oncology", "oncology_drug_safety_pgx",
+        "crc_clinical_evidence_anchors", "crc_literature",
         "crc_if10_questions", "syndromes", "symptom_mappings",
-        "ctcae_grades", "tcm_oncology_endpoints",
+        "ctcae_grades", "tcm_oncology_endpoints", "crc_pharmacology_bridges",
     ]
     return {t: conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in tables}
 

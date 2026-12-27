@@ -1,0 +1,34 @@
+{
+  "$id": "urn:ai-medical-data-hub:schema:oncology-drug-safety:v1",
+  "title": "Unified Oncology Drug Safety, DILI, Pharmacogenomics & Major DDI Evidence Record (oncology_drug_safety.v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "safety_record_id",
+    "source_domain",
+    "drug_or_herb",
+    "partner_or_gene",
+    "who_atc_codes",
+    "severity_or_grade",
+    "evidence_tier",
+    "summary",
+    "source_dataset",
+    "source_url",
+    "license"
+  ],
+  "properties": {
+    "schema": { "type": "string", "const": "oncology_drug_safety.v1" },
+    "safety_record_id": { "type": "string" },
+    "source_domain": { "type": "string", "enum": ["openfda_label_atc", "nih_livertox_dili", "fda_dilirank_dilist", "clinpgx_pgx", "ddinter2_major_ddi"] },
+    "drug_or_herb": { "type": "string" },
+    "partner_or_gene": { "type": "string" },
+    "who_atc_codes": { "type": "string" },
+    "severity_or_grade": { "type": "string" },
+    "evidence_tier": { "type": "string", "enum": ["L1_REGULATORY", "L2_CLINICAL_PGX", "L2_CURATED_DDI"] },
+    "summary": { "type": "string" },
+    "source_dataset": { "type": "string" },
+    "source_url": { "type": "string" },
+    "license": { "type": "string" }
+  }
+}

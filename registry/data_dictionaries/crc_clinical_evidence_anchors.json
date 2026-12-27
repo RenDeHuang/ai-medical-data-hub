@@ -1,0 +1,120 @@
+{
+  "dictionary_id": "crc_clinical_evidence_anchors",
+  "dataset_id": "crc-clinical-evidence-anchors-v1",
+  "title": "结直肠癌中医药注册临床试验(82)、PMC-OA 循证研究(203)与 Dev70 病例报告锚点字典（零 Eval30 泄漏）",
+  "file_path": "db/packs/crc-tcm/clinical_cases/crc_clinical_evidence_anchors.jsonl",
+  "sqlite_table": "crc_clinical_evidence_anchors",
+  "format": "jsonl",
+  "encoding": "utf-8",
+  "license": "Public Domain / CC BY 4.0",
+  "primary_key": "evidence_id",
+  "join_keys": {
+    "registry_or_pmcid": "ClinicalTrials NCT / PMC Open Access PMCID",
+    "pmid_or_status": "crc_literature.pmid"
+  },
+  "fields": [
+    {
+      "name": "schema",
+      "type": "const(clinical_evidence_anchor.v1)",
+      "nullable": false,
+      "desc": "遵循 schemas/clinical_evidence_anchor.schema.json"
+    },
+    {
+      "name": "evidence_id",
+      "type": "string",
+      "nullable": false,
+      "desc": "循证锚点唯一主键"
+    },
+    {
+      "name": "evidence_type",
+      "type": "enum(clinicaltrials_nct|pmc_oa_study|pmc_oa_case_dev70)",
+      "nullable": false,
+      "desc": "循证条目类型"
+    },
+    {
+      "name": "registry_or_pmcid",
+      "type": "string",
+      "nullable": false,
+      "desc": "ClinicalTrials NCT 编号或 PMC PMCID"
+    },
+    {
+      "name": "pmid_or_status",
+      "type": "string",
+      "nullable": false,
+      "desc": "PMID 或试验状态/分期/入组例数"
+    },
+    {
+      "name": "year_or_start",
+      "type": "string",
+      "nullable": false,
+      "desc": "发表年份或试验启动日期"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "nullable": false,
+      "desc": "临床试验或论文标题"
+    },
+    {
+      "name": "interventions",
+      "type": "string",
+      "nullable": false,
+      "desc": "涉及的中医药/针灸/化疗干预方案"
+    },
+    {
+      "name": "outcomes_or_toxicities",
+      "type": "string",
+      "nullable": false,
+      "desc": "主要终点指标、毒性标签或基因实体"
+    },
+    {
+      "name": "split_guard",
+      "type": "enum(open_registry|open_evidence|dev70_disjoint_from_eval30)",
+      "nullable": false,
+      "desc": "防数据泄漏分区标记（已硬校验与 Eval30 零重叠）"
+    },
+    {
+      "name": "source_url",
+      "type": "string",
+      "nullable": false,
+      "desc": "官方公开访问链接"
+    },
+    {
+      "name": "license",
+      "type": "string",
+      "nullable": false,
+      "desc": "上游许可声明"
+    }
+  ],
+  "known_trap_ids": [],
+  "schema_ref": "schemas/clinical_evidence_anchor.schema.json",
+  "sqlite_columns": [
+    "evidence_id",
+    "evidence_type",
+    "registry_or_pmcid",
+    "pmid_or_status",
+    "year_or_start",
+    "title",
+    "interventions",
+    "outcomes_or_toxicities",
+    "split_guard",
+    "source_url",
+    "license"
+  ],
+  "row_count": 303,
+  "sha256": "85f949a58e58e049c41b5c982b358b197774ab688b493965655ae88d555e1fa1",
+  "sample_record": {
+    "schema": "clinical_evidence_anchor.v1",
+    "evidence_id": "CEA-NCT-0001",
+    "evidence_type": "clinicaltrials_nct",
+    "registry_or_pmcid": "NCT00034034",
+    "pmid_or_status": "COMPLETED | PHASE1 | N=105",
+    "year_or_start": "2002-06",
+    "title": "Acupuncture to Reduce Symptoms of Advanced Colorectal Cancer",
+    "interventions": "PROCEDURE: Acupuncture",
+    "outcomes_or_toxicities": "",
+    "split_guard": "open_registry",
+    "source_url": "https://clinicaltrials.gov/study/NCT00034034",
+    "license": "Public Domain (ClinicalTrials.gov)"
+  }
+}
