@@ -2,14 +2,14 @@
 
 > AUTO-GENERATED VIEW — DO NOT EDIT MANUALLY. Compiled deterministically by `python3 etl/compile_db.py` from SSOT (`contracts/` + `registry/`).
 
-> 当前 SSOT 共收录 **216 项**核验资源（`L0-CRC-Core`: 39，`L1-CRC-Adjacent`: 66，`L2-TCM-Foundation`: 111），预编译为单文件检索库 `db/tcm_ai_hub.sqlite`。
+> 当前 SSOT 共收录 **217 项**核验资源（`L0-CRC-Core`: 39，`L1-CRC-Adjacent`: 66，`L2-TCM-Foundation`: 112），预编译为单文件检索库 `db/tcm_ai_hub.sqlite`。
 
 ## 一、按数据类型分布 (`data_type`)
 
 | 数据类型编码 (`data_type`) | 形态说明 | 收录数量 |
 | :--- | :--- | ---: |
 | `Pharmacology-Omics-Relational` | 中药系统药理、组学与肠道菌群关系库（草药–成分–靶点、抗癌细胞系活性、药效转录谱、菌群互作） | **37** |
-| `Multimodal-Vision-Signal` | 四诊多模态图像与三维空间数据（标准化舌象、中药材图、针灸 3D 经穴坐标） | **23** |
+| `Multimodal-Vision-Signal` | 四诊多模态图像与三维空间数据（标准化舌象、中药材图、针灸 3D 经穴坐标） | **24** |
 | `Instruction-Dialogue-SFT` | 大模型指令微调与医患问诊对话流（真实多轮中医问诊、精校问答对、方药指令） | **21** |
 | `Structured-Clinical-EHR-Cohort` | 中医临床电子病历（EHR）与处方队列（结直肠癌住院病案、专科门诊随访、脱敏处方病历） | **23** |
 | `Unstructured-Text-Corpus` | 中医古籍典籍与循证文献语料（700+ 古医籍全文、教材预训练语料、肠癌 PubMed 循证题录） | **18** |
@@ -33,8 +33,8 @@
 | `metabolism-tox` | **12** |
 | `formulas` | **10** |
 | `meta-registry` | **10** |
+| `tongue-pulse-vlm` | **10** |
 | `classics` | **9** |
-| `tongue-pulse-vlm` | **9** |
 | `acupuncture` | **7** |
 | `east-asia` | **7** |
 | `open-models` | **7** |
