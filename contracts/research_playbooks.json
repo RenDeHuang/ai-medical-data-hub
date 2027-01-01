@@ -25,7 +25,8 @@
         "tcm-crc-ai",
         "sciencedb-v1",
         "sciencedb",
-        "dongyuan"
+        "dongyuan",
+        "msk-chord-2024-crc-ehr"
       ],
       "supporting_datasets_l1_l2": [
         "tcm-sd",
@@ -33,7 +34,11 @@
         "tcm-diagcommit",
         "tcm4nsclc",
         "tcm-tbosd-qlu-nlp",
-        "tcm-prescription-recommendation"
+        "tcm-prescription-recommendation",
+        "pmc-patients-v2-crc",
+        "zenodo-tcm-case-records-12366",
+        "tcmcpd-longitudinal-12900",
+        "tcmner2026-cases"
       ],
       "recommended_models": [
         "model-shizhengpt",
@@ -100,7 +105,8 @@
       ],
       "primary_datasets_l0": [
         "tcm-crc-ai",
-        "evi-bert-rct"
+        "evi-bert-rct",
+        "msk-chord-2024-crc-ehr"
       ],
       "supporting_datasets_l1_l2": [
         "cmtmedqa",
@@ -397,7 +403,8 @@
         "mtcmb",
         "tcm-best4sdt",
         "tcmeval-pa",
-        "taiwan-tcm-exam-data"
+        "taiwan-tcm-exam-data",
+        "tcm-clinical-reason-bench-2k"
       ],
       "recommended_models": [
         "model-shizhengpt",

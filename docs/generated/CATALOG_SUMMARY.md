@@ -2,7 +2,7 @@
 
 > AUTO-GENERATED VIEW — DO NOT EDIT MANUALLY. Compiled deterministically by `python3 etl/compile_db.py` from SSOT (`contracts/` + `registry/`).
 
-- **SSOT 总收录核验资源**：**217** 项（零重复，全部通过 `contracts/dataset_contract.schema.json` 四段式契约校验）
+- **SSOT 总收录核验资源**：**223** 项（零重复，全部通过 `contracts/dataset_contract.schema.json` 四段式契约校验）
 - **仓内已物化 L0/L1/L2 数据字典**：**25** 份（SHA-256 绑定）
 - **结直肠癌科研课题 Playbooks**：**7** 套
 - **已记录避坑与排雷条款**：**14** 条
@@ -11,19 +11,19 @@
 
 | 专病层级 (`crc_tier`) | 收录数量 | AI 使用边界 |
 | :--- | ---: | :--- |
-| `L0-CRC-Core`（结直肠癌专病核心） | **39** | 直接作为结直肠癌研究样本、专病循证、抗肠癌药理菌群与权威指南锚点 |
-| `L1-CRC-Adjacent`（肿瘤/四诊/药理关联） | **66** | 跨瘤种肿瘤医案、四诊多模态、通用抗癌药理/毒理与临床 AI 报告规范 |
-| `L2-TCM-Foundation`（泛中医通用底座） | **112** | 仅用于基座模型训练、古籍检索、通用医考基线与术语对齐，禁止误作肠癌临床样本 |
+| `L0-CRC-Core`（结直肠癌专病核心） | **40** | 直接作为结直肠癌研究样本、专病循证、抗肠癌药理菌群与权威指南锚点 |
+| `L1-CRC-Adjacent`（肿瘤/四诊/药理关联） | **69** | 跨瘤种肿瘤医案、四诊多模态、通用抗癌药理/毒理与临床 AI 报告规范 |
+| `L2-TCM-Foundation`（泛中医通用底座） | **114** | 仅用于基座模型训练、古籍检索、通用医考基线与术语对齐，禁止误作肠癌临床样本 |
 
 ## 二、按六大资源支柱分布 (`resource_pillar`)
 
 | 资源支柱 (`resource_pillar`) | 中文含义 | 收录数量 |
 | :--- | :--- | ---: |
-| `clinical-datasets` | 临床与专病数据集 | **58** |
+| `clinical-datasets` | 临床与专病数据集 | **63** |
 | `training-and-models` | 模型训练语料与开源中医模型 | **22** |
 | `classics-and-knowledge` | 中医古籍与方药知识图谱 | **45** |
 | `guidelines-and-standards` | 诊疗指南、编码与报告标准 | **25** |
-| `exams-and-benchmarks` | 考试题库与 AI 评测基准 | **21** |
+| `exams-and-benchmarks` | 考试题库与 AI 评测基准 | **22** |
 | `pharmacology-and-omics` | 药理靶点、转录组与肠道菌群 | **46** |
 
 ## 三、按托管与获取门槛分布 (`hosting_tier`)
@@ -31,7 +31,7 @@
 | 托管层级 | 收录数量 | 说明 |
 | :--- | ---: | :--- |
 | `Tier-A-InRepo` | **13** | 仓内直读（克隆即查，含 SHA-256 校验与精确数据字典） |
-| `Tier-B-OpenDownload` | **129** | 开放可下载（附可执行命令、镜像与肠癌抽取规则） |
+| `Tier-B-OpenDownload` | **135** | 开放可下载（附可执行命令、镜像与肠癌抽取规则） |
 | `Tier-C-WebOrDUA` | **64** | 网页检索 / API / DUA 申请 / 版权指南官方元数据入口 |
 | `Tier-D-BrokenOrDemo` | **11** | 已核验失效或仅含 Demo 的黑名单条目（防 AI 踩坑） |
 
