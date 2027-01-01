@@ -1,14 +1,14 @@
 {
-  "catalog_version": "3.0-wave5",
-  "generated_at_utc": "2026-12-27 10:14 UTC",
+  "catalog_version": "3.0-wave6",
+  "generated_at_utc": "2027-01-01 14:46 UTC",
   "google_drive_root_url": "https://drive.google.com/drive/folders/1zuSNMdIaWo5xNjex_cgmKoZgIj--WJi_",
   "summary": {
-    "total_modules": 103,
-    "total_eval_sub_suites": 38,
-    "total_files": 37503,
-    "total_size_mb": 14700.68,
-    "total_size_gb": 14.36,
-    "zero_leakage_eval_records": 537984,
+    "total_modules": 109,
+    "total_eval_sub_suites": 39,
+    "total_files": 37536,
+    "total_size_mb": 15074.79,
+    "total_size_gb": 14.72,
+    "zero_leakage_eval_records": 539984,
     "crc_chemo_toxicity_followup_narratives": 1394,
     "crc_chemo_toxicity_by_tag": {
       "CID": 539,
@@ -499,6 +499,88 @@
     },
     {
       "category": "01_clinical_cases_and_prescriptions",
+      "dataset_name": "msk_chord_2024_crc_5543_ehr",
+      "source": "cBioPortal Official REST API: msk_chord_2024 (Jee et al., Nature 2024 / PMID: 39506116)",
+      "upstream_url": "https://www.cbioportal.org/study/summary?id=msk_chord_2024",
+      "license": "CC BY 4.0 / MSK-CHORD Open Cohort",
+      "gdrive_path": "TCM_CRC_Agent_Data_Lake/01_clinical_cases_and_prescriptions/msk_chord_2024_crc_5543_ehr",
+      "gdrive_url": "https://drive.google.com/drive/folders/11_Sbkr9PJf_5cdlFJVIMm4myoa9rndLF",
+      "file_count": 7,
+      "size_mb": 7.95,
+      "records_counted": 525750,
+      "zero_leakage_zone": "TRAIN / KNOWLEDGE / REFERENCE",
+      "structure_formats": [
+        "JSON(3)",
+        "CSV(2)",
+        "GZ(1)",
+        "TXT(1)"
+      ],
+      "key_files": [
+        "msk_chord_2024_crc_patients_clinical.csv",
+        "msk_chord_2024_crc_samples_clinical.csv",
+        "msk_chord_2024_crc_longitudinal_timeline_events.jsonl.gz",
+        "SUMMARY.json",
+        "SHA256SUMS.txt"
+      ],
+      "inspected_fields": [
+        "patientId",
+        "sampleId",
+        "CANCER_TYPE",
+        "ONCOTREE_CODE",
+        "STAGE_HIGHEST_RECORDED",
+        "OS_MONTHS",
+        "OS_STATUS",
+        "MSI_TYPE",
+        "MSI_SCORE",
+        "TMB_NONSYNONYMOUS",
+        "LIVER",
+        "LUNG",
+        "LYMPH_NODES",
+        "eventType",
+        "startDay",
+        "stopDay",
+        "attributes"
+      ],
+      "file_field_map": {
+        "msk_chord_2024_crc_patients_clinical.csv": [
+          "patientId",
+          "CURRENT_AGE_DEID",
+          "GENDER",
+          "RACE",
+          "ETHNICITY",
+          "STAGE_HIGHEST_RECORDED",
+          "OS_MONTHS",
+          "OS_STATUS",
+          "LIVER",
+          "LUNG",
+          "LYMPH_NODES"
+        ],
+        "msk_chord_2024_crc_samples_clinical.csv": [
+          "patientId",
+          "sampleId",
+          "CANCER_TYPE",
+          "CANCER_TYPE_DETAILED",
+          "ONCOTREE_CODE",
+          "MSI_TYPE",
+          "MSI_SCORE",
+          "TMB_NONSYNONYMOUS",
+          "PRIMARY_SITE",
+          "METASTATIC_SITE"
+        ],
+        "msk_chord_2024_crc_longitudinal_timeline_events.jsonl.gz": [
+          "patientId",
+          "eventType",
+          "startDay",
+          "stopDay",
+          "attributes"
+        ]
+      },
+      "task14_agent_usage": "Agent 1/2/3 结直肠癌 5,543 例纵向西医 EHR 时间轴建模（诊断/手术/化疗/化验/转移/OS 生存对照）",
+      "nar_database_usage": "NAR 结直肠癌多模态临床-基因组纵向队列核心锚点（L0-CRC-Core）",
+      "description": "【L0 稀缺肠癌纵向 EHR】MSK-CHORD (Nature 2024) 全部 5,543 例结直肠癌患者临床表 + 5,543 样本 MSI/TMB 表 + 520,207 条真实纵向时间轴事件（Diagnosis/Lab_Test/Treatment/Surgery/Pathology）"
+    },
+    {
+      "category": "01_clinical_cases_and_prescriptions",
       "dataset_name": "pmc_oa_crc_case_reports",
       "source": "NCBI PMC Open Access API (Peer-Reviewed JATS XML)",
       "upstream_url": "https://pmc.ncbi.nlm.nih.gov/",
@@ -629,6 +711,58 @@
       "task14_agent_usage": "Agent 2 指南证据锚点与 CRC 真实病例检索 / 外推验证",
       "nar_database_usage": "NAR 循证 RCT/临床试验与文献证据链 (PMID/NCT)",
       "description": "218 篇 PMC 开放获取结直肠癌+中医药 RCT/队列/化疗毒性/菌群机制全文结构化证据库（均带 PMID/DOI）"
+    },
+    {
+      "category": "01_clinical_cases_and_prescriptions",
+      "dataset_name": "pmc_patients_v2_250k_and_crc_4257",
+      "source": "HF: zhengyun21/PMC-Patients (Zhao et al., Scientific Data 2023)",
+      "upstream_url": "https://huggingface.co/datasets/zhengyun21/PMC-Patients",
+      "license": "CC BY-SA 4.0",
+      "gdrive_path": "TCM_CRC_Agent_Data_Lake/01_clinical_cases_and_prescriptions/pmc_patients_v2_250k_and_crc_4257",
+      "gdrive_url": "https://drive.google.com/drive/folders/1jUeKTtOC7hmkML84CuF49qp9bMcT70bK",
+      "file_count": 4,
+      "size_mb": 269.62,
+      "records_counted": 254551,
+      "zero_leakage_zone": "TRAIN / KNOWLEDGE / REFERENCE",
+      "structure_formats": [
+        "GZ(1)",
+        "JSONL(1)",
+        "MD(1)",
+        "TXT(1)"
+      ],
+      "key_files": [
+        "PMC-Patients-V2.json.gz",
+        "pmc_patients_v2_crc_subset.jsonl",
+        "README.md",
+        "SHA256SUMS.txt"
+      ],
+      "inspected_fields": [
+        "patient_id",
+        "patient_uid",
+        "PMID",
+        "file_path",
+        "title",
+        "patient",
+        "age",
+        "gender",
+        "pub_date"
+      ],
+      "file_field_map": {
+        "pmc_patients_v2_crc_subset.jsonl": [
+          "patient_id",
+          "patient_uid",
+          "PMID",
+          "file_path",
+          "title",
+          "patient",
+          "age",
+          "gender",
+          "pub_date"
+        ]
+      },
+      "task14_agent_usage": "Agent 2 复杂合并症与肿瘤病例检索（4,257 例英文 CRC 真实病例切片 + 250,294 全库）",
+      "nar_database_usage": "NAR 跨语种真实临床病例与 PMID 证据检索底座",
+      "description": "PMC-Patients-V2 全量 250,294 例真实临床病例摘要压缩归档 + 预提取 4,257 例结直肠癌专病 JSONL 切片"
     },
     {
       "category": "01_clinical_cases_and_prescriptions",
@@ -1367,6 +1501,49 @@
     },
     {
       "category": "01_clinical_cases_and_prescriptions",
+      "dataset_name": "tcm_symptom_ner_2107",
+      "source": "GitHub: alexislintw/TCM-Symptom-NER",
+      "upstream_url": "https://github.com/alexislintw/TCM-Symptom-NER",
+      "license": "Open/Research",
+      "gdrive_path": "TCM_CRC_Agent_Data_Lake/01_clinical_cases_and_prescriptions/tcm_symptom_ner_2107",
+      "gdrive_url": "https://drive.google.com/drive/folders/1GsdpDh5AvSlzUICUG7Jr8dYEPSiqmG3R",
+      "file_count": 6,
+      "size_mb": 16.01,
+      "records_counted": 2107,
+      "zero_leakage_zone": "TRAIN / KNOWLEDGE / REFERENCE",
+      "structure_formats": [
+        "CSV(2)",
+        "TXT(2)",
+        "ZIP(1)",
+        "MD(1)"
+      ],
+      "key_files": [
+        "case_summary.csv",
+        "case123456.csv",
+        "dictionary.txt",
+        "tcm_symptom_ner_repo_full.zip",
+        "SHA256SUMS.txt"
+      ],
+      "inspected_fields": [
+        "id",
+        "title",
+        "final_content",
+        "summary"
+      ],
+      "file_field_map": {
+        "case_summary.csv": [
+          "id",
+          "title",
+          "final_content",
+          "summary"
+        ]
+      },
+      "task14_agent_usage": "Agent 1/2 中医医案结构化抽取与舌脉/症状/方药字段清洗（含 5 例肠癌医案，须经 TRAP-003 清洗）",
+      "nar_database_usage": "NAR 中医名家医案与四诊摘要语料源",
+      "description": "2,107 份结构化中医医案摘要（含舌/脉/主诉/中西医诊断/方剂字段，须经本仓 normalize 清洗 # 伪 JSON 与第 102 条舌脉反置）"
+    },
+    {
+      "category": "01_clinical_cases_and_prescriptions",
       "dataset_name": "tcmchat_clinical_cases_and_formulas",
       "source": "HF: ZJUFanLab/TCMChat-dataset-600k (clinical pack)",
       "upstream_url": "https://huggingface.co/datasets/ZJUFanLab/TCMChat-dataset-600k",
@@ -1433,6 +1610,118 @@
       "task14_agent_usage": "Agent 2 相似医案检索 (case_retriever) 与辨证处方生成训练",
       "nar_database_usage": "NAR 中医临床医案与方剂底座",
       "description": "427 MB 中医临床医案 (80.6 MB)、方剂推荐 (131 MB)、辨病推药 (204 MB) 与实体抽取精编训练集"
+    },
+    {
+      "category": "01_clinical_cases_and_prescriptions",
+      "dataset_name": "tcmcpd_longitudinal_12900_visits",
+      "source": "Zenodo DOI: 10.5281/zenodo.20929034 (TCMCPD v1.0, 2026)",
+      "upstream_url": "https://zenodo.org/records/20929034",
+      "license": "CC BY 4.0",
+      "gdrive_path": "TCM_CRC_Agent_Data_Lake/01_clinical_cases_and_prescriptions/tcmcpd_longitudinal_12900_visits",
+      "gdrive_url": "https://drive.google.com/drive/folders/1A620iF-VexIaeADEJMmI1weAwR5LulgO",
+      "file_count": 3,
+      "size_mb": 11.2,
+      "records_counted": 12900,
+      "zero_leakage_zone": "TRAIN / KNOWLEDGE / REFERENCE",
+      "structure_formats": [
+        "ZIP(1)",
+        "JSON(1)",
+        "TXT(1)"
+      ],
+      "key_files": [
+        "TCMCPD_dataset_v1.0.zip",
+        "zenodo_metadata.json",
+        "SHA256SUMS.txt"
+      ],
+      "inspected_fields": [
+        "visitid",
+        "patientid",
+        "处方",
+        "content",
+        "treatment",
+        "tongue",
+        "pulse",
+        "prescription",
+        "Herb_id",
+        "dosage",
+        "unit",
+        "Syndrome_id",
+        "TCM_symptom_id",
+        "MOL_id",
+        "Gene_id"
+      ],
+      "file_field_map": {
+        "TCMCPD_dataset_v1.0/entities/visits.csv": [
+          "visitid",
+          "patientid",
+          "处方",
+          "content",
+          "treatment",
+          "tongue",
+          "pulse",
+          "prescription"
+        ],
+        "TCMCPD_dataset_v1.0/relationships/visit_herb.csv": [
+          "relations_id",
+          "visit_id",
+          "Herb_id",
+          "dosage",
+          "unit"
+        ],
+        "TCMCPD_dataset_v1.0/graph/neo4j_edges.csv": [
+          ":START_ID",
+          ":END_ID",
+          ":TYPE",
+          "relationship_id",
+          "properties_json"
+        ]
+      },
+      "task14_agent_usage": "Agent 2/3 纵向多诊次复诊加减与精确克剂量建模（4,895 患者 × 12,900 诊次 + 63,192 味次剂量）",
+      "nar_database_usage": "NAR 医案-中药-成分-靶点一体化 Neo4j 图谱（53,823 节点 / 155,155 边）",
+      "description": "TCMCPD v1.0（CC BY 4.0）：4,895 例患者 12,900 诊次纵向中医医案（含 12 例肠癌）+ 63,192 带克数处方记录 + 药理靶点与 Neo4j 图谱"
+    },
+    {
+      "category": "01_clinical_cases_and_prescriptions",
+      "dataset_name": "tcmner2026_cases_4743",
+      "source": "HF: TCMNER/TCMNER2026",
+      "upstream_url": "https://huggingface.co/datasets/TCMNER/TCMNER2026",
+      "license": "CC BY 4.0",
+      "gdrive_path": "TCM_CRC_Agent_Data_Lake/01_clinical_cases_and_prescriptions/tcmner2026_cases_4743",
+      "gdrive_url": "https://drive.google.com/drive/folders/1yeq4VJDtfK7RzfbJOX0xhO1gZ3oUZRsu",
+      "file_count": 4,
+      "size_mb": 8.84,
+      "records_counted": 4743,
+      "zero_leakage_zone": "TRAIN / KNOWLEDGE / REFERENCE",
+      "structure_formats": [
+        "TXT(4)"
+      ],
+      "key_files": [
+        "train.txt",
+        "dev.txt",
+        "test.txt",
+        "SHA256SUMS.txt"
+      ],
+      "inspected_fields": [
+        "CMM",
+        "WMS",
+        "TCMSY",
+        "TCMS",
+        "TCMTM",
+        "TC",
+        "PC",
+        "WMDT",
+        "UD",
+        "TCMP",
+        "TCMDT"
+      ],
+      "file_field_map": {
+        "train.txt": [
+          "BIO_11_ENTITY_TYPES: CMM/WMS/TCMSY/TCMS/TCMTM/TC/PC/WMDT/UD/TCMP/TCMDT"
+        ]
+      },
+      "task14_agent_usage": "Agent 1 临床病历 11 类精细实体抽取训练（4,743 例 / 137,759 实体，保留 test.txt 949 例防泄露）",
+      "nar_database_usage": "NAR 中医临床病历命名实体标注基准（CC BY 4.0）",
+      "description": "TCMNER2026（CC BY 4.0）：4,743 例中医临床病案（train 2,845 / dev 949 / test 949，含 11 例肠癌）与 137,759 个 11 类精细临床实体"
     },
     {
       "category": "01_clinical_cases_and_prescriptions",
@@ -1669,6 +1958,47 @@
       "task14_agent_usage": "Agent 2 相似医案检索 (case_retriever) 与辨证处方生成训练",
       "nar_database_usage": "NAR 中医临床医案与方剂底座",
       "description": "上海中医药大学三元组中医诊疗数据（症状-证候-方药）"
+    },
+    {
+      "category": "01_clinical_cases_and_prescriptions",
+      "dataset_name": "zenodo_tcm_case_records_12366",
+      "source": "Zenodo DOI: 10.5281/zenodo.17097284 (Zhao, Tao, 2025)",
+      "upstream_url": "https://zenodo.org/records/17097284",
+      "license": "CDLA-Sharing-1.0",
+      "gdrive_path": "TCM_CRC_Agent_Data_Lake/01_clinical_cases_and_prescriptions/zenodo_tcm_case_records_12366",
+      "gdrive_url": "https://drive.google.com/drive/folders/1qzkxPjC2sJlBOAESUa7_AnNHLoeoNcPA",
+      "file_count": 4,
+      "size_mb": 58.12,
+      "records_counted": 12366,
+      "zero_leakage_zone": "TRAIN / KNOWLEDGE / REFERENCE",
+      "structure_formats": [
+        "JSON(2)",
+        "CSV(1)",
+        "TXT(1)"
+      ],
+      "key_files": [
+        "TCM_CaseRecords_12366.json",
+        "TCM_CaseRecords_12366.csv",
+        "zenodo_metadata.json",
+        "SHA256SUMS.txt"
+      ],
+      "inspected_fields": [
+        "citation",
+        "medical"
+      ],
+      "file_field_map": {
+        "TCM_CaseRecords_12366.json": [
+          "citation",
+          "medical"
+        ],
+        "TCM_CaseRecords_12366.csv": [
+          "citation",
+          "medical"
+        ]
+      },
+      "task14_agent_usage": "Agent 2 期刊溯源相似医案检索与复诊加减参考（12,366 例人工核验真实医案，含 102 例严格肠癌医案）",
+      "nar_database_usage": "NAR 可溯源中医公开发表临床医案大库（CDLA-Sharing-1.0）",
+      "description": "12,366 例人工核验核心期刊中医真实临床医案（JSON/CSV 双格式，官方 MD5 全通过；每条均含引文出处与初复诊处方剂量，含 102 例严格 CRC 医案）"
     },
     {
       "category": "01_clinical_cases_and_prescriptions",
@@ -6299,14 +6629,14 @@
     {
       "category": "04_public_validation_benchmarks_eval_only",
       "dataset_name": "track2_syndrome_and_rx_eval",
-      "source": "TCM-BEST4SDT + TCM-RobustSDT + TCMEval-SDT + TCMChat-Val + CMB-Clin + SYD_NK + Overrely + TCMNSCLC-758 + PMC-OA Eval30",
-      "upstream_url": "TCM-BEST4SDT + TCM-RobustSDT + TCMEval-SDT + TCMChat-Val + CMB-Clin + SYD_NK + Overrely + TCMNSCLC-758 + PMC-OA Eval30",
+      "source": "TCM-BEST4SDT + TCM-RobustSDT + TCMEval-SDT + TCMChat-Val + CMB-Clin + SYD_NK + Overrely + TCMNSCLC-758 + PMC-OA Eval30 + TCMClinicalReason-Bench(2k)",
+      "upstream_url": "TCM-BEST4SDT + TCM-RobustSDT + TCMEval-SDT + TCMChat-Val + CMB-Clin + SYD_NK + Overrely + TCMNSCLC-758 + PMC-OA Eval30 + TCMClinicalReason-Bench(2k)",
       "license": "Open/Research",
       "gdrive_path": "TCM_CRC_Agent_Data_Lake/04_public_validation_benchmarks_eval_only/track2_syndrome_and_rx_eval",
       "gdrive_url": "https://drive.google.com/drive/folders/13O6m1qlLuPBjhnkttE-iEbl-ysr6yfpB",
-      "file_count": 191,
-      "size_mb": 110.881,
-      "records_counted": 44355,
+      "file_count": 196,
+      "size_mb": 113.251,
+      "records_counted": 46355,
       "zero_leakage_zone": "EVAL_ONLY (严禁训练/检索)",
       "structure_formats": [
         "MD(55)",
@@ -6411,7 +6741,7 @@
       },
       "task14_agent_usage": "【零泄露评测】Agent 2 辨证论治、抗噪鲁棒、肿瘤外推与处方推荐",
       "nar_database_usage": "NAR Agent Benchmark (Track 2)",
-      "description": "【验证轨道 2】辨证论治、鲁棒抗噪、防名称捷径偏置、肿瘤纵向外推 (TCMNSCLC 758) 与 PMC 30% 零泄露 CRC 外推集"
+      "description": "【验证轨道 2】辨证论治、鲁棒抗噪、防名称捷径偏置、七步中医临床推理 (TCMClinicalReason-Bench 2k)、肿瘤纵向外推 (TCMNSCLC 758) 与 PMC 30% 零泄露 CRC 外推集"
     },
     {
       "category": "04_public_validation_benchmarks_eval_only",
@@ -7309,6 +7639,33 @@
         "中医疾病诊断"
       ],
       "track_purpose": "Agent 2 辨证与处方：证候准确率、鲁棒抗噪、CoT 推理、真实 CRC 病例外推"
+    },
+    {
+      "track": "track2_syndrome_and_rx_eval",
+      "suite_name": "tcm_clinical_reason_bench_2k",
+      "gdrive_path": "TCM_CRC_Agent_Data_Lake/04_public_validation_benchmarks_eval_only/track2_syndrome_and_rx_eval/tcm_clinical_reason_bench_2k",
+      "gdrive_url": "https://drive.google.com/drive/folders/11nzUoR36dWYHN7RQOpP2B2mLC3_9j2Ky",
+      "files": 5,
+      "size_mb": 2.37,
+      "records_counted": 2000,
+      "structure_formats": [
+        "JSON(1)",
+        "ZIP(1)",
+        "MD(1)",
+        "TXT(1)",
+        "LICENSE(1)"
+      ],
+      "key_files": [
+        "TCMCR-Reasoning.json",
+        "tcm_clinical_reason_bench_repo.zip",
+        "SHA256SUMS.txt"
+      ],
+      "inspected_fields": [
+        "id",
+        "instruction",
+        "input"
+      ],
+      "track_purpose": "Agent 2 辨证与处方：证候准确率、鲁棒抗噪、七步临床推理、真实 CRC 病例外推"
     },
     {
       "track": "track2_syndrome_and_rx_eval",

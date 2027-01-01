@@ -1,4 +1,4 @@
-# L0 结直肠癌专病核心资产全表（共 39 项）
+# L0 结直肠癌专病核心资产全表（共 40 项）
 
 > AUTO-GENERATED VIEW — DO NOT EDIT MANUALLY. Compiled deterministically by `python3 etl/compile_db.py` from SSOT (`contracts/` + `registry/`).
 
@@ -15,6 +15,7 @@
 | ✅ 仓内已物化双向安全与协同知识表（含炮制与途径解耦） | `tcm-safety-interactions-v1` | **泛中医与结直肠癌双向用药安全及协同交互知识库（十八反十九畏/极量/途径解耦/中西药交互）** | `guidelines-and-standards` | `in_repo` | 65 条结构化中药配伍/极量/检验红线与中西药双向交互（附 WHO ATC / UniProt / CTCAE NCIt 分子锚点） | CC BY 4.0 | [仓内直达](../../db/packs/crc-tcm/clinical_standards/tcm_safety_interactions.jsonl) |
 | 🟢 AI-Ready | `clinicaltrials-crc-tcm-82` | **ClinicalTrials.gov 结直肠癌中医药与针灸临床试验全量注册库（82 项）** | `clinical-datasets` | `rest_api` | 82 项结直肠癌中医药/针灸/艾灸/草药注册临床试验完整 JSON 与结构化摘要表（已物化入仓） | Public Domain (US NLM ClinicalTrials.gov) | [官方入口](https://clinicaltrials.gov/) |
 | 🟢 AI-Ready | `dongyuan` | **DongYuan 东垣中西医结合脾胃病诊疗框架** | `clinical-datasets` | `git_clone` | 面向脾胃/消化系统疾病的中西医双模型知识推理数据与代码 | 未标注 | [官方入口](https://github.com/DYJG-research/DongYuan) |
+| 🟢 AI-Ready | `msk-chord-2024-crc-ehr` | **MSK-CHORD 2024 结直肠癌多模态纵向真实世界 EHR 队列（5,543 例 / 52 万时间轴事件）** | `clinical-datasets` | `rest_api` | 5,543 例唯一结直肠癌患者（27 项临床/转移/总生存 OS 字段）+ 5,543 份肿瘤样本（26 项 MSI/TMB/病理分期字段）+ 520,207 条真实纵向 EHR 时间轴事件（Diagnosis 338,226 / Lab_Test 108,451 / Treatment 38,435 / Surgery 18,882 / Sequencing 5,584 / Sample acquisition 5,584 / Pathology 5,045） | CC BY 4.0 / MSK-CHORD Open Clinical-Genomic Cohort (Nature 2024) | [官方入口](https://www.cbioportal.org/study/summary?id=msk_chord_2024) |
 | 🟢 AI-Ready | `openfda-faers-crc-tcm` | **OpenFDA FAERS 结直肠癌化疗方案与联用草药真实世界不良事件信号集** | `clinical-datasets` | `rest_api` | 16 种结直肠癌核心药物与常用补益/活血草药 FAERS 真实世界不良事件聚合信号 | Public Domain (US FDA) | [官方入口](https://open.fda.gov/apis/drug/event/) |
 | 🟢 AI-Ready | `pmc-oa-crc-tcm-evidence-248` | **PMC Open Access 结直肠癌中医药循证全文与 PubTator3 生物实体库（248 篇）** | `clinical-datasets` | `rest_api` | 218 篇 CRC+TCM 临床试验/队列研究 + 30 篇完整病例报告（18 篇 Dev70 锚点已入仓，12 篇 Eval30 物理隔离在 04_ 评测区） | CC BY 4.0 (PMC Open Access Subset) | [官方入口](https://pmc.ncbi.nlm.nih.gov/tools/openftlist/) |
 | 🟢 AI-Ready | `sciencedb` | **ScienceDB 中西医结合结直肠癌预后因果分析代码集** | `clinical-datasets` | `sciencedb_cstr` | 吉林省中西医结合医院肛肠/肿瘤团队 COADREAD 遗传因果与预后分析配套数据代码 | 见 ScienceDB | [官方入口](https://doi.org/10.57760/sciencedb.0140t) |
