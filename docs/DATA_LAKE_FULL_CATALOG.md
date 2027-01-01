@@ -1,7 +1,7 @@
-# TCM-CRC Agent & NAR Database 全量公开数据湖总手册（103 模块 · 实测字段级目录）
+# TCM-CRC Agent & NAR Database 全量公开数据湖总手册（104 模块 · 实测字段级目录）
 
-> **版本**：`v3.0 (Wave 5 Full Sync)` | **生成时间**：`2026-12-27 10:14 UTC` | **Google Drive 根目录**：[`TCM_CRC_Agent_Data_Lake`](https://drive.google.com/drive/folders/1zuSNMdIaWo5xNjex_cgmKoZgIj--WJi_)
-> **全库实测统计**：**103** 个顶层数据集模块（含 `04_` 零泄露区内 **38** 套独立评测基准） | **37,503** 个文件 | **14700.68 MB (14.36 GB)** | 零泄露评测条目 **537,984** 条
+> **版本**：`v3.0 (Wave 5+ Sync)` | **生成时间**：`2026-12-29 12:20 UTC` | **Google Drive 根目录**：[`TCM_CRC_Agent_Data_Lake`](https://drive.google.com/drive/folders/1zuSNMdIaWo5xNjex_cgmKoZgIj--WJi_)
+> **全库实测统计**：**104** 个顶层数据集模块（含 `04_` 零泄露区内 **38** 套独立评测基准） | **37,520** 个文件 | **15154.37 MB (14.80 GB)** | 零泄露评测条目 **537,984** 条
 
 本手册由自动化探针**真实读取磁盘每个数据集文件**（CSV/TSV/GZ/JSON/JSONL/XLSX/Parquet/ZIP）生成，零幻觉回答 5 个核心问题：**① 是什么数据集、② 在哪里（Google Drive 直达链接 + 官方上游链接）、③ 什么文件结构、④ 可以用来做什么（任务书 1.4 1+3 智能体 & NAR 数据库角色）、⑤ 真实包含什么字段**。
 
@@ -16,13 +16,13 @@
 | `02_dialogues_and_classics/` | [打开 Drive 目录](https://drive.google.com/drive/folders/1SqmQvB-AjBhRdH1OrX1Q2qydy4SkAye9) | IMCS-V2 多轮对话与病历生成、CBLUE/TCMSymptomNorm 症状归一化、Huatuo26M-Lite、BAAI 医疗指令、MedChatZH、SylvanL、仲景/神农/白泽、TCM-RAG 检索重排 | 27 | **5081.35** | 仅 train/开放集，严禁混入测试集 |
 | `03_safety_pharmacopoeia_and_molecular/` | [打开 Drive 目录](https://drive.google.com/drive/folders/1gt92L0Q6FWDbq69_Xif1bZ1PO9jxFOBB) | NCI PRO-CTCAE 简中随访、CTCAE v5/v6、NIH LiverTox + FDA DILIrank/DILIst、OpenFDA FAERS + 16 药说明书/ATC、SIDER 4.1、ClinPGx/CPIC PGx、WHO ICD-11 TM1、NPASS 3.0 + CMAUP v2.0 + LOTUS 2026 + CTD、cBioPortal 9,350 例 CRC + TCGA、SymMap v2.0、TCM-MKG、TCMNetPharma、DDInter 2.0、Zenodo 2026 115 条审方修复规则 | 39 | **1686.18** | 审方红线 / 随访问卷 / NAR 六码分子底座 |
 | `04_public_validation_benchmarks_eval_only/` | [打开 Drive 目录](https://drive.google.com/drive/folders/1qc7AxxKFvOykVjXioYgV8dYoDsb2GyRD) | 5 轨道 / 38 套严格零泄露评测基准（IMCS-V2/CBLUE、TCM-DiagCommit、TCMNSCLC 758、PMC Eval30、CMB Full、NeurIPS 2025 TCM-Ladder 全量多模态、TCM-Vision 7k） | 5 | **5731.03** | **【绝对只读 EVAL_ONLY】严禁入检索库或微调** |
-| `05_multimodal_tongue_diagnosis/` | [打开 Drive 目录](https://drive.google.com/drive/folders/1S4rRDZkF8v486iTVoXiHfK9ieLVwusDP) | 4 套开源舌诊图像数据集（舌色分类 / 384px 临床标注 / BioHit / BTBU 6,719 病理舌照） | 4 | **1134.11** | Agent 1 舌照质控与多模态视觉训练 |
+| `05_multimodal_tongue_diagnosis/` | [打开 Drive 目录](https://drive.google.com/drive/folders/1S4rRDZkF8v486iTVoXiHfK9ieLVwusDP) | 5 套开源舌诊图像数据集（MFF-TDF/STID 5,717 / 舌色分类 / 384px 临床标注 / BioHit / BTBU 6,719 病理舌照） | 5 | **1587.80** | Agent 1 舌照质控与多模态视觉训练 |
 
 ---
 
 ## 二、公开网络不可替代的 2 项真实临床缺口（医院闭环采集项）
 
-> 公开互联网可合规获取的高价值中医药/肿瘤/随访/药物安全数据已全部拉取并入湖（103 模块 / 14.36 GB）。以下仅保留 **任务书 1.4/1.5 真正无法从公开网络获取、需由合作医院医生完成的 2 项院内临床闭环**：
+> 公开互联网可合规获取的高价值中医药/肿瘤/随访/药物安全数据已全部拉取并入湖（104 模块 / 14.80 GB）。以下仅保留 **任务书 1.4/1.5 真正无法从公开网络获取、需由合作医院医生完成的 2 项院内临床闭环**：
 
 | 优先级 | 院内临床缺口项 | 为什么必须由医院提供 | 审签/采集工作簿直达 | 对应模板位置 |
 |---|---|---|---|---|
@@ -56,7 +56,7 @@
 
 ---
 
-## 四、全量 103 个数据集模块明细（什么数据集 / 在哪里 / 什么结构 / 做什么 / 有什么字段）
+## 四、全量 104 个数据集模块明细（什么数据集 / 在哪里 / 什么结构 / 做什么 / 有什么字段）
 
 ### `01_clinical_cases_and_prescriptions/`（共 24 个模块，1059.06 MB）
 
@@ -173,7 +173,7 @@
 | **`track4_licensing_and_doctor_baseline`**<br>(Open/Research) | [Drive](https://drive.google.com/drive/folders/1KmWPrlHwlTa6vfFVE6--MmaxKuGdA7lU) · TCM-Ladder(NeurIPS25) + TCMQA(39k) + TCMBench + TCMLE + SylvanL + MLEC-QA(3k) + HWTCM + CMMLU + Liavan<br>`04_public_validation_benchmarks_eval_only/track4_licensing_and_doctor_baseline` | JSON(82), PY(55), TXT(23), MD(20)<br>文件: 218 / 219.11 MB / 计数: 434,543<br>示例文件: `baai_industry_health_med_eval_only/industry_instruction_semantic_cluster_dedup_医疗_eval.jsonl`, `cmb_full_official/CMB-Clin/CMB-Clin-qa.json`, `cmb_full_official/CMB-Clin-qa.json` | **1.4**: 【零泄露评测】执业中医师资格考试与人类基线对照 (含 CMB / NeurIPS25)<br>**NAR**: NAR Licensing Baseline (Track 4)<br>_【验证轨道 4】执业中医师资格考试、NeurIPS 2025 基准与人类医生对照基线_ | `instruction`, `id`, `conversations`, `lang`, `title`, `description`, `QA_pairs`, `总题量`, `医师考试`, `护理考试`, `药师考试`, `医技考试` 等共 20+ 字段 |
 | **`track5_multimodal_vision_eval`**<br>(Open/Research) | [Drive](https://drive.google.com/drive/folders/1eVdh0C4pUJDFaOQ-5_k-G0O5DgBzqGsf) · HF: TCM-Vision-Benchmark (7k) + TCM-Ladder Multimodal (visual/herbImage/video 4.56 GB)<br>`04_public_validation_benchmarks_eval_only/track5_multimodal_vision_eval` | ZIP(3), MD(2), PARQUET(1), JSON(1)<br>文件: 7 / 5306.51 MB / 计数: 16,006<br>示例文件: `tcm_ladder_neurips2025_multimodal/herbImage/herbImage.zip`, `tcm_ladder_neurips2025_multimodal/video/TraditionalChineseTuinaAcupunctureVideo.zip`, `tcm_ladder_neurips2025_multimodal/visual.parquet` | **1.4**: 【零泄露评测】多模态望诊、中药材视觉与视频基准<br>**NAR**: NAR Multimodal Benchmark (Track 5)<br>_【验证轨道 5】7,000+ 中医多模态望诊/药材识别 + NeurIPS 2025 TCM-Ladder 图像/视频全量基准_ | `id`, `image`, `answer`, `category`, `lang`, `question`, `options`, `answer_idx` |
 
-### `05_multimodal_tongue_diagnosis/`（共 4 个模块，1134.11 MB）
+### `05_multimodal_tongue_diagnosis/`（共 5 个模块，1587.80 MB）
 
 | 数据集模块 | 位置（Drive 直达 & 官方源） | 结构 / 关键文件 / 规模 | 用来做什么（1.4 Agent & NAR） | 实测核心字段（Columns / Keys） |
 |---|---|---|---|---|
@@ -181,6 +181,7 @@
 | **`btbu_tongue_pathology_6719`**<br>(Open/Research) | [Drive](https://drive.google.com/drive/folders/1j2oYLr94k_4ep45eW7V4M0-h6ThAzq53) · [官方源](https://github.com/btbuIntelliSense/Intelligent-tongue-diagnosis-detection-dataset)<br>`05_multimodal_tongue_diagnosis/btbu_tongue_pathology_6719` | JPG(14), MD(1)<br>文件: 16 / 3.18 MB / 计数: 0<br>示例文件: `README.md`, `demo/demo (1).jpg`, `demo/demo (10).jpg` | **1.4**: Agent 1 预问诊（舌照质控 / 舌色与病理舌象识别）<br>**NAR**: 多模态望诊扩展锚点<br>_6,719 张 20 类病理标注标准化舌象检测数据集_ | （压缩包 / 图像 / 文本 PDF / 代码说明，详见子目录） |
 | **`tongue_color_classification_200mb`**<br>(Open/Research) | [Drive](https://drive.google.com/drive/folders/1aqBnGuUWKcYUbCX5FLBVqAE9mYpmesAw) · [官方源](https://huggingface.co/datasets/TongueProjectTCM/color-classification-opensource)<br>`05_multimodal_tongue_diagnosis/tongue_color_classification_200mb` | PARQUET(2), MD(1)<br>文件: 3 / 200.55 MB / 计数: 928<br>示例文件: `data/train-00000-of-00001.parquet`, `data/validation-00000-of-00001.parquet` | **1.4**: Agent 1 预问诊（舌照质控 / 舌色与病理舌象识别）<br>**NAR**: 多模态望诊扩展锚点<br>_开源舌诊图像颜色分类数据集（200 MB，面向 Agent 1 舌照质控与色象识别）_ | `bytes`, `path` |
 | **`tongue_images_384_labeled_445mb`**<br>(Open/Research) | [Drive](https://drive.google.com/drive/folders/1qfdXwtezsREsQ_4DsIID_RjRNd0hpLHn) · [官方源](https://huggingface.co/datasets/e1010101/tongue-images-384)<br>`05_multimodal_tongue_diagnosis/tongue_images_384_labeled_445mb` | PARQUET(5), MD(1)<br>文件: 6 / 445.30 MB / 计数: 1,066<br>示例文件: `data/test-00000-of-00001.parquet`, `data/train-00000-of-00003.parquet`, `data/train-00001-of-00003.parquet` | **1.4**: Agent 1 预问诊（舌照质控 / 舌色与病理舌象识别）<br>**NAR**: 多模态望诊扩展锚点<br>_384x384 舌象图像与三项临床特征标注集（445 MB，含官方 train/val/test 切分）_ | `bytes`, `path` |
+| **`mff_tdf_stid_tongue_5717_454mb`**<br>(Open/Research · Paper CC BY-NC-ND 4.0) | [Drive](https://drive.google.com/drive/folders/12sZ4l7LkiO9yo3xUTg0pY-Bghy_3hSLh) · [官方源](https://github.com/MLDMXM2017/MFF-TDF)<br>`05_multimodal_tongue_diagnosis/mff_tdf_stid_tongue_5717_454mb` | Z01-Z05(5), ZIP(1), CSV(1), PY(4), PNG(2), DOCX(1), MD(1), TXT(2)<br>文件: 17 / 453.69 MB / 计数: 5,717<br>示例文件: `data/Physiological_Indicators_and_Labels.csv`, `data/Tongue_Images.zip`, `SHA256SUMS.txt` | **1.4**: Agent 1 预问诊（舌照质控 / 舌体分割与多模态视觉表征预训练，L2 基础库非 CRC 标签）<br>**NAR**: 多模态望诊与年龄/性别条件多源融合扩展锚点<br>_5,717 例福清前瞻性队列去黑底标准化分割舌象 + 8 项基础生理指标 + 超声脂肪肝二分类标签（Gao et al., J Adv Res 2026 / PMC13316548）_ | `quesid`, `Gender`, `Age`, `Height`, `Waist`, `Hipline`, `Weight`, `SBP`, `DBP`, `FLD` |
 
 ### `00_manifests_and_reports/`（共 4 个模块，8.94 MB）
 

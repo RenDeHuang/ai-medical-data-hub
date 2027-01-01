@@ -2,7 +2,7 @@
 
 > AUTO-GENERATED VIEW — DO NOT EDIT MANUALLY. Compiled deterministically by `python3 etl/compile_db.py` from SSOT (`contracts/` + `registry/`).
 
-> 当前 SSOT（[`registry/catalog_tcm_crc.jsonl`](../registry/catalog_tcm_crc.jsonl)）共收录 **216** 项核验资源，涵盖**临床数据集、训练语料与开源模型、古籍、诊疗指南与标准、考试评测、药理菌群**。
+> 当前 SSOT（[`registry/catalog_tcm_crc.jsonl`](../registry/catalog_tcm_crc.jsonl)）共收录 **217** 项核验资源，涵盖**临床数据集、训练语料与开源模型、古籍、诊疗指南与标准、考试评测、药理菌群**。
 
 | AI 任务与研究支柱 | 收录资源数 |
 | :--- | ---: |
@@ -12,7 +12,7 @@
 | **4. 中药药理、菌群与知识图谱 (Pharmacology, Microbiome & RAG-KG)** (`RAG-KG`) | **115** |
 | **5. 结直肠癌及中医临床 EHR 与智能体 (Clinical EHR & CRC Agent)** (`Agent-EHR`) | **77** |
 | **6. 诊疗指南、临床标准与 AI 报告规范 (Guidelines & Standards)** (`Guideline-Anchor`) | **20** |
-| **7. 四诊多模态视觉与针灸空间 (Tongue / Herb / Acupoint VLM)** (`VLM`) | **22** |
+| **7. 四诊多模态视觉与针灸空间 (Tongue / Herb / Acupoint VLM)** (`VLM`) | **23** |
 | **8. 中医执业考试与能力评测基准 (Exams & Benchmarks / Eval)** (`Eval`) | **47** |
 
 ## 1. 继续预训练与古籍语料 (CPT & Classics)（19 项）
@@ -335,7 +335,7 @@
 | `L1-CRC-Adjacent` | 🟢 AI-Ready | **NIH NCBI LiverTox 药物与中草药肝毒性全量 XML 语料库** | `Pharmacology-Omics-Relational` | 1,300+ 药物与草药/膳食补充剂肝毒性 A–E 分级官方 NXML 章节（54 条 CRC+草药核心切片已物化入仓） | Public Domain (US NIH/NIDDK) | [入口](https://ftp.ncbi.nlm.nih.gov/pub/litarch/29/31/) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **中国药典 115 条中药审方安全规则、毒性极量核验、155 炮制别名与 42 替代修复组（仓内已物化）** | `Clinical-Guideline-Standard` | 342 条结构化药典审方与处方自动修复记录（115 安全规则 + 30 毒性剂量核验 + 155 炮制别名毒变映射 + 42 功效替代组） | CC BY 4.0 | [直达](../db/packs/crc-tcm/clinical_standards/tcm_rx_safety_repair_rules.jsonl) |
 
-## 7. 四诊多模态视觉与针灸空间 (Tongue / Herb / Acupoint VLM)（22 项）
+## 7. 四诊多模态视觉与针灸空间 (Tongue / Herb / Acupoint VLM)（23 项）
 
 > 标准化病理多标签舌象图像、中药材视觉集、361 穴位三维坐标与操作视频
 
@@ -357,6 +357,7 @@
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **Acu361 三维精准人体腧穴空间数据集** | `Multimodal-Vision-Signal` | 361 个专家共识标注的三维人体经穴精确空间坐标数据集 | 见仓库 | [入口](https://github.com/Elwyn921/Acu361) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **CME-AQA 针灸推拿动作质量评估数据集** | `Multimodal-Vision-Signal` | 针灸/推拿各 61 名受试者第一+第三人称同步视频 | 见仓库 | [入口](https://researchdata.durham.ac.uk/collections/r1jm214p229) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **Fu-TCM 复旦多模态中医评测集（Fu_TCM）** | `Multimodal-Vision-Signal` | 311 例含 30 个中间辨证字段真实病案 + 1,000 文本题 + 500 视觉题 | 未标注 | [入口](https://huggingface.co/datasets/fudanxai/Fu_TCM) |
+| `L2-TCM-Foundation` | 🟢 AI-Ready | **MFF-TDF / STID 标准化分割舌象与脂肪肝多源数据集（5,717 例）** | `Multimodal-Vision-Signal` | 5,717 张统一中医诊断仪拍摄并去黑底的标准化分割舌象（RGB JPEG，453.69 MB）+ 8 项基础生理指标 + 超声脂肪肝二分类标签（3,690 非 FLD / 2,027 FLD） | 论文 CC BY-NC-ND 4.0（仓库未单独标注，限科研非商用途） | [入口](https://github.com/MLDMXM2017/MFF-TDF) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **ShizhenGPT 时珍大模型多模态预训练语料** | `Multimodal-Vision-Signal` | 3,256 本中医书籍（~0.5B tokens）+ >5B tokens 网页语料 + 约 135 万张图文交错与合成视觉预训练图 | Apache-2.0 | [入口](https://huggingface.co/datasets/FreedomIntelligence/TCM-Pretrain-Data-ShizhenGPT) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **TCM-Ladder 文本部分** | `Instruction-Dialogue-SFT` | 官方全量 29,262 题（单选/多选 12,778 + 填空 7,682 + 视觉 8,802）+ 539 药材图 + 49 视频（实测 4.5 GB；文本肠癌考题已物化入 crc_exam_bench.jsonl） | Apache-2.0 | [入口](https://github.com/orangeshushu/TCM-Ladder) |
 | `L2-TCM-Foundation` | 🟢 AI-Ready | **TCM-Vision-Benchmark** | `Multimodal-Vision-Signal` | 约 7k 视觉题 | 未标注 | [入口](https://hf-mirror.com/datasets/FreedomIntelligence/TCM-Vision-Benchmark) |

@@ -1,13 +1,13 @@
 {
   "catalog_version": "3.0-wave5",
-  "generated_at_utc": "2026-12-27 10:14 UTC",
+  "generated_at_utc": "2026-12-29 12:20 UTC",
   "google_drive_root_url": "https://drive.google.com/drive/folders/1zuSNMdIaWo5xNjex_cgmKoZgIj--WJi_",
   "summary": {
-    "total_modules": 103,
+    "total_modules": 104,
     "total_eval_sub_suites": 38,
-    "total_files": 37503,
-    "total_size_mb": 14700.68,
-    "total_size_gb": 14.36,
+    "total_files": 37520,
+    "total_size_mb": 15154.37,
+    "total_size_gb": 14.8,
     "zero_leakage_eval_records": 537984,
     "crc_chemo_toxicity_followup_narratives": 1394,
     "crc_chemo_toxicity_by_tag": {
@@ -6833,6 +6833,65 @@
       "task14_agent_usage": "Agent 1 预问诊（舌照质控 / 舌色与病理舌象识别）",
       "nar_database_usage": "多模态望诊扩展锚点",
       "description": "384x384 舌象图像与三项临床特征标注集（445 MB，含官方 train/val/test 切分）"
+    },
+    {
+      "category": "05_multimodal_tongue_diagnosis",
+      "dataset_name": "mff_tdf_stid_tongue_5717_454mb",
+      "source": "GitHub: MLDMXM2017/MFF-TDF (Gao et al., J Adv Res 2026 / PMC13316548)",
+      "upstream_url": "https://github.com/MLDMXM2017/MFF-TDF",
+      "license": "Open/Research (Paper CC BY-NC-ND 4.0)",
+      "gdrive_path": "TCM_CRC_Agent_Data_Lake/05_multimodal_tongue_diagnosis/mff_tdf_stid_tongue_5717_454mb",
+      "gdrive_url": "https://drive.google.com/drive/folders/12sZ4l7LkiO9yo3xUTg0pY-Bghy_3hSLh",
+      "file_count": 17,
+      "size_mb": 453.69,
+      "records_counted": 5717,
+      "zero_leakage_zone": "TRAIN / KNOWLEDGE / REFERENCE",
+      "structure_formats": [
+        "Z01-Z05(5)",
+        "ZIP(1)",
+        "CSV(1)",
+        "PY(4)",
+        "PNG(2)",
+        "DOCX(1)",
+        "MD(1)",
+        "TXT(2)"
+      ],
+      "key_files": [
+        "data/Physiological_Indicators_and_Labels.csv",
+        "data/Tongue_Images.zip",
+        "data/Tongue_Images.z01",
+        "models/TIPNet_9_Indicators.py",
+        "SHA256SUMS.txt"
+      ],
+      "inspected_fields": [
+        "quesid",
+        "Gender",
+        "Age",
+        "Height",
+        "Waist",
+        "Hipline",
+        "Weight",
+        "SBP",
+        "DBP",
+        "FLD"
+      ],
+      "file_field_map": {
+        "data/Physiological_Indicators_and_Labels.csv": [
+          "quesid",
+          "Gender",
+          "Age",
+          "Height",
+          "Waist",
+          "Hipline",
+          "Weight",
+          "SBP",
+          "DBP",
+          "FLD"
+        ]
+      },
+      "task14_agent_usage": "Agent 1 预问诊（舌照质控 / 舌体分割与多模态视觉表征预训练，L2 基础库非 CRC 标签）",
+      "nar_database_usage": "多模态望诊与年龄/性别条件多源融合扩展锚点",
+      "description": "5,717 例福清前瞻性队列去黑底标准化分割舌象 + 8 项基础生理指标 + 超声脂肪肝二分类标签（453.69 MB，CRC/SHA-256 校验通过）"
     },
     {
       "category": "00_manifests_and_reports",
